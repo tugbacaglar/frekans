@@ -9,6 +9,9 @@ index.html        Sitenin tamamı (HTML + CSS + JS, framework yok)
 api/analyze.js    Yapay zekâ analizi (Claude API, sunucu tarafı)
 api/pulse.js      Anonim topluluk ortalaması (Upstash Redis)
 lib/redis.js      Redis istemcisi + hız sınırı
+manifest.webmanifest, icon-*.png  Ana ekrana eklenebilir uygulama (PWA)
+sitemap.xml, robots.txt, og.png   SEO ve paylaşım önizlemesi
+vercel.json       Güvenlik başlıkları
 .env.example      Gerekli ortam değişkenleri
 ```
 

@@ -19,6 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://frekans-sandy.vercel.app/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="frekans">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","name":"Şu an frekansım kaç?","alternateName":["frekans testi","duygu frekansı testi","titreşim frekansı testi"],"url":"https://frekans-sandy.vercel.app/","inLanguage":"tr","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":"Nasıl hissettiğini yaz; yapay zekâ duygularını çıkarır ve Hawkins bilinç haritasına dayalı bir frekans indeksi hesaplar. Ortalama insanla kıyaslama, kanıta dayalı öneriler, günlük takip ve nefes egzersizi içerir."},
@@ -30,6 +36,7 @@
 </script>
 <meta name="theme-color" content="#3d1033">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170c15);--alt:light-dark(#fbf1f5,#211320);--ink:light-dark(#22101d,#f8e9f0);--plum:#3d1033;--pink:#e8457f;--soft:light-dark(#fde3ee,#3a1a33);--card:light-dark(#fff,#261422);--line:light-dark(#efd3df,#4a2742);--mute:light-dark(#6e4c64,#c7a6bb);--avg:#7c8bff}
@@ -219,7 +226,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
     <div><i style="--c:radial-gradient(circle,#f5efe6 35%,#e8457f 36%)"></i><span><b>Her duygu bir sembol bırakır:</b> özlem denizde bir kâğıt kayık, stres fırtına bulutları, minnettarlık yükselen fenerler, sevgi kalpler.</span></div>
     <div><i style="--c:#0c050b"></i><span><b>Tepedeki sen:</b> ağır bir günde başın önde, iyi bir günde kolların havada. Arkadaşlarınla vakit geçirdiysen yanında biri oturur.</span></div>
    </div>
-   <div class="acts"><button class="go" id="auraDl" disabled>Hikâye kartını indir</button><button class="ghost" id="auraImg" disabled>Görsel olarak aç</button></div>
+   <div class="acts"><button class="go" id="auraDl" disabled>Hikâye kartını indir</button><button class="ghost" id="auraShare" hidden>Paylaş</button><button class="ghost" id="auraImg" disabled>Görsel olarak aç</button></div>
    <p class="hint" id="auraMsg">Ölçüm yaptığında auran burada oluşur. Şu an örnek bir aura görüyorsun.</p>
    <div class="aimg" id="aimg"></div>
   </div>
@@ -374,7 +381,8 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .log b{font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--pink)}
 .log span{color:var(--mute)}
 .log button{min-height:36px;width:36px;padding:0;background:transparent;color:var(--mute)}
-@media(max-width:600px){.log div{grid-template-columns:minmax(0,1fr) auto auto}.log span{grid-column:1/-1;grid-row:2}}
+.log .dt{color:inherit}
+@media(max-width:600px){.log div{grid-template-columns:minmax(0,1fr) auto auto}.log .it{grid-column:1/-1;grid-row:2}}
 .io{margin-top:20px}
 .io summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .io textarea{min-height:90px;font-size:14px;margin:10px 0}
@@ -760,7 +768,7 @@ $("rst").addEventListener("click",()=>{data=clone();picked.clear();save();say(""
 const fmt=ts=>{const d=new Date(ts);return d.toLocaleDateString("tr-TR",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})};
 function drawLog(){
  const L=[...logs].sort((a,b)=>a.t-b.t);
- $("log").innerHTML=[...L].reverse().slice(0,30).map(x=>`<div><span style="color:inherit">${esc(fmt(x.t))}</span><b>${+x.mid}</b><span>${esc(lvOf(+x.mid))} · ${esc((x.items||[]).join(", "))}</span><button data-del="${+x.t}" aria-label="Kaydı sil">×</button></div>`).join("");
+ $("log").innerHTML=[...L].reverse().slice(0,30).map(x=>`<div><span class="dt">${esc(fmt(x.t))}</span><b>${+x.mid}</b><span class="it">${esc(lvOf(+x.mid))} · ${esc((x.items||[]).join(", "))}</span><button data-del="${+x.t}" aria-label="Kaydı sil">×</button></div>`).join("");
  if(L.length){
   const ms=L.map(x=>+x.mid),av=Math.round(ms.reduce((s,v)=>s+v,0)/ms.length);
   const last7=L.filter(x=>x.t>Date.now()-7*864e5).map(x=>+x.mid);
@@ -928,8 +936,15 @@ $("auraDl").addEventListener("click",async()=>{
 });
 let lastUrl=null;
 function showImg(b){if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(b);$("aimg").innerHTML=`<span class="hint">Görsele basılı tut ya da sağ tıklayıp kaydet:</span><img alt="Aura hikâye kartı" src="${lastUrl}">`}
+{const probe=new File([new Blob(["x"],{type:"image/png"})],"a.png",{type:"image/png"});
+ if(navigator.share&&navigator.canShare&&navigator.canShare({files:[probe]}))$("auraShare").hidden=false;}
+$("auraShare").addEventListener("click",async()=>{
+ const b=await auraBlob();if(!b)return;
+ const f=new File([b],`frekans-${cur?cur.mid:"aura"}.png`,{type:"image/png"});
+ try{await navigator.share({files:[f],title:"Şu an frekansım kaç?",text:`Bugünkü frekansım ${cur?cur.mid:""} · ${cur?lvOf(cur.mid):""}. Seninki kaç? https://frekans-sandy.vercel.app`})}catch(e){if(e&&e.name!=="AbortError")showImg(b)}
+});
 $("auraImg").addEventListener("click",async()=>{const b=await auraBlob();if(b)showImg(b)});
-function auraUI(){const on=!!cur;$("auraDl").disabled=$("auraImg").disabled=!on;$("auraMsg").textContent=on?"Bu aura şu anki ölçümünden üretildi. Kart 1080×1920, hikâye boyutunda.":"Ölçüm yaptığında auran burada oluşur. Şu an örnek bir aura görüyorsun.";if(on)auraSeed=Date.now()}
+function auraUI(){const on=!!cur;$("auraDl").disabled=$("auraImg").disabled=$("auraShare").disabled=!on;$("auraMsg").textContent=on?"Bu aura şu anki ölçümünden üretildi. Kart 1080×1920, hikâye boyutunda.":"Ölçüm yaptığında auran burada oluşur. Şu an örnek bir aura görüyorsun.";if(on)auraSeed=Date.now()}
 
 /* ===== örüntü dedektifi ===== */
 const DAYS=["pazar","pazartesi","salı","çarşamba","perşembe","cuma","cumartesi"];

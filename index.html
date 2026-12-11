@@ -52,6 +52,7 @@ sup a{text-decoration:none;font-weight:700;font-size:.8em}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
@@ -61,6 +62,11 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
 nav b{font-family:Fraunces,Georgia,serif;font-size:20px;white-space:nowrap}
 nav b span{color:var(--pink)}
 nav a.logo{padding:0;color:#fff;background:none}
+.thm{flex:none;width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:#ffffff17;color:#fff;margin-left:8px}
+.thm .moon{display:none}
+:root[data-theme=dark] .thm .sun{display:none}:root[data-theme=dark] .thm .moon{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .thm .sun{display:none}:root:not([data-theme=light]) .thm .moon{display:block}}
+@media(max-width:900px){.thm{position:absolute;top:8px;right:16px}nav .wrap{position:relative}}
 nav .scroll{display:flex;gap:4px;margin-left:auto}
 nav a{flex:none;color:#f3d6e4;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;font-size:15px}
 nav a:hover{background:#ffffff1a;color:#fff}
@@ -72,6 +78,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
   <div class="scroll">
    <a href="#olc">Ölç</a><a href="#aura">Aura</a><a href="#kiyas">Kıyasla</a><a href="#herkes">Herkes</a><a href="#yukselt">Yükselt</a><a href="#bilim">Bilim</a><a href="#gunluk">Günlük</a><a href="#mektup">Mektup</a><a href="#program">21 gün</a><a href="#nefes">Nefes</a><a href="#yontem">Yöntem</a><a href="#kaynak">Kaynakça</a>
   </div>
+  <button class="thm" id="thm" aria-label="Koyu / açık tema"><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
  </div>
 </nav>
 
@@ -1077,6 +1084,7 @@ $("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-sh
 const openRefs=()=>{const id=location.hash.slice(1);if(id==="kaynak"||/^r\d+$/.test(id)){$("kaynakD").open=true;const t=document.getElementById(id);if(t)t.scrollIntoView()}};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#r"],a[href="#kaynak"]');if(a){$("kaynakD").open=true}});
 window.addEventListener("hashchange",openRefs);openRefs();
+$("thm").addEventListener("click",()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches,n=dark?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("frekans-theme",n)}catch(e){}drawChart()});
 render();drawLog();drawLetters();drawDet();drawProg();drawHerkes();
 
 sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);

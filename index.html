@@ -185,7 +185,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .em input{width:100%;accent-color:var(--pink);height:28px}
 .em button{min-height:40px;width:40px;padding:0;background:var(--soft);color:var(--ink)}
 .pick{margin-top:14px}
-.pick summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;color:var(--pink)}
+.plab{font-weight:700;color:var(--pink);margin:18px 0 0}
 .pick .cats{margin-top:8px}
 .new{font-size:12px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -200,7 +200,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <button class="go" id="go">Analiz et</button>
   </form>
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
-  <details class="pick" id="pick"><summary>Ya da duygularını listeden seç</summary><div class="cats" id="cats2"></div></details>
+  <div class="pick" id="pick"><p class="plab">Ya da duygularını listeden seç:</p><div class="cats" id="cats2"></div></div>
   <div class="found" id="found"></div>
  </div>
 </section>
@@ -1136,7 +1136,8 @@ if(!calm){
 render();drawLog();drawLetters();drawDet();drawProg();drawHerkes();
 
 sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);
-$("mode").textContent="Yazdığın metin anlamına göre analiz edilir. Sonra yoğunlukları ayarlayabilir, yanlış olanı × ile kaldırabilirsin.";
+$("mode").textContent="";
+fetch("/api/analyze").then(r=>r.json()).then(j=>{$("mode").textContent=j.ai?"Yazdığın metin anlamına göre analiz edilir. Sonra yoğunlukları ayarlayabilir, yanlış olanı × ile kaldırabilirsin.":"Yapay zekâ analizi yakında açılacak. Şimdilik duygularını aşağıdaki listeden seç; seçtiğin anda frekansın hesaplanır."}).catch(()=>{});
 }
 </script>
 </body>

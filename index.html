@@ -150,6 +150,9 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .em label{font-size:13px;color:var(--mute);display:block}
 .em input{width:100%;accent-color:var(--pink);height:28px}
 .em button{min-height:40px;width:40px;padding:0;background:var(--soft);color:var(--ink)}
+.pick{margin-top:14px}
+.pick summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;color:var(--pink)}
+.pick .cats{margin-top:8px}
 .new{font-size:12px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 @media(max-width:600px){.row{grid-template-columns:1fr}.em{grid-template-columns:minmax(0,1fr) auto}.em .sl{grid-column:1/-1;grid-row:2}}
@@ -163,6 +166,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <button class="go" id="go">Analiz et</button>
   </form>
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
+  <details class="pick" id="pick"><summary>Ya da duygularını listeden seç</summary><div class="cats" id="cats2"></div></details>
   <div class="found" id="found"></div>
  </div>
 </section>
@@ -610,7 +614,7 @@ function score(list){
  return{lo,hi,mid:Math.round((lo+hi)/2)};
 }
 function render(){
- $("cats").innerHTML=data.map((g,gi)=>`<div class="cat"><h4>${esc(g.c)}</h4><div class="chips">${g.items.map((i,ii)=>`<button class="chip${picked.has(i.n)?" on":""}" data-g="${gi}" data-i="${ii}">${delMode?"✕ ":""}${esc(i.n)} <b>${i.a}–${i.b}</b></button>`).join("")}</div></div>`).join("");
+ $("cats").innerHTML=$("cats2").innerHTML=data.map((g,gi)=>`<div class="cat"><h4>${esc(g.c)}</h4><div class="chips">${g.items.map((i,ii)=>`<button class="chip${picked.has(i.n)?" on":""}" data-g="${gi}" data-i="${ii}">${delMode?"✕ ":""}${esc(i.n)} <b>${i.a}–${i.b}</b></button>`).join("")}</div></div>`).join("");
  $("ac").innerHTML=data.map((g,gi)=>`<option value="${gi}">${esc(g.c)}</option>`).join("");
  const it=[...picked.values()];
  $("found").innerHTML=it.length?`<h3>Algılanan hislerin</h3>`+it.map(p=>`<div class="em"><div><b>${esc(p.n)}${p.isNew?'<span class="new">yeni</span>':""}</b><i>${p.a}–${p.b}${p.why?" · "+esc(p.why):""}</i></div><div class="sl"><label for="w-${esc(p.n)}">Yoğunluk: ${W[p.w-1]}</label><input type="range" min="1" max="5" step="1" value="${p.w}" id="w-${esc(p.n)}" data-w="${esc(p.n)}"></div><button data-x="${esc(p.n)}" aria-label="${esc(p.n)} kaldır">×</button></div>`).join(""):"";
@@ -651,13 +655,14 @@ function recs(r){
 }
 function say(t,warn){const s=$("say");s.hidden=!t;s.textContent=t||"";s.classList.toggle("warn",!!warn)}
 
-$("cats").addEventListener("click",e=>{
+const chipClick=e=>{
  const b=e.target.closest(".chip");if(!b)return;auraLine=null;
  const g=data[b.dataset.g],i=g.items[b.dataset.i];
  if(delMode){g.items.splice(b.dataset.i,1);picked.delete(i.n);save()}
  else picked.has(i.n)?picked.delete(i.n):picked.set(i.n,{n:i.n,a:i.a,b:i.b,w:3});
  render();
-});
+};
+$("cats").addEventListener("click",chipClick);$("cats2").addEventListener("click",chipClick);
 $("found").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b){picked.delete(b.dataset.x);render()}});
 $("found").addEventListener("input",e=>{
  const r=e.target.closest("[data-w]");if(!r)return;
@@ -696,14 +701,14 @@ async function analyze(t){
   render();
   if(!(r&&r.kriz))document.getElementById("olc").scrollIntoView();
  }catch(e){
-  if(e&&e.code==="off"){fallback(t);$("mode").textContent="Yapay zekâ analizi yakında açılacak. Şimdilik listedeki duyguları adlarıyla tanıyorum; Yöntem bölümündeki kütüphaneden de seçebilirsin.";return}
-  say(e&&e.code==="rate_limited"?"Çok sık istek gönderildi, biraz bekleyip tekrar dene.":"Analiz şu an yapılamadı. Yöntem bölümündeki kütüphaneden elle seçebilirsin.");
+  if(e&&e.code==="off"){fallback(t);$("mode").textContent="Yapay zekâ analizi yakında açılacak. Şimdilik listedeki duyguları adlarıyla tanıyorum; aşağıdaki listeden de seçebilirsin.";$("pick").open=true;return}
+  say(e&&e.code==="rate_limited"?"Çok sık istek gönderildi, biraz bekleyip tekrar dene.":"Analiz şu an yapılamadı. Metin kutusunun altındaki listeden seçebilirsin.");$("pick").open=true;
  }finally{busy=false;$("go").disabled=false;$("go").textContent="Analiz et"}
 }
 function fallback(t){
  const words=low(t).split(/[^a-zçğıöşü]+/i).filter(Boolean);
  let n=0;all().forEach(i=>{if(i.n.split(" ").every(p=>words.includes(p))){picked.set(i.n,{n:i.n,a:i.a,b:i.b,w:3});n++}});
- order=null;render();if(!n)say("Yazdıklarında listedeki bir duyguyu bulamadım. Yapay zekâ analizi açılana kadar duyguların adlarını (örneğin “yorgunluk”, “mutluluk”) yazabilir ya da Yöntem bölümündeki listeden seçebilirsin.");
+ order=null;render();if(!n)say("Yazdıklarında listedeki bir duyguyu bulamadım. Yapay zekâ analizi açılana kadar metin kutusunun altındaki listeden seçebilirsin.");$("pick").open=true;
 }
 $("f").addEventListener("submit",e=>{
  e.preventDefault();const t=$("txt").value.trim();if(!t||busy)return;

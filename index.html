@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Şu an frekansım kaç?</title>
+<meta name="description" content="Duygularını yaz, yapay zekâ ruh halini analiz etsin; Hawkins skalasında frekansını öğren, ortalama insanla kıyasla ve bilimsel önerilerle yükselt.">
+<meta property="og:title" content="Şu an frekansım kaç?">
+<meta property="og:description" content="Duygularını yaz, frekansını öğren, iç dünyanın manzarasını paylaş.">
+<meta name="theme-color" content="#3d1033">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c15);--alt:light-dark(#fbf1f5,#211320);--ink:light-dark(#22101d,#f8e9f0);--plum:#3d1033;--pink:#e8457f;--soft:light-dark(#fde3ee,#3a1a33);--card:light-dark(#fff,#261422);--line:light-dark(#efd3df,#4a2742);--mute:light-dark(#6e4c64,#c7a6bb);--avg:#7c8bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(30px,4.6vw,44px)}
+section{padding:64px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.lead{font-size:18px;color:var(--mute);max-width:68ch;margin:12px 0 0}
+p{max-width:70ch}
+a{color:var(--pink)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 20px;font-weight:700}
+button:disabled{opacity:.55;cursor:wait}
+.go{background:var(--pink);color:#fff}.ghost{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+sup a{text-decoration:none;font-weight:700;font-size:.8em}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff;border-bottom:1px solid #ffffff1f}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav b{font-family:Fraunces,Georgia,serif;font-size:20px;white-space:nowrap}
+nav b span{color:var(--pink)}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav a{flex:none;color:#f3d6e4;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;font-size:15px}
+nav a:hover{background:#ffffff1a;color:#fff}
+@media(max-width:900px){nav{position:static}nav .wrap{flex-wrap:wrap;gap:4px;padding-block:8px}nav .scroll{margin-left:0;width:100%}}
+</style>
+<nav>
+ <div class="wrap">
+  <b>frekans<span>.</span></b>
+  <div class="scroll">
+   <a href="#olc">Ölç</a><a href="#aura">Aura</a><a href="#kiyas">Kıyasla</a><a href="#herkes">Herkes</a><a href="#yukselt">Yükselt</a><a href="#bilim">Bilim</a><a href="#gunluk">Günlük</a><a href="#mektup">Mektup</a><a href="#program">21 gün</a><a href="#nefes">Nefes</a><a href="#yontem">Yöntem</a><a href="#kaynak">Kaynakça</a>
+  </div>
+ </div>
+</nav>
+
+<style>
+.hero{background:var(--plum);color:#fff;padding:48px 0 56px;position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+#wx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 1.2s}
+.wxl{display:inline-flex;gap:8px;align-items:center;background:#ffffff17;border-radius:999px;padding:6px 14px;font-size:14px;color:#f0cfe0;margin-bottom:18px}
+.wxl b{color:#fff}
+.snd{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.snd button{background:#ffffff1f;color:#fff}
+.snd button[aria-pressed=true]{background:#fff;color:#3d1033}
+.snd span{font-size:13px;color:#f0cfe0;max-width:44ch}
+.hero h1{font-size:clamp(38px,6.4vw,64px);max-width:16ch}
+.hero .lead{color:#f0cfe0}
+.dial{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px;align-items:center}
+@media(max-width:820px){.dial{grid-template-columns:1fr}}
+.big{font-family:Fraunces,Georgia,serif;font-size:clamp(72px,13vw,128px);line-height:.95;color:var(--pink)}
+.lvl{font-size:24px;font-weight:700;margin-top:8px}
+.rng{color:#f0cfe0;margin-top:4px}
+.cmp{margin-top:14px;display:inline-block;background:#ffffff17;border-radius:12px;padding:8px 14px;color:#fff}
+.spec{position:relative;height:170px;margin-inline:24px}
+.bar{position:absolute;left:0;right:0;top:58px;height:44px;border-radius:22px;background:linear-gradient(90deg,#2d2463 0%,#5b3596 14%,#a8318f 26%,#e8457f 36%,#f2875f 48%,#f8c64a 62%,#cde86a 80%,#fff 100%)}
+.band{position:absolute;top:50px;height:60px;border:3px solid #fff;border-radius:14px;background:#ffffff2e;transition:left .6s,width .6s}
+.pin{position:absolute;top:34px;width:4px;height:92px;background:#fff;border-radius:2px;transform:translateX(-2px);transition:left .6s}
+.avg{position:absolute;top:30px;width:0;height:100px;border-left:2px dashed var(--avg);transform:translateX(-1px)}
+.avg span{position:absolute;top:112px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:#c9cfff;font-weight:700}
+.you{position:absolute;top:8px;font-size:13px;font-weight:700;transform:translateX(-50%);white-space:nowrap;transition:left .6s}
+.tick{position:absolute;top:116px;font-size:13px;color:#f0cfe0;transform:translateX(-50%);white-space:nowrap}
+.say{margin-top:28px;border-left:3px solid var(--pink);padding:4px 0 4px 16px;max-width:75ch;color:#fde6f0;font-size:17px}
+.say[hidden],.letter[hidden],.nudge[hidden]{display:none}
+.letter{margin-top:24px;background:#fff;color:#22101d;border-radius:22px;padding:24px 26px;max-width:720px}
+.letter small{font-weight:700;color:var(--pink);font-size:14px}
+.letter blockquote{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.35;margin:10px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.letter p{margin:0 0 14px;color:#6e4c64;font-size:15px}
+.nudge{display:inline-block;margin-top:22px;color:#fff;background:#ffffff17;border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:500}.say.warn{background:var(--pink);border:0;border-radius:14px;padding:14px 18px;color:#fff}
+</style>
+<header class="hero" id="olc">
+ <canvas id="wx" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="wxl" id="wxl">İç hava durumu: <b id="wxn">bekleniyor</b></div>
+  <h1>Şu an frekansım kaç?</h1>
+  <p class="lead">Duygularını kendi cümlelerinle yaz. Yapay zekâ ne hissettiğini ve ne kadar yoğun hissettiğini çıkarır, sen onaylarsın; duygu durumunu Hawkins skalasında bir indekse çeviririz ve ortalama insanla kıyaslarız.</p>
+  <div class="dial">
+   <div>
+    <div class="big" id="num">–</div>
+    <div class="lvl" id="lvl">Henüz ölçüm yok</div>
+    <div class="rng" id="rng">Aşağıya nasıl hissettiğini yaz</div>
+    <div class="cmp" id="cmp" hidden></div>
+    <div class="snd"><button id="sndBtn" aria-pressed="false" disabled>♪ Frekansını dinle</button><span id="sndTxt">Ölçümünün sese çevrilmiş hali. Kulaklıkla daha iyi.</span></div>
+   </div>
+   <div class="spec" id="spec" aria-hidden="true">
+    <div class="bar"></div>
+    <div class="avg" id="avg"><span>ortalama ≈ 204</span></div>
+    <div class="band" id="band" style="left:0;width:0;opacity:0"></div>
+    <div class="pin" id="pin" style="left:0;opacity:0"></div>
+    <div class="you" id="you" style="opacity:0">sen</div>
+   </div>
+  </div>
+  <div class="say" id="say" hidden></div>
+  <div class="letter" id="letter" hidden></div>
+  <a class="nudge" id="nudge" href="#mektup" hidden>Şu an iyi bir yerdesin. Zor bir günde okuman için kendine bir mektup bırak →</a>
+ </div>
+</header>
+
+<style>
+.input{background:var(--alt)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:20px}
+textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card);font-size:16px;resize:vertical}
+.row .go{align-self:end}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+.found{margin-top:24px;display:grid;gap:10px}
+.found h3{font-size:22px}
+.em{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.em b{display:block;font-size:17px}
+.em i{font-style:normal;color:var(--mute);font-size:14px}
+.em label{font-size:13px;color:var(--mute);display:block}
+.em input{width:100%;accent-color:var(--pink);height:28px}
+.em button{min-height:40px;width:40px;padding:0;background:var(--soft);color:var(--ink)}
+.new{font-size:12px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.em{grid-template-columns:minmax(0,1fr) auto}.em .sl{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="input">
+ <div class="wrap">
+  <h2>Nasıl hissediyorsun?</h2>
+  <p class="lead">Duyguyu kelimelere dökmek, beyinde amigdalanın tepkisini azaltan ölçülebilir bir etki yaratıyor.<sup><a href="#r3">3</a></sup> Yani bu kutuya yazmak, ölçümün kendisi kadar değerli.</p>
+  <form class="row" id="f">
+   <textarea id="txt" placeholder="Örn: eski sevgilimi özledim, bugün de çok yorgunum ama akşam arkadaşlarımla konuşunca biraz rahatladım"></textarea>
+   <button class="go" id="go">Analiz et</button>
+  </form>
+  <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
+  <div class="found" id="found"></div>
+ </div>
+</section>
+
+<style>
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:820px){.agrid{grid-template-columns:1fr;gap:28px}}
+.cv{width:min(360px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -30px #3d1033aa;background:#160a14}
+.cv canvas{width:100%;height:100%;display:block}
+.alist{display:grid;gap:14px;margin:22px 0}
+.alist div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.alist i{width:24px;height:24px;border-radius:50%;background:var(--c);margin-top:2px}
+.aimg{margin-top:16px}.aimg img{width:160px;border-radius:14px;display:block;margin-top:8px}
+</style>
+<section id="aura">
+ <div class="wrap agrid">
+  <div class="cv"><canvas id="auraCv" width="540" height="960" aria-label="Duygu aurası görseli"></canvas></div>
+  <div>
+   <h2>Bugünkü auran</h2>
+   <p class="lead">Her ölçüm, iç dünyanı anlatan bir manzaraya dönüşür. Ekran görüntüsünü al ya da kartı indir, arkadaşına “bugün böyleyim” diye gönder.</p>
+   <div class="alist">
+    <div><i style="--c:linear-gradient(180deg,#232458,#a65d8a,#f2a27f)"></i><span><b>Gökyüzü</b> frekansındır: fırtınalı geceden gün doğumuna, oradan altın bir öğleye.</span></div>
+    <div><i style="--c:radial-gradient(circle,#f5efe6 35%,#e8457f 36%)"></i><span><b>Her duygu bir sembol bırakır:</b> özlem denizde bir kâğıt kayık, stres fırtına bulutları, minnettarlık yükselen fenerler, sevgi kalpler.</span></div>
+    <div><i style="--c:#0c050b"></i><span><b>Tepedeki sen:</b> ağır bir günde başın önde, iyi bir günde kolların havada. Arkadaşlarınla vakit geçirdiysen yanında biri oturur.</span></div>
+   </div>
+   <div class="acts"><button class="go" id="auraDl" disabled>Hikâye kartını indir</button><button class="ghost" id="auraImg" disabled>Görsel olarak aç</button></div>
+   <p class="hint" id="auraMsg">Ölçüm yaptığında auran burada oluşur. Şu an örnek bir aura görüyorsun.</p>
+   <div class="aimg" id="aimg"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ladder{margin-top:28px;display:grid;gap:5px}
+.lr{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:12px;align-items:center;font-size:15px}
+.lr .t{height:22px;background:var(--soft);border-radius:6px;position:relative;overflow:hidden}
+.lr .t i{position:absolute;inset:0 auto 0 0;background:var(--line);border-radius:6px}
+.lr.me .t i{background:var(--pink)}.lr.me{font-weight:700}
+.lr.av .t i{background:var(--avg)}
+.lr em{font-style:normal;color:var(--mute);text-align:right}
+.lr.cut{border-top:2px solid var(--ink);padding-top:5px;margin-top:4px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:820px){.kgrid{grid-template-columns:1fr;gap:24px}}
+.stat{font-family:Fraunces,Georgia,serif;font-size:clamp(48px,7vw,72px);line-height:1;color:var(--pink)}
+.facts{display:grid;gap:22px;margin-top:8px}
+.facts p{margin:4px 0 0;color:var(--mute)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:12px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<section id="kiyas">
+ <div class="wrap kgrid">
+  <div>
+   <h2>Ortalama bir insana göre neredesin?</h2>
+   <p class="lead">Hawkins'in skalası 20'den (utanç) 1000'e (aydınlanma) uzanır. 200 noktası, “cesaret”, kritik eşik olarak tanımlanır: altındaki duygular enerjiyi tüketen, üstündekiler üreten durumlar olarak görülür.</p>
+   <div class="key"><span style="--c:var(--pink)">senin seviyen</span><span style="--c:var(--avg)">insanlık ortalaması</span></div>
+   <div class="ladder" id="ladder"></div>
+  </div>
+  <div class="facts">
+   <div><div class="stat">≈ 204</div><p>Hawkins'in insanlık ortalaması için verdiği değer; yani ortalama insan “cesaret” eşiğinin hemen üstünde.<sup><a href="#r10">10</a></sup></p></div>
+   <div><div class="stat">%85</div><p>Hawkins'e göre insanların bu oranı 200 eşiğinin altında yaşıyor. Düşük çıkman çoğunluktan farklı olduğun anlamına gelmez.<sup><a href="#r10">10</a></sup></p></div>
+   <div><div class="stat" id="gap">–</div><p id="gapt">Ölçüm yaptığında ortalamaya olan farkın burada görünecek.</p></div>
+   <p style="font-size:14px">Bu değerler Hawkins'in kendi yöntemine dayanır ve bağımsız bilimsel çalışmalarla doğrulanmamıştır. Bu yüzden kıyası kesin bir ölçüm değil, bir yön gösterici olarak oku. Ayrıntı <a href="#yontem">Yöntem</a> bölümünde.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#herkes{background:var(--alt)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr;gap:24px}}
+.hbig{font-family:Fraunces,Georgia,serif;font-size:clamp(80px,12vw,120px);line-height:.95;color:var(--pink)}
+.hsub{font-size:18px;font-weight:700;margin-top:6px}
+.hnote{font-size:14px;color:var(--mute);margin-top:14px}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:180px;gap:3px;align-items:end;margin-top:20px}
+.hours i{background:var(--line);border-radius:4px 4px 0 0;min-height:3px;position:relative}
+.hours i.on{background:var(--pink)}
+.hlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.hvs{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.hvs div b{display:block;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.1}
+.hvs div span{font-size:14px;color:var(--mute)}
+</style>
+<section id="herkes">
+ <div class="wrap hgrid">
+  <div>
+   <h2 id="herkesH">Şu an herkes nasıl?</h2>
+   <p class="lead">Hawkins'in teorik ortalaması yerine gerçek insanlarla kıyasla: son 24 saatte ölçüm kaydeden herkesin anonim ortalaması.</p>
+   <div style="margin-top:26px"><div class="hbig" id="hNum">–</div><div class="hsub" id="hSub">Topluluk verisi yükleniyor…</div></div>
+   <div class="hvs" id="hVs"></div>
+   <p class="hnote">Paylaşılan tek şey ölçüm sonucu (sayı), saati ve ülke bilgisi. Yazdığın metin, hislerinin adları ve mektupların asla paylaşılmaz. Katılmak istemezsen Günlük bölümündeki kutucuğu kaldırman yeterli.</p>
+  </div>
+  <div>
+   <h3 style="font-size:22px">Günün saatlerine göre topluluk frekansı</h3>
+   <p class="hint">Son 30 günde kaydedilen tüm ölçümler. Şu anki saat pembe.</p>
+   <div class="hours" id="hours"></div>
+   <div class="hlab"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#yukselt{background:var(--plum);color:#fff}
+#yukselt .lead{color:#f0cfe0}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;margin-top:32px}
+.rec{background:#ffffff10;border:1px solid #ffffff22;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.rec.top{background:#fff;color:#22101d}
+.rec.top .why{color:#6e4c64}
+.rec h3{font-size:22px}
+.rec .tag{font-size:13px;font-weight:700;color:var(--pink)}
+.rec .why{color:#f0cfe0;font-size:15px;margin:0}
+.rec .jump{display:flex;align-items:baseline;gap:10px;font-family:Fraunces,Georgia,serif;font-size:30px;margin-top:auto}
+.rec .jump small{font-family:"DM Sans",sans-serif;font-size:14px;opacity:.75}
+.rec .jump b{color:var(--pink)}
+.rec .src{font-size:13px;opacity:.75}
+</style>
+<section id="yukselt">
+ <div class="wrap">
+  <h2>Frekansını nasıl yükseltirsin?</h2>
+  <p class="lead" id="recLead">Her öneri araştırmalarla desteklenen bir alışkanlık. Ölçüm yaptığında öneriler sana göre sıralanır ve her birini uygularsan tahmini indeksinin nereye çıkacağı hesaplanır.</p>
+  <div class="recs" id="recs"></div>
+ </div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:48px;margin-top:36px}
+.sgrid h3{font-size:26px;margin-bottom:10px}
+.sgrid p{margin:0 0 12px}
+.spiral{margin-top:44px;background:var(--alt);border-radius:24px;padding:28px}
+.spiral h3{font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:20px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;margin-bottom:8px}
+.steps b{display:block}.steps span{font-size:14px;color:var(--mute)}
+.steps .loop{background:var(--plum);color:#fff;border:0}.steps .loop span{color:#f0cfe0}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr 1fr}}
+.quote{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3vw,28px);line-height:1.25;border-left:4px solid var(--pink);padding-left:20px;margin:28px 0 0;max-width:36ch}
+</style>
+<section id="bilim">
+ <div class="wrap">
+  <h2>Bunun arkasındaki bilim</h2>
+  <p class="lead">“Frekans” bir metafor; ama altında yatan fikir, yani duygu durumunun alışkanlıklarla değişebileceği ve bu değişimin beyinde iz bıraktığı, nörobilimin sağlam bulgularından.</p>
+  <div class="sgrid">
+   <div>
+    <h3>Beyin değişebilir: nöroplastisite</h3>
+    <p>Beyin sabit bir yapı değil. Tekrarlanan düşünce, duygu ve davranışlar nöronlar arasındaki bağlantıları güçlendirir; kullanılmayan yollar zayıflar. Hebb'in klasik ilkesiyle: birlikte ateşlenen nöronlar birbirine bağlanır.<sup><a href="#r1">1</a></sup></p>
+    <p>Davidson ve McEwen'in derlemesi, düzenli egzersizden bilişsel terapiye ve meditasyona kadar uzanan uygulamaların beyinde plastisiteyle ilişkili değişiklikler yarattığını ve iyi oluşun eğitimle güçlendirilebileceğini gösteriyor.<sup><a href="#r2">2</a></sup> Tersi de geçerli: süregelen stres amigdalanın bazı bölgelerini büyütürken hipokampüs ve prefrontal korteks üzerinde ters yönde etki yapıyor.</p>
+    <p>Somut bir örnek: 8 haftalık bir farkındalık (MBSR) programına katılanlarda öğrenme, hafıza ve duygu düzenlemeyle ilgili bölgelerde, sol hipokampüs dahil, gri madde yoğunluğu arttı.<sup><a href="#r4">4</a></sup></p>
+   </div>
+   <div>
+    <h3>İyi hissetmek neden “iyi şeyleri” getirir?</h3>
+    <p>Bunun bilimsel açıklaması çekim değil, dikkat. Fredrickson'ın <i>genişlet ve inşa et</i> teorisine göre olumlu duygular, o an düşünebildiğin ve yapabildiğin şeylerin yelpazesini genişletiyor; zamanla da kalıcı kaynaklar inşa ediyor: fiziksel, zihinsel, sosyal ve psikolojik.<sup><a href="#r5">5</a></sup></p>
+    <p>Pratikte bu şu demek: iyi hissettiğinde daha çok fırsat fark ediyorsun, yeni şeyleri denemeye daha açıksın ve insanlarla daha kolay bağ kuruyorsun. Olumsuz duygular ise dikkati daraltıyor; bu hayatta kalma için faydalı, ama uzun sürdüğünde seçeneklerini görünmez kılıyor.</p>
+    <p>Kötü olayları sen çekmiyorsun. Ama duygu durumun, o olaylarla nasıl başa çıkacağını ve sonrasında neleri fark edeceğini etkiliyor.</p>
+   </div>
+  </div>
+  <div class="spiral">
+   <h3>Yukarı doğru sarmal</h3>
+   <div class="steps">
+    <div><b>Fark et</b><span>Ne hissettiğini yakala</span></div>
+    <div><b>Adlandır</b><span>Duyguya isim ver, yaz</span></div>
+    <div><b>Küçük bir eylem</b><span>Yürüyüş, nefes, bir mesaj</span></div>
+    <div><b>Olumlu duygu</b><span>Kısa bir rahatlama ya da keyif</span></div>
+    <div><b>Dikkat genişler</b><span>Daha çok seçenek görürsün</span></div>
+    <div class="loop"><b>Yol güçlenir</b><span>Tekrar ettikçe kalıcı hale gelir ↺</span></div>
+   </div>
+  </div>
+  <p class="quote">Duygu durumun bir kader değil, bir alışkanlık. Alışkanlıklar da değişir.</p>
+ </div>
+</section>
+
+<style>
+#gunluk{background:var(--alt)}
+.chart{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.chart svg{display:block;width:100%;height:280px}
+.empty{color:var(--mute);padding:60px 12px;text-align:center}
+.log{margin-top:18px;display:grid;gap:8px}
+.log div{display:grid;grid-template-columns:150px 60px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:15px}
+.log b{font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--pink)}
+.log span{color:var(--mute)}
+.log button{min-height:36px;width:36px;padding:0;background:transparent;color:var(--mute)}
+@media(max-width:600px){.log div{grid-template-columns:minmax(0,1fr) auto auto}.log span{grid-column:1/-1;grid-row:2}}
+.io{margin-top:20px}
+.io summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.io textarea{min-height:90px;font-size:14px;margin:10px 0}
+.share{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:44px;cursor:pointer}
+.share input{width:20px;height:20px;accent-color:var(--pink)}
+.calw{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.calw h3{font-size:22px}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(13px,1fr);gap:3px;margin-top:14px;min-width:760px}
+.cal i{border-radius:3px;background:var(--soft);aspect-ratio:1}
+.calk{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin-top:10px}
+.calk i{width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2d2463,#a8318f,#e8457f,#f2875f,#f8c64a,#cde86a)}
+.det{margin-top:28px;background:var(--plum);color:#fff;border-radius:24px;padding:26px}
+.det .hint{color:#f0cfe0}
+.dhead{display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}
+.det h3{font-size:26px}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+.ins div{background:#ffffff12;border-radius:16px;padding:16px}
+.ins b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.1}
+.ins .up{color:#cde86a}.ins .dn{color:#ff8fb4}
+.ins span{color:#f0cfe0;font-size:15px}
+.prog{height:10px;background:#ffffff1f;border-radius:5px;margin-top:16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--pink)}
+.aiw{margin-top:16px;border-left:3px solid var(--pink);padding-left:14px;color:#fde6f0;max-width:75ch}
+.demo{display:inline-block;font-size:13px;background:var(--pink);border-radius:999px;padding:2px 10px;margin-top:10px}
+.lstat{display:flex;gap:32px;flex-wrap:wrap;margin-top:20px}
+.lstat div b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;color:var(--pink);line-height:1.1}
+.lstat div span{font-size:14px;color:var(--mute)}
+</style>
+<section id="gunluk">
+ <div class="wrap">
+  <h2>Günlüğün</h2>
+  <p class="lead">Nöroplastisite tekrarla çalışır; tek bir ölçüm değil, zaman içindeki yön önemli. Üyelik gerekmez: kayıtların sadece bu tarayıcıda saklanır.</p>
+  <div class="acts" style="margin-top:18px;align-items:center"><button class="go" id="saveBtn" disabled>Şu anki ölçümü kaydet</button><label class="share"><input type="checkbox" id="shareCk" checked> Sonucumu topluluk ortalamasına anonim olarak ekle</label></div>
+  <div class="lstat" id="lstat"></div>
+  <div class="calw"><h3>Duygu takvimin</h3><p class="hint">Son 12 ay. Her kare bir gün, rengi o günün ortalama frekansı.</p><div class="scroll"><div class="cal" id="cal"></div></div><div class="calk"><span>düşük</span><i></i><span>yüksek</span></div></div>
+  <div class="chart"><svg id="chart" role="img" aria-label="Zaman içindeki frekans indeksi grafiği"></svg></div>
+  <div class="log" id="log"></div>
+  <div class="det">
+   <div class="dhead"><div><h3>Örüntü dedektifi</h3><p class="hint" id="detSub">Kayıtların arttıkça seni neyin yükseltip neyin düşürdüğünü bulur.</p></div><button class="ghost" id="demoBtn">Örnek verilerle göster</button></div>
+   <div id="detBody"></div>
+  </div>
+  <details class="io">
+   <summary>Kayıtlarımı dışa / içe aktar</summary>
+   <p class="hint">Başka bir cihaza taşımak için: dışa aktarılan metni kopyala, diğer cihazda bu kutuya yapıştırıp içe aktar.</p>
+   <textarea id="ioTxt" aria-label="Kayıt verisi"></textarea>
+   <div class="acts"><button class="ghost" id="exp">Kopyala</button><button class="ghost" id="imp">İçe aktar</button><button class="ghost" id="wipe">Tüm kayıtları sil</button></div>
+   <p class="hint" id="ioMsg"></p>
+  </details>
+ </div>
+</section>
+
+<style>
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:820px){.bgrid{grid-template-columns:1fr}}
+.orb{width:min(320px,80vw);aspect-ratio:1;margin:0 auto;border-radius:50%;display:grid;place-items:center;position:relative}
+.orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#e8457f 0%,#a8318f 55%,#3d1033 100%);transform:scale(.55);transition:transform 1s ease-in-out}
+.orb b{position:relative;color:#fff;font-size:19px;max-width:48%;font-family:Fraunces,Georgia,serif;text-align:center}
+.orb small{display:block;font-family:"DM Sans",sans-serif;font-size:15px;opacity:.85}
+.howto{counter-reset:h;display:grid;gap:12px;margin:20px 0}
+.howto div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.howto div::before{counter-increment:h;content:counter(h);width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700}
+</style>
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:820px){.mk{grid-template-columns:1fr;gap:24px}}
+.mk textarea{min-height:170px;margin-top:18px;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.45}
+.mlist{display:grid;gap:12px}
+.ml{background:var(--alt);border-radius:18px;padding:16px 18px}
+.ml small{color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ml small button{min-height:32px;padding:0 10px;background:transparent;color:var(--mute);font-weight:500}
+.ml p{margin:6px 0 0;font-family:Fraunces,Georgia,serif;font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ml.sealed p{filter:blur(6px);user-select:none}
+.mempty{color:var(--mute);background:var(--alt);border-radius:18px;padding:24px}
+</style>
+<section id="mektup">
+ <div class="wrap mk">
+  <div>
+   <h2>Gelecekteki sana mektup</h2>
+   <p class="lead">İyi hissettiğin bir anda, zor bir gün yaşayacak olan kendine yaz. İndeksin 200'ün altına düştüğü bir gün site bu mektuplardan birini sana gösterir. O gün en çok ihtiyaç duyduğun ses, kendi sesin olabilir.</p>
+   <textarea id="mTxt" placeholder="Sevgili ben, şu an bunu okuyorsan zor bir gün geçiriyorsun. Şunu hatırla…" aria-label="Mektup"></textarea>
+   <div class="acts" style="margin-top:12px"><button class="go" id="mSave">Mektubu mühürle</button></div>
+   <p class="hint" id="mMsg">Mektuplar sadece bu tarayıcıda saklanır. Mühürlenen mektuplar o güne kadar bulanık kalır.</p>
+  </div>
+  <div class="mlist" id="mList"></div>
+ </div>
+</section>
+
+<style>
+#program{background:var(--plum);color:#fff}
+#program .lead{color:#f0cfe0}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:32px}
+@media(max-width:820px){.pg{grid-template-columns:1fr;gap:24px}}
+.today{background:#fff;color:#22101d;border-radius:24px;padding:28px}
+.today small{color:var(--pink);font-weight:700}
+.today h3{font-size:clamp(26px,3.4vw,34px);margin:8px 0 10px}
+.today p{color:#6e4c64;margin:0 0 18px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days button{min-height:52px;border-radius:14px;background:#ffffff14;color:#f0cfe0;padding:0;font-weight:700;display:grid;place-items:center;font-size:15px}
+.days button.done{background:var(--pink);color:#fff}
+.days button.now{outline:2px solid #fff;outline-offset:2px}
+.days button.lock{opacity:.4}
+.pstat{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.pstat b{display:block;font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1.1}
+.pstat span{font-size:14px;color:#f0cfe0}
+.pend{margin-top:18px;color:#f0cfe0;font-size:15px}
+</style>
+<section id="program">
+ <div class="wrap">
+  <h2>21 günlük yeniden bağlanma</h2>
+  <p class="lead">Yeni bir alışkanlığın beyinde iz bırakması için tekrar gerekir. Her gün tek bir küçük görev; hepsi bu sitede anlatılan araştırmalara dayanıyor.</p>
+  <div class="pg">
+   <div class="today" id="today"></div>
+   <div><div class="days" id="days"></div><div class="pstat" id="pstat"></div><p class="pend" id="pend"></p></div>
+  </div>
+ </div>
+</section>
+
+<section id="nefes">
+ <div class="wrap bgrid">
+  <div>
+   <h2>5 dakikalık döngüsel iç çekiş</h2>
+   <p class="lead">Stanford'da yapılan randomize kontrollü bir çalışmada günde 5 dakikalık nefes egzersizleri ruh halini iyileştirdi; en etkilisi uzun nefes vermeye odaklanan “döngüsel iç çekiş” oldu ve aynı süredeki farkındalık meditasyonundan daha fazla iyileşme sağladı.<sup><a href="#r6">6</a></sup></p>
+   <div class="howto">
+    <div><span>Burnundan derin bir nefes al.</span></div>
+    <div><span>Ciğerlerin dolunca burnundan kısa bir nefes daha ekle.</span></div>
+    <div><span>Ağzından yavaşça, tamamen boşalana kadar ver.</span></div>
+   </div>
+   <div class="acts"><button class="go" id="bStart">Başlat</button><button class="ghost" id="bStop" disabled>Durdur</button></div>
+  </div>
+  <div class="orb" aria-live="polite"><i id="orbI"></i><b id="orbT">Başlamaya hazır<small>5:00</small></b></div>
+ </div>
+</section>
+
+<style>
+#yontem{background:var(--alt)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;margin-top:28px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.m h3{font-size:20px;margin-bottom:8px}
+.m p{margin:0 0 8px;font-size:15.5px}
+.formula{font-family:Fraunces,Georgia,serif;font-size:20px;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.lib{margin-top:28px}
+.lib summary{cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:14px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cat h4{margin:0 0 10px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);color:var(--ink);font-weight:500;padding:0 14px;display:inline-flex;gap:8px;align-items:center}
+.chip b{font-size:13px;color:var(--mute);font-weight:500}
+.chip.on{background:var(--pink);color:#fff}.chip.on b{color:#ffe0ec}
+.add{margin-top:16px;background:var(--plum);color:#fff;border-radius:18px;padding:18px}
+.add h4{margin:0 0 12px;font-size:16px}
+.add form{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:10px}
+.add input,.add select{min-height:44px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:#22101d;font-size:16px}
+@media(max-width:760px){.add form{grid-template-columns:1fr 1fr}.add form input:first-child{grid-column:1/-1}}
+</style>
+<section id="yontem">
+ <div class="wrap">
+  <h2>Nasıl hesaplıyoruz?</h2>
+  <p class="lead">Şeffaflık önemli: sonucun nereden geldiğini, neyi ölçtüğünü ve neyi ölçmediğini burada açıkça yazıyoruz.</p>
+  <div class="mgrid">
+   <div class="m"><h3>1. Duyguların çıkarılması</h3><p>Yazdığın metin bir dil modeline (Claude) gönderilir. Model metni kelime parçalarına göre değil anlamına göre okur: “sevgilimi özledim” sevgi değil özlem olarak, “mutlu değilim” mutluluk değil olarak değerlendirilir. Her duygu için 1–5 arası bir yoğunluk ve kısa bir gerekçe döner; hepsini sen onaylar ya da düzeltirsin.</p></div>
+   <div class="m"><h3>2. İndeksin hesaplanması</h3><p>Her duygunun skalada bir aralığı vardır. Sonuç, yoğunluğa göre ağırlıklandırılmış ortalamadır:</p><div class="formula">alt = Σ(yᵢ · minᵢ) / Σ yᵢ</div><div class="formula">üst = Σ(yᵢ · maxᵢ) / Σ yᵢ</div><p>Gösterilen sayı bu iki değerin ortasıdır. Öneri kartları, ilgili davranışı orta yoğunlukla eklediğinde bu ortalamanın nasıl değişeceğini gösterir.</p></div>
+   <div class="m"><h3>3. Skalanın kaynağı ve sınırları</h3><p>Seviye adları ve sınırları David R. Hawkins'in <i>Power vs. Force</i> kitabındaki bilinç haritasından alınmıştır.<sup><a href="#r10">10</a></sup> Hawkins bu değerleri kas testi (uygulamalı kinesiyoloji) ile belirlediğini söyler; bu yöntem bilimsel olarak doğrulanmamıştır ve sayılar fiziksel bir frekansı (Hz) ölçmez.</p><p>Bu yüzden indeksi sıralı bir duygu haritası olarak kullanıyoruz: korkunun kabulden, kabulün huzurdan “aşağıda” olduğunu söyleyen sezgisel bir sıra. Önerilerin etkileri ise skala değil, aşağıdaki hakemli çalışmalar tarafından destekleniyor.</p></div>
+   <div class="m"><h3>4. Bu site ne değildir?</h3><p>Bir tanı aracı değildir ve psikolojik ya da tıbbi bir değerlendirmenin yerini tutmaz. Uzun süredir kendini kötü hissediyorsan bir uzmana danışmak en etkili adımdır. Acil bir durumda 112'yi ara.</p><p>Gizlilik: Kayıtların ve mektupların sadece senin tarayıcında tutulur. Analiz için yazdığın metin Anthropic’in Claude modeline gönderilir, ama bu sitede saklanmaz. Topluluk ortalamasına katılırsan yalnızca sonuç sayısı, saati ve ülke bilgisi anonim olarak kaydedilir.</p></div>
+  </div>
+  <details class="lib">
+   <summary>Duygu kütüphanesi ve değer aralıkları</summary>
+   <p class="hint">Bir maddeye tıklayarak ölçümüne elle ekleyebilirsin. Yapay zekâ listede olmayan bir his bulursa onu “yeni” etiketiyle buraya ekler.</p>
+   <div class="cats" id="cats"></div>
+   <div class="add">
+    <h4>Yeni madde ekle</h4>
+    <form id="af">
+     <input id="an" placeholder="Ad (örn: migren)" required aria-label="Ad">
+     <select id="ac" aria-label="Kategori"></select>
+     <input id="amin" type="number" min="0" max="1000" placeholder="Min" required aria-label="En düşük değer">
+     <input id="amax" type="number" min="0" max="1000" placeholder="Max" required aria-label="En yüksek değer">
+     <button class="go">Ekle</button>
+    </form>
+   </div>
+   <div class="acts" style="margin-top:12px"><button class="ghost" id="clr">Seçimi temizle</button><button class="ghost" id="del">Silme modu: kapalı</button><button class="ghost" id="rst">Kütüphaneyi sıfırla</button></div>
+  </details>
+ </div>
+</section>
+
+<style>
+.refs{margin-top:24px;padding-left:0;list-style:none;counter-reset:r;display:grid;gap:12px;max-width:95ch}
+.refs li{display:grid;grid-template-columns:36px minmax(0,1fr);font-size:15px}
+.refs li::before{counter-increment:r;content:counter(r);font-weight:700;color:var(--pink)}
+.refs li:target{background:var(--soft);border-radius:8px}
+.refs a{overflow-wrap:anywhere}
+footer{background:var(--plum);color:#f0cfe0;padding:36px 0;font-size:14px}
+footer b{color:#fff;font-family:Fraunces,Georgia,serif;font-size:20px}
+footer p{margin:8px 0 0}
+</style>
+<section id="kaynak">
+ <div class="wrap">
+  <h2>Kaynakça</h2>
+  <ol class="refs">
+   <li id="r1"><span>Hebb, D. O. (1949). <i>The Organization of Behavior: A Neuropsychological Theory.</i> New York: Wiley.</span></li>
+   <li id="r2"><span>Davidson, R. J., &amp; McEwen, B. S. (2012). Social influences on neuroplasticity: Stress and interventions to promote well-being. <i>Nature Neuroscience, 15</i>(5), 689–695. <a href="https://doi.org/10.1038/nn.3093">doi:10.1038/nn.3093</a></span></li>
+   <li id="r3"><span>Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., &amp; Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. <i>Psychological Science, 18</i>(5), 421–428. <a href="https://doi.org/10.1111/j.1467-9280.2007.01916.x">doi:10.1111/j.1467-9280.2007.01916.x</a></span></li>
+   <li id="r4"><span>Hölzel, B. K., Carmody, J., Vangel, M., Congleton, C., Yerramsetti, S. M., Gard, T., &amp; Lazar, S. W. (2011). Mindfulness practice leads to increases in regional brain gray matter density. <i>Psychiatry Research: Neuroimaging, 191</i>(1), 36–43. <a href="https://doi.org/10.1016/j.pscychresns.2010.08.006">doi:10.1016/j.pscychresns.2010.08.006</a></span></li>
+   <li id="r5"><span>Fredrickson, B. L. (2001). The role of positive emotions in positive psychology: The broaden-and-build theory of positive emotions. <i>American Psychologist, 56</i>(3), 218–226. <a href="https://doi.org/10.1037/0003-066X.56.3.218">doi:10.1037/0003-066X.56.3.218</a></span></li>
+   <li id="r6"><span>Balban, M. Y., Neri, E., Kogon, M. M., Weed, L., Nouriani, B., Jo, B., Holl, G., Zeitzer, J. M., Spiegel, D., &amp; Huberman, A. D. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. <i>Cell Reports Medicine, 4</i>(1), 100895. <a href="https://doi.org/10.1016/j.xcrm.2022.100895">doi:10.1016/j.xcrm.2022.100895</a></span></li>
+   <li id="r7"><span>Singh, B., Olds, T., Curtis, R., et al. (2023). Effectiveness of physical activity interventions for improving depression, anxiety and distress: An overview of systematic reviews. <i>British Journal of Sports Medicine, 57</i>(18), 1203–1209. <a href="https://doi.org/10.1136/bjsports-2022-106195">doi:10.1136/bjsports-2022-106195</a></span></li>
+   <li id="r8"><span>Bratman, G. N., Hamilton, J. P., Hahn, K. S., Daily, G. C., &amp; Gross, J. J. (2015). Nature experience reduces rumination and subgenual prefrontal cortex activation. <i>PNAS, 112</i>(28), 8567–8572. <a href="https://doi.org/10.1073/pnas.1510459112">doi:10.1073/pnas.1510459112</a></span></li>
+   <li id="r9"><span>Emmons, R. A., &amp; McCullough, M. E. (2003). Counting blessings versus burdens: An experimental investigation of gratitude and subjective well-being in daily life. <i>Journal of Personality and Social Psychology, 84</i>(2), 377–389. <a href="https://doi.org/10.1037/0022-3514.84.2.377">doi:10.1037/0022-3514.84.2.377</a></span></li>
+   <li id="r10"><span>Hawkins, D. R. (1995). <i>Power vs. Force: The Hidden Determinants of Human Behavior.</i> Sedona: Veritas Publishing. (Gözden geçirilmiş baskı: Hay House, 2002.)</span></li>
+   <li id="r11"><span>Walker, M. P., &amp; van der Helm, E. (2009). Overnight therapy? The role of sleep in emotional brain processing. <i>Psychological Bulletin, 135</i>(5), 731–748. <a href="https://doi.org/10.1037/a0016570">doi:10.1037/a0016570</a></span></li>
+   <li id="r12"><span>Holt-Lunstad, J., Smith, T. B., &amp; Layton, J. B. (2010). Social relationships and mortality risk: A meta-analytic review. <i>PLoS Medicine, 7</i>(7), e1000316. <a href="https://doi.org/10.1371/journal.pmed.1000316">doi:10.1371/journal.pmed.1000316</a></span></li>
+  </ol>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <b>frekans.</b>
+  <p>Bir öz-farkındalık aracıdır; tanı koymaz, tedavi önermez. Kendine zarar verme düşüncen varsa ya da acil bir durumdaysan 112'yi ara.</p>
+ </div>
+</footer>
+
+<script>
+{
+const DEF=[
+ {c:"Olumsuz hisler",items:[["utanç",20,30],["suçluluk",30,45],["umutsuzluk",40,60],["üzüntü",60,90],["kalp kırıklığı",55,90],["özlem",70,110],["hayal kırıklığı",70,110],["yalnızlık",60,100],["korku",90,110],["kaygı",90,120],["kırgınlık",80,120],["stres",100,140],["kıskançlık",110,140],["öfke",140,160]]},
+ {c:"Fiziksel durum",items:[["hastalık",50,100],["grip",70,110],["uykusuzluk",90,140],["baş ağrısı",90,130],["yorgunluk",100,150],["dinlenmiş",250,320],["enerjik",300,380]]},
+ {c:"Olumlu hisler",items:[["cesaret",200,230],["merak",260,320],["umut",300,350],["rahatlama",300,360],["kabul",340,380],["heyecan",320,400],["sevgi",480,520],["mutluluk",500,560],["minnettarlık",520,580],["huzur",580,640]]},
+ {c:"Aktiviteler",items:[["sosyal medya",120,200],["duyguyu yazmak",300,380],["spor",300,400],["müzik",350,450],["arkadaşlarla vakit",350,450],["nefes egzersizi",380,480],["doğa yürüyüşü",400,500],["meditasyon",450,600]]}
+];
+const LV=[[20,"Utanç"],[30,"Suçluluk"],[50,"İlgisizlik"],[75,"Keder"],[100,"Korku"],[125,"İstek"],[150,"Öfke"],[175,"Gurur"],[200,"Cesaret"],[250,"Tarafsızlık"],[310,"İsteklilik"],[350,"Kabul"],[400,"Akıl"],[500,"Sevgi"],[540,"Neşe"],[600,"Huzur"],[700,"Aydınlanma"]];
+const AVG=204;
+const REC=[
+ {id:"nefes",t:"5 dakika döngüsel iç çekiş",add:"nefes egzersizi",why:"Uzun nefes verme parasempatik sistemi devreye sokar; günlük 5 dakika ruh halini iyileştirip kaygıyı azalttı.",src:6,for:["kaygı","stres","korku","öfke"]},
+ {id:"doga",t:"Doğada 90 dakika yürüyüş",add:"doğa yürüyüşü",why:"Doğada yürüyenlerde olumsuz düşüncelere takılma ve bununla ilişkili beyin bölgesinin aktivitesi azaldı; şehirde yürüyenlerde azalmadı.",src:8,for:["üzüntü","özlem","kalp kırıklığı","umutsuzluk","stres"]},
+ {id:"spor",t:"Haftada birkaç kez hareket",add:"spor",why:"1000'den fazla denemeyi kapsayan bir şemsiye derleme, fiziksel aktivitenin depresyon, kaygı ve stres belirtilerinde orta düzeyde iyileşme sağladığını gösterdi.",src:7,for:["yorgunluk","üzüntü","kaygı","stres","öfke"]},
+ {id:"min",t:"Minnettarlık listesi",add:"minnettarlık",why:"Minnet duyduğu şeyleri düzenli yazanların iyi oluşu, yüklerini yazanlara göre arttı; en tutarlı etki olumlu duyguda görüldü.",src:9,for:["umutsuzluk","hayal kırıklığı","kıskançlık","üzüntü"]},
+ {id:"bag",t:"Birini ara, birlikte vakit geçir",add:"arkadaşlarla vakit",why:"148 çalışmanın meta-analizinde güçlü sosyal ilişkiler, hayatta kalma şansında sigara gibi bilinen risk faktörleriyle kıyaslanabilir bir etki gösterdi.",src:12,for:["yalnızlık","özlem","kalp kırıklığı","kırgınlık"]},
+ {id:"uyku",t:"Bu gece erken ve düzenli uyu",add:"dinlenmiş",why:"Uyku, özellikle REM evresi, günün duygusal deneyimlerini işler ve ertesi gün duygusal tepkiselliği dengeler.",src:11,for:["yorgunluk","uykusuzluk","öfke","kaygı","grip","hastalık"]},
+ {id:"yaz",t:"Hissettiğini adlandır ve yaz",add:"duyguyu yazmak",why:"Duyguyu kelimeye dökmek amigdalanın tepkisini azaltıp prefrontal düzenleme bölgelerini çalıştırıyor.",src:3,for:["öfke","korku","kaygı","kırgınlık","utanç","suçluluk"]},
+ {id:"med",t:"8 hafta farkındalık pratiği",add:"meditasyon",why:"8 haftalık programdan sonra hafıza ve duygu düzenlemeyle ilgili bölgelerde gri madde yoğunluğu arttı.",src:4,for:["stres","kaygı","umutsuzluk"]}
+];
+const W=["çok az","az","orta","yoğun","çok yoğun"];
+const K="frekans-v2",KL="frekans-log-v1",$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const low=s=>String(s).trim().toLocaleLowerCase("tr");
+const clone=()=>DEF.map(g=>({c:g.c,items:g.items.map(([n,a,b])=>({n,a,b}))}));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let data=load(K,null)||clone();
+DEF.forEach((g,gi)=>{let tg=data.find(x=>x.c===g.c);if(!tg){tg={c:g.c,items:[]};data.push(tg)}g.items.forEach(([n,a,b])=>{if(!data.some(x=>x.items.some(i=>i.n===n)))tg.items.push({n,a,b})})});
+let logs=load(KL,[]);
+let picked=new Map(),delMode=false,sample=null,busy=false,order=null,cur=null;
+const save=()=>store(K,data);
+const all=()=>data.flatMap(g=>g.items);
+const find=n=>all().find(i=>i.n===n);
+const MAX=800,pct=v=>Math.min(100,Math.max(0,v/MAX*100));
+const lvOf=v=>(LV.filter(l=>l[0]<=v).pop()||LV[0])[1];
+
+{const s=$("spec");[0,200,400,600,800].forEach(v=>{const t=document.createElement("span");t.className="tick";t.style.left=pct(v)+"%";t.textContent=v;if(v===0)t.style.transform="none";if(v===800)t.style.transform="translateX(-100%)";s.appendChild(t)});$("avg").style.left=pct(AVG)+"%"}
+
+function score(list){
+ if(!list.length)return null;
+ const tw=list.reduce((s,p)=>s+p.w,0);
+ const lo=Math.round(list.reduce((s,p)=>s+p.a*p.w,0)/tw),hi=Math.round(list.reduce((s,p)=>s+p.b*p.w,0)/tw);
+ return{lo,hi,mid:Math.round((lo+hi)/2)};
+}
+function render(){
+ $("cats").innerHTML=data.map((g,gi)=>`<div class="cat"><h4>${esc(g.c)}</h4><div class="chips">${g.items.map((i,ii)=>`<button class="chip${picked.has(i.n)?" on":""}" data-g="${gi}" data-i="${ii}">${delMode?"✕ ":""}${esc(i.n)} <b>${i.a}–${i.b}</b></button>`).join("")}</div></div>`).join("");
+ $("ac").innerHTML=data.map((g,gi)=>`<option value="${gi}">${esc(g.c)}</option>`).join("");
+ const it=[...picked.values()];
+ $("found").innerHTML=it.length?`<h3>Algılanan hislerin</h3>`+it.map(p=>`<div class="em"><div><b>${esc(p.n)}${p.isNew?'<span class="new">yeni</span>':""}</b><i>${p.a}–${p.b}${p.why?" · "+esc(p.why):""}</i></div><div class="sl"><label for="w-${esc(p.n)}">Yoğunluk: ${W[p.w-1]}</label><input type="range" min="1" max="5" step="1" value="${p.w}" id="w-${esc(p.n)}" data-w="${esc(p.n)}"></div><button data-x="${esc(p.n)}" aria-label="${esc(p.n)} kaldır">×</button></div>`).join(""):"";
+ calc();
+}
+function calc(){
+ const it=[...picked.values()],r=score(it);cur=r;
+ const band=$("band"),pin=$("pin"),you=$("you");
+ $("saveBtn").disabled=!r;
+ if(!r){$("num").textContent="–";$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
+ $("num").textContent=r.mid;
+ $("lvl").textContent="Seviye: "+lvOf(r.mid);
+ $("rng").textContent=`Tahmini aralık ${r.lo}–${r.hi} · ${it.length} duygunun yoğunluğa göre ortalaması`;
+ const d=r.mid-AVG;
+ $("cmp").hidden=false;$("cmp").textContent=d>=0?`Ortalama insanın ${d} puan üstündesin`:`Ortalama insanın ${-d} puan altındasın`;
+ $("gap").textContent=(d>=0?"+":"−")+Math.abs(d);
+ $("gapt").textContent=d>=0?"Şu an insanlık ortalamasının üzerindesin. Bunu kalıcı kılan şey tekrar.":"Şu an ortalamanın altındasın. Bu bir anlık durum, aşağıdaki öneriler tam da bu an için.";
+ band.style.opacity=pin.style.opacity=you.style.opacity=1;
+ band.style.left=pct(r.lo)+"%";band.style.width=Math.max(1.5,pct(r.hi)-pct(r.lo))+"%";
+ pin.style.left=you.style.left=pct(r.mid)+"%";
+ ladder(r.mid);recs(r);auraUI();letterCheck();if(typeof sndUI==="function"){sndUI();drawHerkes()}
+}
+function ladder(v){
+ const me=v==null?null:lvOf(v),av=lvOf(AVG);
+ $("ladder").innerHTML=[...LV].reverse().map(([n,name])=>`<div class="lr${name===me?" me":""}${name===av&&name!==me?" av":""}${n===200?" cut":""}"><span>${name}${name===me?" · sen":""}</span><div class="t"><i style="width:${(n/700*100).toFixed(1)}%"></i></div><em>${n}</em></div>`).join("");
+}
+function recs(r){
+ const names=[...picked.keys()];
+ let list=REC.map(x=>{
+  const it=find(x.add);let to=null;
+  if(r&&it){const sim=[...picked.values()].filter(p=>p.n!==x.add).concat({a:it.a,b:it.b,w:3});to=score(sim).mid}
+  const rel=x.for.filter(f=>names.includes(f)).length;
+  return{...x,to,rel,gain:to==null?0:to-r.mid};
+ });
+ if(r){const o=order||[];list.sort((a,b)=>{const ai=o.indexOf(a.id),bi=o.indexOf(b.id);if(ai!==bi)return(ai<0?99:ai)-(bi<0?99:bi);return b.rel-a.rel||b.gain-a.gain})}
+ $("recLead").textContent=r?"Sana en uygun olandan başlayarak sıraladık. Her kartta, o alışkanlığı eklersen tahmini indeksinin nereye çıkacağı yazıyor.":"Her öneri araştırmalarla desteklenen bir alışkanlık. Ölçüm yaptığında öneriler sana göre sıralanır ve her birini uygularsan tahmini indeksinin nereye çıkacağı hesaplanır.";
+ $("recs").innerHTML=list.map((x,i)=>`<div class="rec${r&&i===0?" top":""}">${r&&i<3?`<span class="tag">${i===0?"Senin için ilk adım":"Sana uygun"}</span>`:""}<h3>${x.t}</h3><p class="why">${x.why}</p>${r&&x.to!=null?`<div class="jump"><small>tahmini</small>${r.mid} → <b>${x.to}</b><small>${lvOf(x.to)}</small></div>`:""}<span class="src">Kaynak: <a href="#r${x.src}" style="color:inherit">[${x.src}]</a></span></div>`).join("");
+}
+function say(t,warn){const s=$("say");s.hidden=!t;s.textContent=t||"";s.classList.toggle("warn",!!warn)}
+
+$("cats").addEventListener("click",e=>{
+ const b=e.target.closest(".chip");if(!b)return;auraLine=null;
+ const g=data[b.dataset.g],i=g.items[b.dataset.i];
+ if(delMode){g.items.splice(b.dataset.i,1);picked.delete(i.n);save()}
+ else picked.has(i.n)?picked.delete(i.n):picked.set(i.n,{n:i.n,a:i.a,b:i.b,w:3});
+ render();
+});
+$("found").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b){picked.delete(b.dataset.x);render()}});
+$("found").addEventListener("input",e=>{
+ const r=e.target.closest("[data-w]");if(!r)return;
+ const p=picked.get(r.dataset.w);p.w=+r.value;
+ r.previousElementSibling.textContent="Yoğunluk: "+W[p.w-1];calc();
+});
+
+async function callAI(body){
+ const r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(r.status===429){const e=new Error("rate");e.code="rate_limited";throw e}
+ if(r.status===503){const e=new Error("off");e.code="off";throw e}
+ if(!r.ok)throw new Error("ai "+r.status);
+ return r.json();
+}
+async function analyze(t){
+ busy=true;$("go").disabled=true;$("go").textContent="Analiz ediliyor…";say("");
+ try{
+  const list=data.map(g=>g.c+": "+g.items.map(i=>`${i.n} ${i.a}-${i.b}`).join(", ")).join("\n");
+  const r=await callAI({kind:"analyze",text:t,catalog:list,cats:data.map(g=>g.c)});
+  const ms=Array.isArray(r&&r.maddeler)?r.maddeler:[];
+  picked.clear();
+  order=Array.isArray(r&&r.oneriler)?r.oneriler.map(String):null;
+  auraLine=r&&r.manzara?String(r.manzara).slice(0,90):null;
+  ms.forEach(m=>{
+   const n=low(m.ad||"");if(!n||n.length>40)return;
+   const w=Math.min(5,Math.max(1,Math.round(+m.yogunluk||3)));
+   const ex=find(n);
+   if(ex)picked.set(n,{n,a:ex.a,b:ex.b,w,why:String(m.gerekce||"")});
+   else{let a=Math.round(+m.min),b=Math.round(+m.max);if(!isFinite(a)||!isFinite(b))return;a=Math.max(20,Math.min(1000,a));b=Math.max(20,Math.min(1000,b));if(a>b)[a,b]=[b,a];
+    const g=data.find(x=>x.c===m.kategori)||data[0];g.items.push({n,a,b});save();
+    picked.set(n,{n,a,b,w,why:String(m.gerekce||""),isNew:true})}
+  });
+  if(r&&r.kriz){say("Yazdıkların çok ağır bir yükü anlatıyor gibi. Bunu tek başına taşımak zorunda değilsin: şimdi güvendiğin biriyle konuş, acil bir durumdaysan 112'yi ara.",true)}
+  else if(!ms.length)say("Yazdıklarından bir his çıkaramadım. Biraz daha anlatır mısın?");
+  else say(String(r.yorum||""));
+  render();
+  if(!(r&&r.kriz))document.getElementById("olc").scrollIntoView();
+ }catch(e){
+  if(e&&e.code==="off"){fallback(t);$("mode").textContent="Yapay zekâ analizi yakında açılacak. Şimdilik listedeki duyguları adlarıyla tanıyorum; Yöntem bölümündeki kütüphaneden de seçebilirsin.";return}
+  say(e&&e.code==="rate_limited"?"Çok sık istek gönderildi, biraz bekleyip tekrar dene.":"Analiz şu an yapılamadı. Yöntem bölümündeki kütüphaneden elle seçebilirsin.");
+ }finally{busy=false;$("go").disabled=false;$("go").textContent="Analiz et"}
+}
+function fallback(t){
+ const words=low(t).split(/[^a-zçğıöşü]+/i).filter(Boolean);
+ let n=0;all().forEach(i=>{if(i.n.split(" ").every(p=>words.includes(p))){picked.set(i.n,{n:i.n,a:i.a,b:i.b,w:3});n++}});
+ order=null;render();if(!n)say("Yapay zekâ bu görünümde kapalı; şu an sadece kütüphanedeki adları tam olarak tanıyabiliyorum. Yöntem bölümündeki listeden seçebilirsin.");
+}
+$("f").addEventListener("submit",e=>{
+ e.preventDefault();const t=$("txt").value.trim();if(!t||busy)return;
+ analyze(t);
+});
+$("af").addEventListener("submit",e=>{
+ e.preventDefault();
+ const n=low($("an").value);let a=+$("amin").value,b=+$("amax").value;
+ if(!n)return;if(a>b)[a,b]=[b,a];
+ if(find(n)){$("an").value="";$("an").placeholder="Bu ad zaten var";return}
+ data[$("ac").value].items.push({n,a,b});save();$("af").reset();render();
+});
+$("clr").addEventListener("click",()=>{picked.clear();order=null;$("txt").value="";say("");render()});
+$("del").addEventListener("click",()=>{delMode=!delMode;$("del").textContent="Silme modu: "+(delMode?"açık":"kapalı");render()});
+$("rst").addEventListener("click",()=>{data=clone();picked.clear();save();say("");render()});
+
+/* günlük */
+const fmt=ts=>{const d=new Date(ts);return d.toLocaleDateString("tr-TR",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})};
+function drawLog(){
+ const L=[...logs].sort((a,b)=>a.t-b.t);
+ $("log").innerHTML=[...L].reverse().slice(0,30).map(x=>`<div><span style="color:inherit">${esc(fmt(x.t))}</span><b>${+x.mid}</b><span>${esc(lvOf(+x.mid))} · ${esc((x.items||[]).join(", "))}</span><button data-del="${+x.t}" aria-label="Kaydı sil">×</button></div>`).join("");
+ if(L.length){
+  const ms=L.map(x=>+x.mid),av=Math.round(ms.reduce((s,v)=>s+v,0)/ms.length);
+  const last7=L.filter(x=>x.t>Date.now()-7*864e5).map(x=>+x.mid);
+  $("lstat").innerHTML=`<div><b>${L.length}</b><span>ölçüm</span></div><div><b>${av}</b><span>kişisel ortalaman</span></div><div><b>${last7.length?Math.round(last7.reduce((s,v)=>s+v,0)/last7.length):"–"}</b><span>son 7 gün</span></div><div><b>${Math.max(...ms)}</b><span>en yüksek</span></div>`;
+ }else $("lstat").innerHTML="";
+ drawChart();if(typeof drawDet==="function"){drawDet();drawCal();drawProg()}
+}
+function drawChart(){
+ const svg=$("chart"),w=svg.clientWidth||600,h=280,L=[...logs].sort((a,b)=>a.t-b.t);
+ if(!L.length){svg.innerHTML=`<text x="${w/2}" y="140" text-anchor="middle" fill="currentColor" opacity=".6" font-size="15">İlk ölçümünü kaydettiğinde grafiğin burada oluşacak</text>`;return}
+ const pl=40,pr=16,pt=16,pb=30,ymax=Math.max(700,...L.map(x=>+x.hi||0)),X=i=>L.length===1?pl+(w-pl-pr)/2:pl+i*(w-pl-pr)/(L.length-1),Y=v=>pt+(1-v/ymax)*(h-pt-pb);
+ let s="";
+ [0,200,400,600].forEach(v=>{s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".1"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${v}</text>`});
+ s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(AVG)}" y2="${Y(AVG)}" stroke="#7c8bff" stroke-dasharray="5 5" stroke-width="2"/><text x="${w-pr}" y="${Y(AVG)-6}" text-anchor="end" font-size="12" fill="#7c8bff">ortalama 204</text>`;
+ const band=L.map((x,i)=>`${X(i)},${Y(+x.hi)}`).join(" ")+" "+[...L].map((x,i)=>`${X(i)},${Y(+x.lo)}`).reverse().join(" ");
+ if(L.length>1)s+=`<polygon points="${band}" fill="#e8457f" opacity=".15"/>`;
+ s+=`<polyline points="${L.map((x,i)=>`${X(i)},${Y(+x.mid)}`).join(" ")}" fill="none" stroke="#e8457f" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=L.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(+x.mid)}" r="5" fill="#e8457f"><title>${esc(fmt(x.t))}: ${+x.mid}</title></circle>`).join("");
+ const step=Math.max(1,Math.ceil(L.length/Math.max(1,Math.floor((w-pl)/90))));
+ s+=L.map((x,i)=>i%step===0||i===L.length-1?`<text x="${X(i)}" y="${h-8}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">${esc(new Date(x.t).toLocaleDateString("tr-TR",{day:"numeric",month:"short"}))}</text>`:"").join("");
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(drawChart);ro.observe($("chart"));
+$("saveBtn").addEventListener("click",()=>{
+ if(!cur)return;
+ logs.push({t:Date.now(),mid:cur.mid,lo:cur.lo,hi:cur.hi,items:[...picked.keys()]});store(KL,logs);drawLog();pushPulse(cur);
+ $("saveBtn").textContent="Kaydedildi ✓";setTimeout(()=>$("saveBtn").textContent="Şu anki ölçümü kaydet",1800);
+});
+$("log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){logs=logs.filter(x=>x.t!==+b.dataset.del);store(KL,logs);drawLog()}});
+$("exp").addEventListener("click",async()=>{
+ const t=JSON.stringify(logs);$("ioTxt").value=t;
+ try{await navigator.clipboard.writeText(t);$("ioMsg").textContent="Kopyalandı. Diğer cihazda bu kutuya yapıştır."}catch(e){$("ioMsg").textContent="Otomatik kopyalanamadı; kutudaki metni elle kopyala."}
+});
+$("imp").addEventListener("click",()=>{
+ try{const v=JSON.parse($("ioTxt").value);if(!Array.isArray(v))throw 0;
+  const have=new Set(logs.map(x=>x.t));let n=0;
+  v.forEach(x=>{if(x&&isFinite(+x.t)&&isFinite(+x.mid)&&!have.has(+x.t)){logs.push({t:+x.t,mid:+x.mid,lo:+x.lo||+x.mid,hi:+x.hi||+x.mid,items:Array.isArray(x.items)?x.items.map(String).slice(0,10):[]});n++}});
+  store(KL,logs);drawLog();$("ioMsg").textContent=n+" kayıt eklendi.";
+ }catch(e){$("ioMsg").textContent="Bu metin geçerli bir kayıt verisi değil."}
+});
+$("wipe").addEventListener("click",()=>{
+ if($("wipe").dataset.sure){logs=[];store(KL,logs);drawLog();$("wipe").textContent="Tüm kayıtları sil";delete $("wipe").dataset.sure;$("ioMsg").textContent="Kayıtlar silindi."}
+ else{$("wipe").dataset.sure=1;$("wipe").textContent="Emin misin? Tekrar bas";setTimeout(()=>{delete $("wipe").dataset.sure;$("wipe").textContent="Tüm kayıtları sil"},4000)}
+});
+
+/* nefes */
+const PH=[["Nefes al",2000,.85],["Bir nefes daha",1000,1],["Yavaşça ver",6000,.55]];
+let bTimer=null,bEnd=0,bi=0;
+function bStep(){
+ if(Date.now()>=bEnd){bStop("Tamamlandı");return}
+ const [txt,ms,sc]=PH[bi%3],orb=$("orbI");
+ orb.style.transitionDuration=ms+"ms";orb.style.transform=`scale(${sc})`;
+ const left=Math.max(0,Math.ceil((bEnd-Date.now())/1000));
+ $("orbT").innerHTML=`${txt}<small>${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</small>`;
+ bi++;bTimer=setTimeout(bStep,ms);
+}
+function bStop(msg){clearTimeout(bTimer);bTimer=null;$("orbI").style.transitionDuration="1s";$("orbI").style.transform="scale(.55)";$("orbT").innerHTML=`${msg||"Başlamaya hazır"}<small>5:00</small>`;$("bStart").disabled=false;$("bStop").disabled=true}
+$("bStart").addEventListener("click",()=>{bEnd=Date.now()+300000;bi=0;$("bStart").disabled=true;$("bStop").disabled=false;bStep()});
+$("bStop").addEventListener("click",()=>bStop());
+
+
+/* ===== aura ===== */
+const STOPS=[[0,"#2d2463"],[.14,"#5b3596"],[.26,"#a8318f"],[.36,"#e8457f"],[.48,"#f2875f"],[.62,"#f8c64a"],[.8,"#cde86a"],[1,"#ffffff"]];
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function colAt(v){const t=Math.max(0,Math.min(1,v/800));for(let i=1;i<STOPS.length;i++){if(t<=STOPS[i][0]){const[a,ca]=STOPS[i-1],[b,cb]=STOPS[i],k=(t-a)/(b-a),x=hx(ca),y=hx(cb);return x.map((q,j)=>Math.round(q+(y[j]-q)*k))}}return[255,255,255]}
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let s=seed||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%100000)/100000}}
+const SAMPLE_AURA={mid:262,lvl:"Tarafsızlık",items:[{n:"özlem",a:70,b:110,w:3},{n:"umut",a:300,b:350,w:2},{n:"arkadaşlarla vakit",a:350,b:450,w:4},{n:"müzik",a:350,b:450,w:2}],t:0,sample:true,line:"Uzaklara bakıyorsun, ama yanında biri var."};
+function auraModel(){
+ if(!cur)return SAMPLE_AURA;
+ return{mid:cur.mid,lvl:lvOf(cur.mid),items:[...picked.values()],t:auraSeed,line:auraLine};
+}
+let auraSeed=Date.now();
+const SYM={"üzüntü":"rain","umutsuzluk":"rain","kalp kırıklığı":"crack","kırgınlık":"crack","özlem":"boat","yalnızlık":"lamp","korku":"thorns","kaygı":"swirl","stres":"storm","öfke":"lightning","kıskançlık":"storm","utanç":"headcloud","suçluluk":"headcloud","hayal kırıklığı":"fallen","grip":"tea","hastalık":"tea","baş ağrısı":"tea","yorgunluk":"fog","uykusuzluk":"fog","dinlenmiş":"clear","enerjik":"kite","cesaret":"birds","umut":"birds","merak":"constellation","rahatlama":"waves","kabul":"tree","doğa yürüyüşü":"tree","heyecan":"fireworks","sevgi":"hearts","mutluluk":"flowers","minnettarlık":"lanterns","huzur":"lotus","meditasyon":"lotus","sosyal medya":"screens","duyguyu yazmak":"letters","spor":"path","müzik":"notes","arkadaşlarla vakit":"friend","nefes egzersizi":"breath"};
+const SYMK=[["yağmur","rain"],["ağla","rain"],["yas","rain"],["kork","thorns"],["panik","swirl"],["endişe","swirl"],["sinir","lightning"],["kız","lightning"],["yalnız","lamp"],["özle","boat"],["hasret","boat"],["yorg","fog"],["uyku","fog"],["hasta","tea"],["ağrı","tea"],["sev","hearts"],["aşk","hearts"],["mutlu","flowers"],["neşe","flowers"],["sevin","flowers"],["huzur","lotus"],["sakin","waves"],["umut","birds"],["merak","constellation"],["heyecan","fireworks"],["minnet","lanterns"],["şükür","lanterns"],["arkadaş","friend"],["aile","friend"],["müzik","notes"],["doğa","tree"],["spor","path"],["koş","path"],["telefon","screens"],["ekran","screens"]];
+function symOf(it){if(SYM[it.n])return SYM[it.n];const k=SYMK.find(([a])=>it.n.includes(a));return k?k[1]:((it.a+it.b)/2<200?"cloud":"sparkle")}
+const LINES=[[0,"Fırtına dinecek; sen sadece sığınacak bir yer bul."],[125,"Bulutlar ağır, ama gökyüzü hâlâ orada."],[200,"Ufukta ince bir ışık var; adım adım."],[350,"İçinde açık bir gökyüzü var bugün."],[500,"Işık bugün içeriden geliyor."]];
+let auraLine=null;
+function skyCols(v){if(v<125)return["#07061a","#1c1636","#33264a"];if(v<200)return["#141230","#3b2f57","#7a5f84"];if(v<350)return["#232458","#a65d8a","#f2a27f"];if(v<500)return["#3d5fc4","#9fb7f0","#f9d9a0"];return["#ff8fb0","#ffc59e","#fff0c2"]}
+function cloud(c,x,y,r,col){c.fillStyle=col;c.beginPath();[[0,0,1],[-.9,.25,.7],[.9,.25,.75],[-.4,-.35,.75],[.45,-.3,.65]].forEach(([dx,dy,k])=>{c.moveTo(x+dx*r+r*k,y+dy*r);c.arc(x+dx*r,y+dy*r,r*k,0,Math.PI*2)});c.fill()}
+function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);c.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);c.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);c.fill()}
+function person(c,x,y,pose,sc){
+ c.save();c.translate(x,y);c.scale(sc,sc);c.fillStyle="#0c050b";c.strokeStyle="rgba(255,255,255,.28)";c.lineWidth=1.2;
+ c.beginPath();
+ if(pose==="up"){c.arc(0,-62,10,0,Math.PI*2);c.moveTo(-9,-50);c.lineTo(9,-50);c.lineTo(7,-18);c.lineTo(10,0);c.lineTo(3,0);c.lineTo(0,-16);c.lineTo(-3,0);c.lineTo(-10,0);c.lineTo(-7,-18);c.closePath();c.moveTo(-8,-48);c.lineTo(-26,-74);c.lineTo(-22,-76);c.lineTo(-4,-52);c.moveTo(8,-48);c.lineTo(26,-74);c.lineTo(22,-76);c.lineTo(4,-52)}
+ else if(pose==="down"){c.arc(4,-30,9,0,Math.PI*2);c.moveTo(-12,0);c.quadraticCurveTo(-14,-30,2,-38);c.quadraticCurveTo(16,-30,14,-14);c.lineTo(20,-10);c.lineTo(18,0);c.closePath()}
+ else{c.arc(0,-40,9.5,0,Math.PI*2);c.moveTo(-11,0);c.quadraticCurveTo(-13,-26,0,-30);c.quadraticCurveTo(13,-26,11,-10);c.lineTo(24,-14);c.lineTo(26,-6);c.lineTo(14,0);c.closePath()}
+ c.fill();c.stroke();c.restore();
+}
+function drawAura(ctx,W,H,time,m){
+ const t=time,v=m.mid,R=rng(hash(m.items.map(i=>i.n).join("|"))+1);
+ const syms={};m.items.forEach(it=>{const s=symOf(it);syms[s]=Math.max(syms[s]||0,it.w)});
+ const has=s=>syms[s]||0;
+ ctx.save();ctx.scale(W/540,H/960);const c=ctx,HZ=560;
+ // gökyüzü
+ const sk=skyCols(v),g=c.createLinearGradient(0,0,0,HZ);g.addColorStop(0,sk[0]);g.addColorStop(.6,sk[1]);g.addColorStop(1,sk[2]);c.fillStyle=g;c.fillRect(0,0,540,960);
+ const night=v<250;
+ if(night||has("constellation")){const SR=rng(9);for(let i=0;i<70;i++){const x=SR()*540,y=SR()*480,a=(night?.6:.25)*(.5+.5*Math.sin(t*1.5+i));c.fillStyle=`rgba(255,255,255,${a})`;c.fillRect(x,y,1.6,1.6)}}
+ // güneş / ay
+ const moon=night||has("crack");
+ if(!night){const sy=HZ-Math.min(1,(v-250)/400)*380,sr=has("clear")?54:44,gg=c.createRadialGradient(400,sy,0,400,sy,sr*5);gg.addColorStop(0,"rgba(255,236,180,.95)");gg.addColorStop(.2,"rgba(255,214,140,.5)");gg.addColorStop(1,"rgba(255,214,140,0)");c.fillStyle=gg;c.fillRect(0,0,540,HZ);c.fillStyle="#fff3d1";c.beginPath();c.arc(400,sy,sr,0,Math.PI*2);c.fill()}
+ if(moon){const mx=night?395:110,my=night?150:120,mr=night?38:24;const mg=c.createRadialGradient(mx,my,0,mx,my,mr*3.5);mg.addColorStop(0,"rgba(230,225,255,.35)");mg.addColorStop(1,"rgba(230,225,255,0)");c.fillStyle=mg;c.fillRect(mx-mr*4,my-mr*4,mr*8,mr*8);c.save();c.beginPath();c.arc(mx,my,mr,0,Math.PI*2);c.clip();c.fillStyle="#efeaff";c.fillRect(mx-mr,my-mr,mr*2,mr*2);c.fillStyle=g;c.beginPath();c.arc(mx+mr*.45,my-mr*.2,mr*.88,0,Math.PI*2);c.fill();c.restore();
+  if(has("crack")){c.strokeStyle=g;c.lineWidth=3;c.beginPath();c.moveTo(mx-mr*.75,my-mr*.7);c.lineTo(mx-mr*.35,my-mr*.15);c.lineTo(mx-mr*.8,my+mr*.15);c.lineTo(mx-mr*.4,my+mr*.75);c.stroke()}}
+ // gökyüzü sembolleri
+ if(has("constellation")){const pts=[[70,90],[120,60],[170,110],[150,170],[95,190],[60,150]];c.strokeStyle="rgba(255,255,255,.45)";c.lineWidth=1;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.stroke();pts.forEach(p=>{c.fillStyle="#fff";c.beginPath();c.arc(p[0],p[1],2.6,0,Math.PI*2);c.fill()})}
+ if(has("storm")||has("lightning")){const n=2+has("storm")+has("lightning");for(let i=0;i<n;i++){const x=(i*157+(t*6*(i%2?1:-1)))%640-50;cloud(c,x,70+(i%3)*45,40+(i%2)*14,"rgba(28,20,40,.88)")}
+  if(has("lightning")&&Math.sin(t*2.3)>.92){c.fillStyle="rgba(255,255,255,.18)";c.fillRect(0,0,540,960);c.strokeStyle="#fff6c9";c.lineWidth=3;c.beginPath();c.moveTo(250,110);c.lineTo(228,200);c.lineTo(256,200);c.lineTo(226,300);c.stroke()}}
+ if(has("cloud")){cloud(c,140+Math.sin(t*.2)*20,200,32,"rgba(120,110,140,.6)")}
+ if(has("swirl")){c.strokeStyle="rgba(220,210,255,.35)";c.lineWidth=2;for(let k=0;k<1+has("swirl");k++){const cx=120+k*150,cy=180+(k%2)*80;c.beginPath();for(let a=0;a<14;a+=.2){const r=a*3.2,x=cx+Math.cos(a+t*.8)*r,y=cy+Math.sin(a+t*.8)*r*.7;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}}
+ if(has("birds")){c.strokeStyle=night?"#d8d0ff":"#3a1c3a";c.lineWidth=2.2;for(let i=0;i<2+has("birds");i++){const x=((80+i*70+t*18)%640)-50,y=150+i*28+Math.sin(t+i)*6,f=6*Math.sin(t*6+i);c.beginPath();c.moveTo(x-10,y-f);c.quadraticCurveTo(x-4,y-2,x,y+2);c.quadraticCurveTo(x+4,y-2,x+10,y-f);c.stroke()}}
+ if(has("kite")){const kx=420+Math.sin(t*.9)*16,ky=230+Math.cos(t*.7)*10;c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=1;c.beginPath();c.moveTo(kx,ky+34);c.quadraticCurveTo(360,480,306,600);c.stroke();c.fillStyle="#e8457f";c.beginPath();c.moveTo(kx,ky-30);c.lineTo(kx+22,ky);c.lineTo(kx,ky+34);c.lineTo(kx-22,ky);c.closePath();c.fill();c.strokeStyle="#f8c64a";c.beginPath();c.moveTo(kx,ky-30);c.lineTo(kx,ky+34);c.moveTo(kx-22,ky);c.lineTo(kx+22,ky);c.stroke()}
+ if(has("fireworks")){["#f8c64a","#e8457f","#cde86a"].slice(0,1+has("fireworks")/2|0||1).forEach((col,i)=>{const ph=(t*.5+i*.37)%1,x=130+i*150,y=130+i*40,r=ph*70;c.strokeStyle=col;c.globalAlpha=1-ph;c.lineWidth=2;for(let k=0;k<14;k++){const a=k/14*Math.PI*2;c.beginPath();c.moveTo(x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke()}c.globalAlpha=1})}
+ if(has("screens")){for(let i=0;i<2+has("screens");i++){const x=60+i*90+Math.sin(t*.6+i)*8,y=110+(i%2)*90+Math.cos(t*.5+i)*8;c.fillStyle="rgba(140,190,255,.18)";c.fillRect(x-6,y-6,40,62);c.fillStyle="rgba(170,210,255,.55)";c.fillRect(x,y,28,50)}}
+ if(has("lanterns")){for(let i=0;i<3+has("lanterns")*2;i++){const LR=rng(i+5),x=60+LR()*420,y=((LR()*500-t*14)%520+520)%520+20,lg=c.createRadialGradient(x,y,0,x,y,26);lg.addColorStop(0,"rgba(255,200,110,.6)");lg.addColorStop(1,"rgba(255,200,110,0)");c.fillStyle=lg;c.fillRect(x-26,y-26,52,52);c.fillStyle="#ffcf7a";c.beginPath();c.moveTo(x-7,y-10);c.lineTo(x+7,y-10);c.lineTo(x+9,y+10);c.lineTo(x-9,y+10);c.closePath();c.fill()}}
+ if(has("letters")){c.fillStyle="rgba(255,255,255,.75)";for(let i=0;i<4;i++){const x=90+i*100+Math.sin(t+i)*10,y=300-((t*10+i*60)%220);c.save();c.translate(x,y);c.rotate(Math.sin(t*.7+i)*.4);c.fillRect(-9,-12,18,24);c.restore()}}
+ if(has("rain")){c.strokeStyle="rgba(190,200,255,.38)";c.lineWidth=1.3;c.beginPath();const RR=rng(3);for(let i=0;i<30+has("rain")*25;i++){const x=RR()*560,y=(RR()*700+t*260*(.7+RR()*.5))%700;c.moveTo(x,y);c.lineTo(x-3,y+16)}c.stroke()}
+ // deniz
+ const sg=c.createLinearGradient(0,HZ,0,720);sg.addColorStop(0,sk[2]);sg.addColorStop(1,sk[0]);c.globalAlpha=.85;c.fillStyle=sg;c.fillRect(0,HZ,540,180);c.globalAlpha=1;
+ c.strokeStyle=night?"rgba(230,225,255,.35)":"rgba(255,240,200,.55)";c.lineWidth=2;for(let i=0;i<9;i++){const y=HZ+8+i*12,w=40-i*2+Math.sin(t*1.5+i)*10;c.beginPath();c.moveTo((night?395:400)-w,y);c.lineTo((night?395:400)+w,y);c.stroke()}
+ if(has("waves")){c.strokeStyle="rgba(255,255,255,.3)";c.lineWidth=1.5;for(let i=0;i<5;i++){c.beginPath();const y=HZ+20+i*22;for(let x=0;x<=540;x+=10)c.lineTo(x,y+Math.sin(x/30+t+i)*3);c.stroke()}}
+ if(has("boat")){const bx=60+((t*9)%380),by=HZ+36+Math.sin(t*1.6)*3;c.fillStyle="#f5efe6";c.beginPath();c.moveTo(bx-26,by);c.lineTo(bx+26,by);c.lineTo(bx+16,by+12);c.lineTo(bx-16,by+12);c.closePath();c.fill();c.beginPath();c.moveTo(bx,by-30);c.lineTo(bx+16,by);c.lineTo(bx-14,by);c.closePath();c.fill()}
+ if(has("lotus")){const lx=170,ly=HZ+52+Math.sin(t)*2;c.fillStyle="#ffb3cb";[-2,-1,0,1,2].forEach(k=>{c.save();c.translate(lx,ly);c.rotate(k*.38);c.beginPath();c.ellipse(0,-12,7,15,0,0,Math.PI*2);c.fill();c.restore()});c.fillStyle="rgba(120,200,160,.6)";c.beginPath();c.ellipse(lx,ly+4,30,6,0,0,Math.PI*2);c.fill()}
+ if(has("fog")){for(let i=0;i<3+has("fog");i++){const y=HZ-40+i*40,x=((t*10*(i%2?1:-1))%540+540)%540;const fg=c.createLinearGradient(0,y-18,0,y+18);fg.addColorStop(0,"rgba(220,215,235,0)");fg.addColorStop(.5,"rgba(220,215,235,.22)");fg.addColorStop(1,"rgba(220,215,235,0)");c.fillStyle=fg;c.fillRect(x-540,y-18,1080,36)}}
+ // tepe
+ c.fillStyle="#170a15";c.beginPath();c.moveTo(0,705);c.quadraticCurveTo(150,640,300,640);c.quadraticCurveTo(440,640,540,690);c.lineTo(540,960);c.lineTo(0,960);c.closePath();c.fill();
+ c.strokeStyle="rgba(255,255,255,.12)";c.lineWidth=1.5;c.beginPath();c.moveTo(0,705);c.quadraticCurveTo(150,640,300,640);c.quadraticCurveTo(440,640,540,690);c.stroke();
+ if(has("path")){c.strokeStyle="rgba(248,198,74,.55)";c.setLineDash([8,8]);c.lineWidth=3;c.beginPath();c.moveTo(60,960);c.bezierCurveTo(250,860,120,760,290,648);c.stroke();c.setLineDash([])}
+ if(has("tree")){const tx=455,ty=672;c.fillStyle="#0c050b";c.fillRect(tx-4,ty-70,8,70);[[0,-95,34],[-24,-78,24],[24,-80,26],[0,-120,22]].forEach(([dx,dy,r])=>{c.fillStyle="#2c5a4c";c.beginPath();c.arc(tx+dx,ty+dy,r,0,Math.PI*2);c.fill()});const TR=rng(4);c.fillStyle="#ffb3cb";for(let i=0;i<10;i++){c.beginPath();c.arc(tx-34+TR()*68,ty-140+TR()*70,2.6,0,Math.PI*2);c.fill()}}
+ if(has("lamp")){const lx=120,ly=670;c.fillStyle="#0c050b";c.fillRect(lx-2,ly-86,4,86);c.fillRect(lx-2,ly-86,18,4);const lg=c.createRadialGradient(lx+14,ly-78,0,lx+14,ly-78,70);lg.addColorStop(0,"rgba(255,214,140,.55)");lg.addColorStop(1,"rgba(255,214,140,0)");c.fillStyle=lg;c.fillRect(lx-60,ly-150,150,150);c.fillStyle="#ffe2a3";c.beginPath();c.arc(lx+14,ly-78,5,0,Math.PI*2);c.fill()}
+ if(has("thorns")){c.fillStyle="#08030a";[[40,720],[500,710],[90,700]].forEach(([x,y])=>{c.beginPath();c.moveTo(x-30,y+20);for(let k=0;k<7;k++){c.lineTo(x-30+k*10+5,y-18-(k%2)*10);c.lineTo(x-30+k*10+10,y+4)}c.lineTo(x+40,y+20);c.closePath();c.fill()})}
+ if(has("flowers")){const FR=rng(11);for(let i=0;i<5+has("flowers")*2;i++){const x=40+FR()*460,y=700+FR()*30-(Math.abs(x-300)<120?50:0)+ (x<150?20:0),col=["#ffb3cb","#f8c64a","#e8457f","#fff"][i%4],sw=Math.sin(t*1.2+i)*2;c.strokeStyle="#2c5a4c";c.lineWidth=1.6;c.beginPath();c.moveTo(x,y+18);c.lineTo(x+sw,y);c.stroke();c.fillStyle=col;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;c.beginPath();c.arc(x+sw+Math.cos(a)*4.5,y+Math.sin(a)*4.5,3.4,0,Math.PI*2);c.fill()}c.fillStyle="#f8c64a";c.beginPath();c.arc(x+sw,y,2.4,0,Math.PI*2);c.fill()}}
+ if(has("fallen")){c.save();c.translate(420,700);c.rotate(.9);c.fillStyle="rgba(232,69,127,.7)";c.beginPath();c.moveTo(0,-20);c.lineTo(14,0);c.lineTo(0,22);c.lineTo(-14,0);c.closePath();c.fill();c.restore();c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=1;c.beginPath();c.moveTo(420,712);c.bezierCurveTo(380,740,460,750,400,760);c.stroke()}
+ // kişi
+ const pose=has("headcloud")?"down":v>=400&&!has("friend")?"up":"sit";
+ person(c,290,644,pose,1);
+ if(has("friend"))person(c,326,646,"sit",.9);
+ if(has("headcloud")){cloud(c,294,560+Math.sin(t)*3,16,"rgba(40,30,55,.9)");c.strokeStyle="rgba(190,200,255,.5)";c.lineWidth=1.2;c.beginPath();for(let i=0;i<5;i++){const x=280+i*7,y=575+((t*40+i*9)%30);c.moveTo(x,y);c.lineTo(x-1,y+6)}c.stroke()}
+ if(has("tea")){const cx=262,cy=644;c.fillStyle="#f5efe6";c.fillRect(cx-8,cy-14,14,14);c.strokeStyle="#f5efe6";c.lineWidth=2;c.beginPath();c.arc(cx+8,cy-8,4,-Math.PI/2,Math.PI/2);c.stroke();c.strokeStyle="rgba(255,255,255,.5)";c.lineWidth=1.4;for(let k=0;k<2;k++){c.beginPath();for(let y=0;y<26;y+=2)c.lineTo(cx-3+k*5+Math.sin(y/4+t*2+k)*3,cy-18-y);c.stroke()}}
+ if(has("hearts")){c.fillStyle="#ff6f9f";for(let i=0;i<2+has("hearts");i++){const ph=((t*.25+i*.3)%1);c.globalAlpha=1-ph;heart(c,300+Math.sin(t+i*2)*24,600-ph*170,10+i*2);c.globalAlpha=1}}
+ if(has("notes")){c.fillStyle="rgba(255,255,255,.8)";c.font="22px Georgia, serif";for(let i=0;i<3;i++){const ph=((t*.2+i*.33)%1);c.globalAlpha=1-ph;c.fillText(i%2?"♪":"♫",250+i*30+Math.sin(t+i)*8,590-ph*120);c.globalAlpha=1}}
+ if(has("breath")){for(let i=0;i<3;i++){const ph=((t*.25+i/3)%1);c.strokeStyle=`rgba(255,255,255,${.35*(1-ph)})`;c.lineWidth=1.5;c.beginPath();c.arc(292,610,20+ph*90,0,Math.PI*2);c.stroke()}}
+ if(has("sparkle")){const PR=rng(21);for(let i=0;i<10;i++){const x=PR()*540,y=PR()*520,a=.5+.5*Math.sin(t*2+i);c.fillStyle=`rgba(255,250,220,${a})`;c.beginPath();c.moveTo(x,y-6);c.lineTo(x+1.5,y);c.lineTo(x,y+6);c.lineTo(x-1.5,y);c.closePath();c.fill();c.beginPath();c.moveTo(x-6,y);c.lineTo(x,y+1.5);c.lineTo(x+6,y);c.lineTo(x,y-1.5);c.closePath();c.fill()}}
+ // metin
+ c.fillStyle="#fff";c.textAlign="left";c.font="700 24px Fraunces, Georgia, serif";c.fillText("frekans",32,52);c.fillStyle="#e8457f";c.fillText(".",32+c.measureText("frekans").width,52);
+ c.fillStyle="rgba(255,255,255,.8)";c.font='500 14px "DM Sans", system-ui, sans-serif';c.textAlign="right";c.fillText(m.sample?"örnek":new Date(m.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}),508,50);c.textAlign="left";
+ const line=(m.line||LINES.filter(l=>l[0]<=v).pop()[1]);c.fillStyle="#fff";c.font="italic 600 22px Fraunces, Georgia, serif";
+ const words=line.split(" "),ls=[];let cl="";words.forEach(w=>{const tt=cl?cl+" "+w:w;if(c.measureText(tt).width>470&&cl){ls.push(cl);cl=w}else cl=tt});ls.push(cl);
+ ls.slice(0,2).forEach((l,i)=>c.fillText(l,34,752+i*30));
+ c.fillStyle="rgba(255,255,255,.65)";c.font='500 14px "DM Sans", system-ui, sans-serif';c.fillText("Bugünkü frekansım",34,826);
+ c.fillStyle="#fff";c.font="700 76px Fraunces, Georgia, serif";c.fillText(String(v),30,896);const nw=c.measureText(String(v)).width;
+ c.fillStyle="#ff8fb4";c.font="700 26px Fraunces, Georgia, serif";c.fillText(m.lvl,30+nw+14,894);
+ c.fillStyle="rgba(255,255,255,.6)";c.font='500 13px "DM Sans", system-ui, sans-serif';let il=m.items.map(i=>i.n).join(" · ");const full=il;while(c.measureText(il).width>470&&il.length>4)il=il.slice(0,-2);if(il!==full)il+="…";c.fillText(il,34,930);
+ ctx.restore();
+}
+
+const acv=$("auraCv"),actx=acv.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let aVis=true;new IntersectionObserver(e=>{aVis=e[0].isIntersecting}).observe(acv);
+(function loop(ts){if(aVis||still)drawAura(actx,540,960,still?0:ts/1000,auraModel());if(!still)requestAnimationFrame(loop)})(0);
+function auraBlob(){return new Promise(res=>{const c=document.createElement("canvas");c.width=1080;c.height=1920;drawAura(c.getContext("2d"),1080,1920,performance.now()/1000,auraModel());c.toBlob(res,"image/png")})}
+$("auraDl").addEventListener("click",async()=>{
+ const b=await auraBlob();if(!b)return;
+ try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=`frekans-aura-${cur?cur.mid:"ornek"}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$("auraMsg").textContent="Kart indirildi. Instagram hikâyene ekleyebilirsin."}catch(e){showImg(b)}
+});
+let lastUrl=null;
+function showImg(b){if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(b);$("aimg").innerHTML=`<span class="hint">Görsele basılı tut ya da sağ tıklayıp kaydet:</span><img alt="Aura hikâye kartı" src="${lastUrl}">`}
+$("auraImg").addEventListener("click",async()=>{const b=await auraBlob();if(b)showImg(b)});
+function auraUI(){const on=!!cur;$("auraDl").disabled=$("auraImg").disabled=!on;$("auraMsg").textContent=on?"Bu aura şu anki ölçümünden üretildi. Kart 1080×1920, hikâye boyutunda.":"Ölçüm yaptığında auran burada oluşur. Şu an örnek bir aura görüyorsun.";if(on)auraSeed=Date.now()}
+
+/* ===== örüntü dedektifi ===== */
+const DAYS=["pazar","pazartesi","salı","çarşamba","perşembe","cuma","cumartesi"];
+const part=h=>h<5?"gece":h<12?"sabah":h<18?"öğleden sonra":"akşam";
+let demo=false;
+function demoLogs(){const R=rng(7),out=[],now=Date.now();for(let d=27;d>=0;d--){const t=now-d*864e5-Math.floor(R()*10)*36e5,day=new Date(t).getDay(),items=[];let v=210;
+ if(R()<.45){items.push("spor");v+=55}if(R()<.3){items.push("uykusuzluk");v-=70}if(R()<.35){items.push("arkadaşlarla vakit");v+=40}if(R()<.4){items.push("stres");v-=45}if(day===1){v-=35;items.push("yorgunluk")}if(R()<.25){items.push("doğa yürüyüşü");v+=60}
+ v+=Math.round((R()-.5)*40)+Math.round((27-d)*1.5);out.push({t,mid:v,lo:v-20,hi:v+20,items})}return out}
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function patterns(L){
+ const res=[],all=L.map(x=>+x.mid),N=L.length;
+ const names=[...new Set(L.flatMap(x=>x.items||[]))];
+ const eff=names.map(n=>{const w=L.filter(x=>(x.items||[]).includes(n)).map(x=>+x.mid),wo=L.filter(x=>!(x.items||[]).includes(n)).map(x=>+x.mid);return w.length>=2&&wo.length>=2?{n,d:Math.round(mean(w)-mean(wo)),c:w.length}:null}).filter(Boolean).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+ eff.filter(e=>Math.abs(e.d)>=15).slice(0,4).forEach(e=>res.push({v:(e.d>0?"+":"−")+Math.abs(e.d),up:e.d>0,t:`“${e.n}” olan ${e.c} ölçümünün ortalaması, olmayanlardan ${Math.abs(e.d)} puan ${e.d>0?"yüksek":"düşük"}.`}));
+ const byD={};L.forEach(x=>{const d=new Date(x.t).getDay();(byD[d]=byD[d]||[]).push(+x.mid)});
+ const dd=Object.entries(byD).filter(([,a])=>a.length>=2).map(([d,a])=>({d:+d,m:mean(a)})).sort((a,b)=>b.m-a.m);
+ if(dd.length>=3){const b=dd[0],w=dd[dd.length-1];res.push({v:DAYS[b.d],up:true,t:`En yüksek günün ${DAYS[b.d]} (ort. ${Math.round(b.m)}); en düşük günün ${DAYS[w.d]} (ort. ${Math.round(w.m)}).`})}
+ const byP={};L.forEach(x=>{const p=part(new Date(x.t).getHours());(byP[p]=byP[p]||[]).push(+x.mid)});
+ const pp=Object.entries(byP).filter(([,a])=>a.length>=2).map(([p,a])=>({p,m:mean(a)})).sort((a,b)=>b.m-a.m);
+ if(pp.length>=2)res.push({v:pp[0].p,up:true,t:`Günün en iyi zamanı ${pp[0].p} (ort. ${Math.round(pp[0].m)}), en zor zamanı ${pp[pp.length-1].p} (ort. ${Math.round(pp[pp.length-1].m)}).`});
+ if(N>=6){const h=Math.floor(N/2),a=mean(all.slice(0,h)),b=mean(all.slice(h)),d=Math.round(b-a);if(Math.abs(d)>=5)res.push({v:(d>0?"+":"−")+Math.abs(d),up:d>0,t:`Son ${N-h} ölçümünün ortalaması ilk ${h} ölçümüne göre ${Math.abs(d)} puan ${d>0?"yukarıda. Tekrar ettiğin alışkanlıklar iz bırakıyor.":"aşağıda. Önerilere bir göz atmanın tam zamanı."}`})}
+ return res;
+}
+function drawDet(){
+ const L=(demo?demoLogs():[...logs]).sort((a,b)=>a.t-b.t),need=5;
+ $("demoBtn").textContent=demo?"Kendi verilerime dön":"Örnek verilerle göster";
+ if(L.length<need){$("detSub").textContent="Kayıtların arttıkça seni neyin yükseltip neyin düşürdüğünü bulur.";$("detBody").innerHTML=`<p class="hint" style="margin-top:14px">İlk içgörüler için ${need} ölçüm gerekiyor: ${L.length}/${need} tamam.</p><div class="prog"><i style="width:${L.length/need*100}%"></i></div>`;return}
+ const P=patterns(L);
+ $("detSub").textContent=`${L.length} ölçüm incelendi. Bunlar ilişki, kesin neden değil; ama tekrar eden bir örüntü üzerine düşünmeye değer.`;
+ $("detBody").innerHTML=(demo?'<span class="demo">örnek veri · kaydedilmedi</span>':"")+(P.length?`<div class="ins">${P.map(x=>`<div><b class="${x.up?"up":"dn"}">${esc(x.v)}</b><span>${esc(x.t)}</span></div>`).join("")}</div>`:'<p class="hint" style="margin-top:14px">Henüz belirgin bir örüntü yok. Farklı günlerde ve farklı durumlarda ölçüm yaptıkça netleşecek.</p>')+(P.length&&!demo?`<div class="acts" style="margin-top:16px"><button class="go" id="aiDet">Yapay zekâya yorumlat</button></div><div class="aiw" id="aiOut" hidden></div>`:"");
+ const b=$("aiDet");if(b)b.addEventListener("click",async()=>{
+  b.disabled=true;b.textContent="Yorumlanıyor…";
+  try{const r=await callAI({kind:"patterns",lines:P.map(x=>x.t)});
+   const o=$("aiOut");if(o){o.hidden=false;o.textContent=r.text}
+  }catch(e){const o=$("aiOut");if(o){o.hidden=false;o.textContent="Yorum şu an alınamadı."}}
+  b.disabled=false;b.textContent="Yeniden yorumlat";
+ });
+}
+$("demoBtn").addEventListener("click",()=>{demo=!demo;drawDet()});
+
+/* ===== mektuplar ===== */
+const KM="frekans-mektup-v1";
+let letters=load(KM,[]),shownFor=null;
+const dstr=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+function drawLetters(){
+ $("mList").innerHTML=letters.length?[...letters].reverse().map(l=>`<div class="ml${l.opened?"":" sealed"}"><small><span>${esc(dstr(l.t))}${l.mid?" · frekans "+(+l.mid):""}${l.opened?"":" · mühürlü"}</span><button data-rm="${+l.t}" aria-label="Mektubu sil">Sil</button></small><p>${esc(l.opened?l.text:l.text.slice(0,90).replace(/\S/g,"•"))}</p></div>`).join(""):`<div class="mempty">Henüz mektubun yok. İlk mektubunu yazdığında burada mühürlü olarak duracak.</div>`;
+}
+$("mSave").addEventListener("click",()=>{
+ const t=$("mTxt").value.trim();if(t.length<10){$("mMsg").textContent="Biraz daha yaz; zor bir günde okuyacağın bir mektup bu.";return}
+ letters.push({t:Date.now(),text:t.slice(0,2000),mid:cur?cur.mid:null,opened:false});store(KM,letters);$("mTxt").value="";
+ $("mMsg").textContent="Mektubun mühürlendi. İhtiyaç duyduğun gün seni bulacak.";drawLetters();
+});
+$("mList").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){letters=letters.filter(l=>l.t!==+b.dataset.rm);store(KM,letters);drawLetters()}});
+function letterCheck(){
+ const box=$("letter"),nudge=$("nudge");
+ nudge.hidden=!(cur&&cur.mid>=300);
+ if(!cur||cur.mid>=200||!letters.length){if(!cur)box.hidden=true;return}
+ const key=[...picked.keys()].join("|");if(shownFor===key)return;shownFor=key;
+ const pool=letters.filter(l=>!l.opened);const l=(pool.length?pool:letters)[Math.floor(Math.random()*(pool.length?pool:letters).length)];
+ box.hidden=false;
+ box.innerHTML=`<small>Bugün zor bir gün gibi. ${esc(dstr(l.t))} tarihindeki sen, sana bunu yazmıştı:</small><blockquote>${esc(l.text)}</blockquote><p>— ${esc(dstr(l.t))}${l.mid?", frekansın "+(+l.mid)+" iken":""}</p><button class="go" id="lClose">Teşekkürler</button>`;
+ l.opened=true;store(KM,letters);drawLetters();
+ $("lClose").addEventListener("click",()=>{box.hidden=true});
+}
+
+/* ===== iç hava durumu ===== */
+const WX=[[0,"Fırtınalı"],[125,"Yağmurlu"],[200,"Bulutlu"],[310,"Parçalı güneşli"],[400,"Güneşli"],[540,"Işıl ışıl"]];
+const wxOf=v=>v==null?"bekleniyor":WX.filter(w=>w[0]<=v).pop()[1];
+const wcv=$("wx"),wctx=wcv.getContext("2d");
+let wVis=true;new IntersectionObserver(e=>{wVis=e[0].isIntersecting}).observe(wcv);
+const WR=rng(42),drops=[...Array(140)].map(()=>({x:WR(),y:WR(),s:.6+WR()*.8,l:.5+WR()})),clouds=[...Array(7)].map(()=>({x:WR(),y:WR()*.45,r:.08+WR()*.12,s:.004+WR()*.01})),sparks=[...Array(40)].map(()=>({x:WR(),y:WR(),p:WR()*6}));
+function drawWx(t){
+ const W=wcv.clientWidth,H=wcv.clientHeight;if(!W)return;
+ if(wcv.width!==W){wcv.width=W;wcv.height=H}else if(wcv.height!==H)wcv.height=H;
+ const c=wctx,v=cur?cur.mid:260;c.clearRect(0,0,W,H);
+ const sun=Math.max(0,Math.min(1,(v-250)/250)),rain=Math.max(0,Math.min(1,(200-v)/100)),cl=Math.max(.15,Math.min(1,(380-v)/180));
+ if(sun>0){const sx=W*.82,sy=H*.2,r=Math.min(W,H)*(.12+sun*.06);
+  const g=c.createRadialGradient(sx,sy,0,sx,sy,r*4);g.addColorStop(0,`rgba(255,214,120,${.55*sun})`);g.addColorStop(.25,`rgba(248,198,74,${.25*sun})`);g.addColorStop(1,"rgba(248,198,74,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.translate(sx,sy);c.rotate(t*.05);c.strokeStyle=`rgba(255,230,160,${.18*sun})`;c.lineWidth=2;for(let i=0;i<16;i++){c.rotate(Math.PI/8);c.beginPath();c.moveTo(r*1.3,0);c.lineTo(r*(2.2+.3*Math.sin(t+i)),0);c.stroke()}c.restore();}
+ clouds.forEach((q,i)=>{const x=((q.x+t*q.s*.3)%1.3-.15)*W,y=q.y*H,r=q.r*W;const g=c.createRadialGradient(x,y,0,x,y,r);const a=.16*cl;g.addColorStop(0,`rgba(${v<200?"140,120,160":"255,240,248"},${a})`);g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.beginPath();c.ellipse(x,y,r*1.6,r,0,0,Math.PI*2);c.fill()});
+ if(rain>0){c.strokeStyle=`rgba(200,190,255,${.35*rain})`;c.lineWidth=1.2;c.beginPath();drops.slice(0,Math.round(drops.length*rain)).forEach(d=>{const y=((d.y+t*d.s*.6)%1)*H,x=d.x*W-y*.08;c.moveTo(x,y);c.lineTo(x-4,y+14*d.l)});c.stroke()}
+ if(v<125&&Math.sin(t*1.7)>.995){c.fillStyle="rgba(255,255,255,.12)";c.fillRect(0,0,W,H)}
+ if(v>=540){sparks.forEach(s=>{const a=.5+.5*Math.sin(t*2+s.p);c.fillStyle=`rgba(255,255,255,${.5*a})`;c.beginPath();c.arc(s.x*W,s.y*H,1.6,0,Math.PI*2);c.fill()})}
+}
+(function wl(ts){if(wVis||still)drawWx(still?0:ts/1000);if(!still)requestAnimationFrame(wl)})(0);
+if(still)new ResizeObserver(()=>drawWx(0)).observe(wcv);
+
+/* ===== frekansını duy ===== */
+let AC=null,snd=null;
+function sndStop(){if(!snd)return;const s=snd;snd=null;const n=AC.currentTime;s.out.gain.cancelScheduledValues(n);s.out.gain.setValueAtTime(s.out.gain.value,n);s.out.gain.linearRampToValueAtTime(0,n+1.2);setTimeout(()=>s.nodes.forEach(x=>{try{x.stop()}catch(e){}}),1400);$("sndBtn").setAttribute("aria-pressed","false");$("sndBtn").textContent="♪ Frekansını dinle"}
+function sndStart(){
+ if(!cur)return;
+ AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+ const v=cur.mid,k=Math.max(0,Math.min(1,(v-20)/680)),f0=55*Math.pow(2,k*2);
+ const out=AC.createGain();out.gain.value=0;out.connect(AC.destination);
+ const filt=AC.createBiquadFilter();filt.type="lowpass";filt.frequency.value=300+k*2600;filt.Q.value=.7;filt.connect(out);
+ const ratios=v<200?[1,1.189,1.498,2.007]:v<400?[1,1.498,2,2.52]:[1,1.26,1.498,2,3];
+ const nodes=[];
+ ratios.forEach((r,i)=>{const o=AC.createOscillator();o.type=i?"sine":"triangle";o.frequency.value=f0*r;o.detune.value=(i%2?1:-1)*(v<200?14:5);const g=AC.createGain();g.gain.value=.16/(i+1)+.04;o.connect(g);g.connect(filt);o.start();nodes.push(o)});
+ const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=v<200?.12:.25+k*.4;lg.gain.value=v<200?.05:.03;lfo.connect(lg);lg.connect(out.gain);lfo.start();nodes.push(lfo);
+ const n=AC.currentTime;out.gain.linearRampToValueAtTime(.22,n+2);
+ snd={out,nodes};$("sndBtn").setAttribute("aria-pressed","true");$("sndBtn").textContent="■ Durdur";
+}
+$("sndBtn").addEventListener("click",()=>{try{snd?sndStop():sndStart()}catch(e){$("sndTxt").textContent="Bu tarayıcıda ses çalınamadı."}});
+let sndKey=null;
+function sndUI(){$("sndBtn").disabled=!cur;$("wxn").textContent=wxOf(cur?cur.mid:null);if(snd&&cur&&sndKey!==cur.mid){sndStop();setTimeout(sndStart,1300)}sndKey=cur?cur.mid:null;if(!cur&&snd)sndStop()}
+$("sndTxt").textContent="Ölçümünün sese çevrilmiş hali: düşük seviyeler derin ve dalgalı, yüksekler açık ve parlak. İyileştirici bir frekans iddiası taşımaz.";
+
+/* ===== duygu takvimi ===== */
+function drawCal(){
+ const byDay={};logs.forEach(x=>{const d=new Date(x.t);const k=d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();(byDay[k]=byDay[k]||[]).push(+x.mid)});
+ const today=new Date();today.setHours(0,0,0,0);
+ const start=new Date(today);start.setDate(start.getDate()-(52*7)-((today.getDay()+6)%7));
+ let html="";
+ for(let d=new Date(start);d<=today;d.setDate(d.getDate()+1)){
+  const k=d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(),a=byDay[k],lab=d.toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
+  if(a){const m=Math.round(mean(a));html+=`<i style="background:${rgba(colAt(m),1)}" title="${esc(lab)}: ${m} (${a.length} ölçüm)"></i>`}else html+=`<i title="${esc(lab)}"></i>`;
+ }
+ $("cal").innerHTML=html;
+ const sc=$("cal").parentElement;sc.scrollLeft=sc.scrollWidth;
+}
+
+/* ===== 21 gün ===== */
+const TASKS=[["Duygularını adlandır","Bugün hissettiğin üç duyguyu tek tek adlandır ve yukarıdaki kutuya yaz.",3],["Telefonsuz 10 dakika","Telefonunu evde bırakıp 10 dakika dışarıda yürü.",8],["Üç minnet","Bugün minnet duyduğun üç şeyi yaz; ne kadar küçük olursa o kadar iyi.",9],["5 dakika nefes","Nefes bölümündeki döngüsel iç çekişi baştan sona yap.",6],["Bir mesaj at","Uzun zamandır konuşmadığın birine “aklıma geldin” yaz.",12],["Ekransız akşam","Yatmadan 30 dakika önce ekranları bırak.",11],["İlk hafta","Günlüğündeki grafiğe bak ve fark ettiğin bir şeyi not et.",2],["20 dakika hareket","Tempolu yürüyüş, dans, bisiklet; nabzını biraz yükselt.",7],["İçten teşekkür","Birine neden teşekkür ettiğini söyleyerek teşekkür et.",9],["Düşünceyi tart","Seni yoran bir düşünceyi yaz, yanına daha dengeli bir versiyonunu ekle.",3],["Yeşil 30 dakika","Bir park, sahil ya da ağaçlık bir yerde 30 dakika geçir.",8],["Mektup yaz","Gelecekteki sana bir mektup yaz ve mühürle.",5],["Sosyal medya sınırı","Bugün sosyal medyaya toplam 30 dakika sınır koy.",7],["İkinci hafta","Örüntü dedektifine bak; seni en çok ne yükseltiyor?",2],["10 dakika farkındalık","10 dakika sadece nefesini ve bedenini izle.",4],["Küçük bir iyilik","Karşılık beklemeden birine küçük bir iyilik yap.",5],["Dikkatle dinle","Sevdiğin bir şarkıyı başka hiçbir şey yapmadan dinle.",5],["Uyku ritmi","Bu gece ve yarın aynı saatte yat, aynı saatte kalk.",11],["Yüz yüze","Bir arkadaşınla ekransız, yüz yüze vakit geçir.",12],["Ne değişti?","Bu üç haftada sende değişen bir şeyi yaz.",2],["İlk gün ve bugün","Bugün ölç, kaydet ve ilk gününle karşılaştır.",2]];
+const KP="frekans-21-v1";
+let prog=(()=>{try{return JSON.parse(localStorage.getItem(KP))||null}catch(e){return null}})();
+const sprog=()=>{try{localStorage.setItem(KP,JSON.stringify(prog))}catch(e){}};
+const dayIdx=()=>{if(!prog)return-1;const s=new Date(prog.start);s.setHours(0,0,0,0);const n=new Date();n.setHours(0,0,0,0);return Math.round((n-s)/864e5)};
+let viewDay=null;
+function drawProg(){
+ const di=dayIdx(),T=$("today");
+ if(!prog){
+  T.innerHTML=`<small>Hazır olduğunda</small><h3>21 gün, günde tek adım</h3><p>Her gün burada yeni bir görev açılır. Bir günü kaçırırsan sorun değil; kaldığın yerden devam edersin. Sonunda ilk hafta ile son haftanı yan yana görürsün.</p><button class="go" id="pStart">Programı bugün başlat</button>`;
+  $("days").innerHTML=TASKS.map((x,i)=>`<button class="lock" disabled aria-label="Gün ${i+1}">${i+1}</button>`).join("");$("pstat").innerHTML="";$("pend").textContent="";
+  $("pStart").addEventListener("click",()=>{prog={start:Date.now(),done:[]};sprog();viewDay=null;drawProg()});return;
+ }
+ const cap=Math.min(20,Math.max(0,di)),v=viewDay==null?cap:viewDay,[tt,td,src]=TASKS[v],done=prog.done.includes(v);
+ T.innerHTML=`<small>Gün ${v+1} / 21${v===cap&&di<21?" · bugün":""}</small><h3>${esc(tt)}</h3><p>${esc(td)} <a href="#r${src}" style="color:inherit">[${src}]</a></p><button class="${done?"ghost":"go"}" id="pDone">${done?"Tamamlandı ✓ (geri al)":"Bugünkü görevi tamamladım"}</button>`;
+ $("days").innerHTML=TASKS.map((x,i)=>`<button class="${prog.done.includes(i)?"done":""}${i===cap?" now":""}${i>cap?" lock":""}" ${i>cap?"disabled":""} data-day="${i}" aria-label="Gün ${i+1}: ${esc(x[0])}">${i+1}</button>`).join("");
+ let streak=0;for(let i=cap;i>=0;i--){if(prog.done.includes(i))streak++;else if(i!==cap)break}
+ $("pstat").innerHTML=`<div><b>${prog.done.length}/21</b><span>tamamlanan gün</span></div><div><b>${streak}</b><span>günlük seri</span></div>`;
+ const s0=prog.start,w1=logs.filter(x=>x.t>=s0&&x.t<s0+7*864e5).map(x=>+x.mid),w3=logs.filter(x=>x.t>=s0+14*864e5).map(x=>+x.mid);
+ $("pend").textContent=w1.length&&w3.length?`İlk hafta ortalaman ${Math.round(mean(w1))}, son hafta ortalaman ${Math.round(mean(w3))}.`:di>=20?"Program tamamlandı. İlk ve son haftanı karşılaştırmak için Günlük'e ölçüm kaydetmeyi unutma.":"Her gün bir ölçüm kaydedersen program sonunda ilk ve son haftanı karşılaştırırız.";
+ $("pDone").addEventListener("click",()=>{prog.done=done?prog.done.filter(x=>x!==v):[...prog.done,v];sprog();drawProg()});
+}
+$("days").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(b&&!b.disabled){viewDay=+b.dataset.day;drawProg()}});
+
+/* ===== topluluk ===== */
+let PS=null;
+const anonId=(()=>{try{let v=localStorage.getItem("frekans-anon");if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem("frekans-anon",v)}return v}catch(e){return "x"+Math.random()}})();
+function drawHerkes(){
+ if(!PS){$("hNum").textContent="–";$("hSub").textContent="Topluluk verisi yükleniyor…";$("hVs").innerHTML="";$("hours").innerHTML="<i></i>".repeat(24);return}
+ if(PS.disabled){$("hNum").textContent="–";$("hSub").textContent="Topluluk ortalaması yakında açılacak.";$("hVs").innerHTML="";$("hours").innerHTML="<i></i>".repeat(24);return}
+ const tr=PS.tr&&PS.tr.n24>=3,S=tr?PS.tr:PS.all;
+ $("herkesH").textContent=tr?"Türkiye şu an nasıl?":"Şu an herkes nasıl?";
+ if(S.n24<3){$("hNum").textContent="–";$("hSub").textContent=S.n24?`Son 24 saatte ${S.n24} kişi katıldı. Ortalama 3 kişiden sonra görünür.`:"Henüz kimse katılmadı. İlk sen ol: Günlük'te ölçümünü kaydet.";}
+ else{$("hNum").textContent=S.avg24;$("hSub").textContent=`${tr?"Türkiye'den ":""}${S.n24} kişinin son 24 saatteki ortalaması · ${lvOf(S.avg24)}`;}
+ const vs=[];if(cur)vs.push(`<div><b>${cur.mid}</b><span>senin şu anki frekansın</span></div>`);vs.push(`<div><b>${AVG}</b><span>Hawkins'in ortalaması</span></div>`);if(S.n24>=3)vs.push(`<div><b>${+S.avg24}</b><span>${tr?"Türkiye":"topluluk"}, son 24 saat</span></div>`);
+ $("hVs").innerHTML=vs.join("");
+ const hn=new Date().getHours(),off=Math.round(-new Date().getTimezoneOffset()/60);
+ const hrs=[...Array(24)].map((_,i)=>S.hours[((i-off)%24+24)%24]||{m:0,n:0});
+ $("hours").innerHTML=hrs.map((x,i)=>`<i class="${i===hn?"on":""}" style="height:${x.n?Math.max(4,(+x.m)/700*100):2}%" title="${String(i).padStart(2,"0")}:00 · ${x.n?(+x.m)+" ("+(+x.n)+" ölçüm)":"veri yok"}"></i>`).join("");
+}
+async function loadPulse(){try{const r=await fetch("/api/pulse");if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}}
+async function pushPulse(c){
+ if(!$("shareCk").checked)return;
+ try{const r=await fetch("/api/pulse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:anonId,mid:c.mid})});if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}
+}
+try{const v=localStorage.getItem("frekans-share");if(v==="0")$("shareCk").checked=false}catch(e){}
+$("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-share",$("shareCk").checked?"1":"0")}catch(e){}});
+render();drawLog();drawLetters();drawDet();drawProg();drawHerkes();
+
+sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);
+$("mode").textContent="Yazdığın metin anlamına göre analiz edilir. Sonra yoğunlukları ayarlayabilir, yanlış olanı × ile kaldırabilirsin.";
+}
+</script>
+</body>
+</html>

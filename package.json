@@ -1,0 +1,8 @@
+{
+  "name": "frekans",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Şu an frekansım kaç? — duygu durumu frekans indeksi",
+  "engines": { "node": ">=18" }
+}

@@ -51,6 +51,25 @@ button:disabled{opacity:.55;cursor:wait}
 sup a{text-decoration:none;font-weight:700;font-size:.8em}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.rec,.m,.cat,.ml,.ins div,.em,.lr,.steps div{transition:transform .25s ease,box-shadow .25s ease}
+.rec:hover,.m:hover,.steps div:hover,.ins div:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px #3d103388}
+.lr:hover{transform:translateX(4px)}
+.chip{transition:transform .15s ease,background .2s,color .2s}.chip:hover{transform:translateY(-2px)}.chip:active{transform:scale(.94)}
+.chip.on{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.rec{animation:up .6s cubic-bezier(.2,.7,.2,1) both}.rec:nth-child(2){animation-delay:.06s}.rec:nth-child(3){animation-delay:.12s}.rec:nth-child(4){animation-delay:.18s}.rec:nth-child(5){animation-delay:.24s}.rec:nth-child(6){animation-delay:.3s}.rec:nth-child(7){animation-delay:.36s}.rec:nth-child(8){animation-delay:.42s}
+.em{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lr .t i{transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.js #ladder:not(.in) .t i{width:0!important}
+.big.glow{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 0 #e8457f00}50%{text-shadow:0 0 34px #e8457f88}}
+.hours i{transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.js #hours:not(.in) i{height:2%!important}
+nav .scroll a.on{background:#ffffff22;color:#fff}
+.go{transition:transform .15s ease,box-shadow .2s}.go:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px -8px #e8457faa}
 </style>
 <script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -233,8 +252,8 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <div class="ladder" id="ladder"></div>
   </div>
   <div class="facts">
-   <div><div class="stat">≈ 204</div><p>Hawkins'in insanlık ortalaması için verdiği değer; yani ortalama insan “cesaret” eşiğinin hemen üstünde.<sup><a href="#r10">10</a></sup></p></div>
-   <div><div class="stat">%85</div><p>Hawkins'e göre insanların bu oranı 200 eşiğinin altında yaşıyor. Düşük çıkman çoğunluktan farklı olduğun anlamına gelmez.<sup><a href="#r10">10</a></sup></p></div>
+   <div><div class="stat">≈ <span data-count="204">204</span></div><p>Hawkins'in insanlık ortalaması için verdiği değer; yani ortalama insan “cesaret” eşiğinin hemen üstünde.<sup><a href="#r10">10</a></sup></p></div>
+   <div><div class="stat">%<span data-count="85">85</span></div><p>Hawkins'e göre insanların bu oranı 200 eşiğinin altında yaşıyor. Düşük çıkman çoğunluktan farklı olduğun anlamına gelmez.<sup><a href="#r10">10</a></sup></p></div>
    <div><div class="stat" id="gap">–</div><p id="gapt">Ölçüm yaptığında ortalamaya olan farkın burada görünecek.</p></div>
    <p style="font-size:14px">Bu değerler Hawkins'in kendi yöntemine dayanır ve bağımsız bilimsel çalışmalarla doğrulanmamıştır. Bu yüzden kıyası kesin bir ölçüm değil, bir yön gösterici olarak oku. Ayrıntı <a href="#yontem">Yöntem</a> bölümünde.</p>
   </div>
@@ -636,8 +655,8 @@ function calc(){
  const it=[...picked.values()],r=score(it);cur=r;
  const band=$("band"),pin=$("pin"),you=$("you");
  $("saveBtn").disabled=!r;
- if(!r){$("num").textContent="–";$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
- $("num").textContent=r.mid;
+ if(!r){$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
+ countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);
  $("rng").textContent=`Tahmini aralık ${r.lo}–${r.hi} · ${it.length} duygunun yoğunluğa göre ortalaması`;
  const d=r.mid-AVG;
@@ -1085,6 +1104,20 @@ const openRefs=()=>{const id=location.hash.slice(1);if(id==="kaynak"||/^r\d+$/.t
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#r"],a[href="#kaynak"]');if(a){$("kaynakD").open=true}});
 window.addEventListener("hashchange",openRefs);openRefs();
 $("thm").addEventListener("click",()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches,n=dark?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("frekans-theme",n)}catch(e){}drawChart()});
+/* ===== hareket ===== */
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let shownNum=null;
+function countTo(el,to,ms){if(calm||!isFinite(to)){el.textContent=to;return}const from=isFinite(+el.dataset.v)?+el.dataset.v:0,t0=performance.now();el.dataset.v=to;(function f(n){const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+if(!calm){
+ document.documentElement.classList.add("js");
+ const sel=["section h2",".lead",".facts>div",".sgrid>div",".spiral",".quote",".chart",".calw",".det",".mgrid .m",".today",".days",".cv",".alist>div",".orb",".howto>div",".hgrid>div",".mk>div","#kaynakD",".ladder","#hours",".row",".pick"];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);const c=e.target.querySelector("[data-count]");if(c)countTo(c,+c.dataset.count,1400)}}),{rootMargin:"0px 0px -8% 0px"});
+ document.querySelectorAll(sel.join(",")).forEach(el=>{if(el.closest(".hero"))return;el.classList.add("rv");const sib=[...el.parentElement.children].filter(x=>x.matches(sel.join(",")));const i=sib.indexOf(el);if(i>0&&i<8)el.style.setProperty("--d",(i*.08)+"s");io.observe(el)});
+ ["ladder","hours"].forEach(id=>{const el=$(id);el.classList.remove("rv");io.observe(el)});
+}
+/* aktif menü bağlantısı */
+{const links=[...document.querySelectorAll("nav .scroll a")],secs=links.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});secs.forEach(s=>spy.observe(s))}
 render();drawLog();drawLetters();drawDet();drawProg();drawHerkes();
 
 sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);

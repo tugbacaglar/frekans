@@ -101,7 +101,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
 .you{position:absolute;top:8px;font-size:13px;font-weight:700;transform:translateX(-50%);white-space:nowrap;transition:left .6s}
 .tick{position:absolute;top:116px;font-size:13px;color:#f0cfe0;transform:translateX(-50%);white-space:nowrap}
 .say{margin-top:28px;border-left:3px solid var(--pink);padding:4px 0 4px 16px;max-width:75ch;color:#fde6f0;font-size:17px}
-.say[hidden],.letter[hidden],.nudge[hidden]{display:none}
+.say[hidden],.letter[hidden],.nudge[hidden],.cmp[hidden]{display:none}
 .letter{margin-top:24px;background:#fff;color:#22101d;border-radius:22px;padding:24px 26px;max-width:720px}
 .letter small{font-weight:700;color:var(--pink);font-size:14px}
 .letter blockquote{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.35;margin:10px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -703,7 +703,7 @@ async function analyze(t){
 function fallback(t){
  const words=low(t).split(/[^a-zçğıöşü]+/i).filter(Boolean);
  let n=0;all().forEach(i=>{if(i.n.split(" ").every(p=>words.includes(p))){picked.set(i.n,{n:i.n,a:i.a,b:i.b,w:3});n++}});
- order=null;render();if(!n)say("Yapay zekâ bu görünümde kapalı; şu an sadece kütüphanedeki adları tam olarak tanıyabiliyorum. Yöntem bölümündeki listeden seçebilirsin.");
+ order=null;render();if(!n)say("Yazdıklarında listedeki bir duyguyu bulamadım. Yapay zekâ analizi açılana kadar duyguların adlarını (örneğin “yorgunluk”, “mutluluk”) yazabilir ya da Yöntem bölümündeki listeden seçebilirsin.");
 }
 $("f").addEventListener("submit",e=>{
  e.preventDefault();const t=$("txt").value.trim();if(!t||busy)return;

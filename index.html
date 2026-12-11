@@ -532,7 +532,10 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 </section>
 
 <style>
-.refs{margin-top:24px;padding-left:0;list-style:none;counter-reset:r;display:grid;gap:12px;max-width:95ch}
+#kaynak{padding:28px 0}
+#kaynakD summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--pink);min-height:44px;display:inline-flex;align-items:center;gap:6px}
+#kaynakD summary span{color:var(--mute);font-weight:500}
+.refs{margin-top:16px;padding-left:0;list-style:none;counter-reset:r;display:grid;gap:12px;max-width:95ch}
 .refs li{display:grid;grid-template-columns:36px minmax(0,1fr);font-size:15px}
 .refs li::before{counter-increment:r;content:counter(r);font-weight:700;color:var(--pink)}
 .refs li:target{background:var(--soft);border-radius:8px}
@@ -543,7 +546,7 @@ footer p{margin:8px 0 0}
 </style>
 <section id="kaynak">
  <div class="wrap">
-  <h2>Kaynakça</h2>
+  <details id="kaynakD"><summary>Kaynakça <span>· 12 kaynak</span></summary>
   <ol class="refs">
    <li id="r1"><span>Hebb, D. O. (1949). <i>The Organization of Behavior: A Neuropsychological Theory.</i> New York: Wiley.</span></li>
    <li id="r2"><span>Davidson, R. J., &amp; McEwen, B. S. (2012). Social influences on neuroplasticity: Stress and interventions to promote well-being. <i>Nature Neuroscience, 15</i>(5), 689–695. <a href="https://doi.org/10.1038/nn.3093">doi:10.1038/nn.3093</a></span></li>
@@ -558,6 +561,7 @@ footer p{margin:8px 0 0}
    <li id="r11"><span>Walker, M. P., &amp; van der Helm, E. (2009). Overnight therapy? The role of sleep in emotional brain processing. <i>Psychological Bulletin, 135</i>(5), 731–748. <a href="https://doi.org/10.1037/a0016570">doi:10.1037/a0016570</a></span></li>
    <li id="r12"><span>Holt-Lunstad, J., Smith, T. B., &amp; Layton, J. B. (2010). Social relationships and mortality risk: A meta-analytic review. <i>PLoS Medicine, 7</i>(7), e1000316. <a href="https://doi.org/10.1371/journal.pmed.1000316">doi:10.1371/journal.pmed.1000316</a></span></li>
   </ol>
+  </details>
  </div>
 </section>
 
@@ -1069,6 +1073,9 @@ async function pushPulse(c){
 }
 try{const v=localStorage.getItem("frekans-share");if(v==="0")$("shareCk").checked=false}catch(e){}
 $("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-share",$("shareCk").checked?"1":"0")}catch(e){}});
+const openRefs=()=>{const id=location.hash.slice(1);if(id==="kaynak"||/^r\d+$/.test(id)){$("kaynakD").open=true;const t=document.getElementById(id);if(t)t.scrollIntoView()}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#r"],a[href="#kaynak"]');if(a){$("kaynakD").open=true}});
+window.addEventListener("hashchange",openRefs);openRefs();
 render();drawLog();drawLetters();drawDet();drawProg();drawHerkes();
 
 sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);

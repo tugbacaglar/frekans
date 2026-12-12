@@ -1,30 +1,48 @@
 # Şu an frekansım kaç?
 
-Duygularını yaz, yapay zekâ ruh halini analiz etsin; Hawkins skalasında frekansını öğren, ortalama insanla ve Türkiye ile kıyasla, bilimsel önerilerle yükselt.
+Duygularını yaz, kendi eğittiğimiz Türkçe duygu modeli ruh halini analiz etsin; Hawkins skalasında frekansını öğren, ortalama insanla ve Türkiye ile kıyasla, bilimsel önerilerle yükselt.
 
 ## Proje yapısı
 
 ```
 index.html        Sitenin tamamı (HTML + CSS + JS, framework yok)
-api/analyze.js    Yapay zekâ analizi (Claude API, sunucu tarafı)
+model/frekans_model.json  Tarayıcıda çalışan duygu modeli (TF-IDF + lojistik regresyon)
 api/pulse.js      Anonim topluluk ortalaması (Upstash Redis)
 lib/redis.js      Redis istemcisi + hız sınırı
 manifest.webmanifest, icon-*.png  Ana ekrana eklenebilir uygulama (PWA)
 sitemap.xml, robots.txt, og.png   SEO ve paylaşım önizlemesi
 vercel.json       Güvenlik başlıkları
-.env.example      Gerekli ortam değişkenleri
+env.example       Ortam değişkenleri örneği
 ```
 
-Hiçbir npm paketi gerekmez. API anahtarı sadece sunucuda durur, tarayıcıya hiç gitmez.
+Hiçbir npm paketi gerekmez. Duygu analizi tamamen tarayıcıda yapılır; yazılan metin hiçbir sunucuya gönderilmez.
+
+## Duygu modeli
+
+Sitedeki analiz, TREMO veri setiyle (Toçoğlu & Alpkoçak, 2018; 23.540 Türkçe duygu anlatımı, 6 sınıf) eğitilmiş kendi modelimizle yapılır.
+Eğitim not defteri: `notebooks/frekans_duygu_modeli.ipynb`.
+
+| Model | Doğruluk | Makro F1 | Boyut |
+|---|---|---|---|
+| Kelime TF-IDF + Lojistik Regresyon | 0.861 | 0.864 | 1.3 MB |
+| Karakter TF-IDF + Lojistik Regresyon | 0.876 | 0.879 | 2.8 MB |
+| Karakter TF-IDF + Doğrusal SVM | 0.880 | 0.883 | 2.8 MB |
+| BERTurk (ince ayar) | 0.921 | 0.920 | 442.5 MB |
+
+Test kümesi: eğitimde hiç kullanılmayan 2.354 cümle. Siteye, tarayıcıda çalışabilmesi için 30.000 karakter n-gramlık
+karakter TF-IDF + lojistik regresyon modeli kondu (test doğruluğu 0.874, makro F1 0.876; sıkıştırılmış ~640 KB, cümle başına ~0,1 ms).
+Tahmin kodu (`index.html` içinde `makeModel`) scikit-learn çıktısıyla birebir doğrulanmıştır (en büyük olasılık farkı 0,00005).
+
+**Kural katmanı.** Test sırasında modelin olumsuzlamayı öğrenmediği görüldü ("mutlu değilim" → mutluluk), çünkü TREMO'da bu kalıp nadirdir.
+Bu yüzden modelin üstüne Türkçe bir kural katmanı eklendi: olumsuzlama ("değil", "-mıyor", "-madım") olasılıkları düzeltir, "çok/biraz" gibi
+kelimeler yoğunluğu ayarlar, model sınıflarında olmayan durumlar (özlem, stres, yorgunluk, grip, spor...) kalıplarla yakalanır.
+Kendine zarar verme ifadeleri ayrıca tespit edilip yardım mesajı gösterilir.
+
+TREMO yalnızca ticari olmayan kullanım içindir.
 
 ## Canlıya alma
 
-### 1. Anthropic API anahtarı
-1. https://console.anthropic.com adresinde hesap aç.
-2. **Billing** bölümünden kredi yükle (başlangıç için 5 $ yeterli).
-3. **API Keys** → **Create Key**. Anahtarı kopyala (`sk-ant-...`). Kimseyle paylaşma, GitHub'a koyma.
-
-### 2. GitHub
+### 1. GitHub
 1. GitHub'da yeni bir repo aç (örneğin `frekans`).
 2. Bu klasördeki dosyaları yükle (web arayüzünde "uploading an existing file" ile sürükle bırak) ya da:
    ```bash
@@ -34,30 +52,26 @@ Hiçbir npm paketi gerekmez. API anahtarı sadece sunucuda durur, tarayıcıya h
    git push -u origin main
    ```
 
-### 3. Vercel
+### 2. Vercel
 1. https://vercel.com → GitHub ile giriş yap → **Add New… → Project** → repoyu seç → **Import**.
 2. **Framework Preset:** Other. Build ayarlarına dokunma.
-3. **Environment Variables** bölümüne ekle:
-   - `ANTHROPIC_API_KEY` = 1. adımdaki anahtar
-4. **Deploy**. Bir dakika içinde `frekans-xxx.vercel.app` adresinde yayında.
+3. **Deploy**. Bir dakika içinde `frekans-xxx.vercel.app` adresinde yayında.
 
-### 4. Topluluk ortalaması (Türkiye'nin frekansı)
+### 3. Topluluk ortalaması (Türkiye'nin frekansı)
 1. Vercel'de projeyi aç → **Storage** → **Upstash for Redis** (Marketplace) → ücretsiz planla oluştur → projeye bağla.
 2. `KV_REST_API_URL` ve `KV_REST_API_TOKEN` değişkenleri otomatik eklenir (adları `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` olarak da gelebilir; ikisi de çalışır).
 3. **Deployments** → son dağıtım → **Redeploy**.
 
 Redis bağlanmadan da site çalışır; sadece bu bölüm "yakında açılacak" der. Ülke bilgisi Vercel'in `x-vercel-ip-country` başlığından gelir; Türkiye'den en az 3 kişi katılınca başlık "Türkiye şu an nasıl?" olur.
 
-### 5. (İsteğe bağlı) Alan adı
+### 4. (İsteğe bağlı) Alan adı
 Vercel → proje → **Settings → Domains** → kendi alan adını ekle.
 
-## Maliyet ve güvenlik
+## Maliyet ve gizlilik
 
-- Varsayılan model `claude-haiku-5-5` (hızlı ve ucuz). Daha iyi Türkçe yorumlar için `ANTHROPIC_MODEL=claude-sonnet-5-5` yapabilirsin; maliyeti daha yüksektir.
-- Kötüye kullanıma karşı sınırlar: kişi başı saatte 15 analiz (`AI_HOURLY_LIMIT`), tüm site için günde 2000 analiz (`AI_DAILY_LIMIT`). Limitler Redis bağlıyken kalıcıdır.
-- Kullanıcının yazdığı metin hiçbir yerde saklanmaz. Günlük, mektuplar ve 21 günlük program kullanıcının tarayıcısında (localStorage) durur.
-- Topluluk için saklananlar: anonim cihaz kimliği, sonuç sayısı, zaman ve ülke kodu.
-- Anthropic konsolunda **Limits** bölümünden aylık harcama limiti koymanı öneririm.
+- Site tamamen ücretsiz çalışır: Vercel Hobby + Upstash ücretsiz plan. Yapay zekâ API'si kullanılmaz.
+- Kullanıcının yazdığı metin tarayıcıda analiz edilir, hiçbir yere gönderilmez ve saklanmaz. Günlük, mektuplar ve 21 günlük program kullanıcının tarayıcısında (localStorage) durur.
+- Topluluk için saklananlar: anonim cihaz kimliği, sonuç sayısı, zaman ve ülke kodu. Kişi başı saatte 20 kayıt sınırı vardır.
 
 ## Kaynak ve sorumluluk notu
 

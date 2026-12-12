@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Şu an frekansım kaç? Frekans testi ve Hawkins skalası</title>
-<meta name="description" content="Frekans testi: nasıl hissettiğini yaz, yapay zekâ duygularını analiz etsin. Hawkins bilinç haritasında frekansını öğren, ortalama insanla kıyasla, bilimsel yöntemlerle frekansını yükselt.">
+<meta name="description" content="Frekans testi: nasıl hissettiğini yaz, Türkçe duygu modeli duygularını analiz etsin. Hawkins bilinç haritasında frekansını öğren, ortalama insanla kıyasla, bilimsel yöntemlerle frekansını yükselt.">
 <link rel="canonical" href="https://frekans-sandy.vercel.app/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Şu an frekansım kaç?","alternateName":["frekans testi","duygu frekansı testi","titreşim frekansı testi"],"url":"https://frekans-sandy.vercel.app/","inLanguage":"tr","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":"Nasıl hissettiğini yaz; yapay zekâ duygularını çıkarır ve Hawkins bilinç haritasına dayalı bir frekans indeksi hesaplar. Ortalama insanla kıyaslama, kanıta dayalı öneriler, günlük takip ve nefes egzersizi içerir."},
+{"@type":"WebApplication","name":"Şu an frekansım kaç?","alternateName":["frekans testi","duygu frekansı testi","titreşim frekansı testi"],"url":"https://frekans-sandy.vercel.app/","inLanguage":"tr","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":"Nasıl hissettiğini yaz; TREMO veri setiyle eğitilmiş Türkçe duygu modeli duygularını çıkarır ve Hawkins bilinç haritasına dayalı bir frekans indeksi hesaplar. Ortalama insanla kıyaslama, kanıta dayalı öneriler, günlük takip ve nefes egzersizi içerir."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Frekansım nasıl hesaplanıyor?","acceptedAnswer":{"@type":"Answer","text":"Yazdığın metindeki duygular ve yoğunlukları çıkarılır; her duygunun Hawkins skalasındaki aralığı yoğunluğa göre ağırlıklı olarak ortalanır. Sonuç fiziksel bir frekans (Hz) değil, sıralı bir duygu durumu indeksidir."}},
 {"@type":"Question","name":"Ortalama bir insanın frekansı kaç?","acceptedAnswer":{"@type":"Answer","text":"Hawkins insanlık ortalamasını yaklaşık 204 olarak verir; bu, 200 noktasındaki cesaret eşiğinin hemen üstüdür. Bu değer bağımsız bilimsel çalışmalarla doğrulanmamıştır."}},
@@ -155,7 +155,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
  <div class="wrap">
   <div class="wxl" id="wxl">İç hava durumu: <b id="wxn">bekleniyor</b></div>
   <h1>Şu an frekansım kaç?</h1>
-  <p class="lead">Duygularını kendi cümlelerinle yaz. Yapay zekâ ne hissettiğini ve ne kadar yoğun hissettiğini çıkarır, sen onaylarsın; duygu durumunu Hawkins skalasında bir indekse çeviririz ve ortalama insanla kıyaslarız.</p>
+  <p class="lead">Duygularını kendi cümlelerinle yaz. Kendi eğittiğimiz Türkçe duygu modeli ne hissettiğini ve ne kadar yoğun hissettiğini çıkarır, sen onaylarsın; duygu durumunu Hawkins skalasında bir indekse çeviririz ve ortalama insanla kıyaslarız.</p>
   <div class="dial">
    <div>
     <div class="big" id="num">–</div>
@@ -530,6 +530,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .m{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .m h3{font-size:20px;margin-bottom:8px}
 .m p{margin:0 0 8px;font-size:15.5px}
+.mbars{display:grid;gap:8px;margin:12px 0}.mb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}.mb i{height:14px;border-radius:7px;background:var(--line);display:block}.mb.on i{background:var(--pink)}.mb.on{font-weight:700}.mb em{font-style:normal;text-align:right}
 .formula{font-family:Fraunces,Georgia,serif;font-size:20px;background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
 .lib{margin-top:28px}
 .lib summary{cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center}
@@ -551,14 +552,15 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
   <h2>Nasıl hesaplıyoruz?</h2>
   <p class="lead">Şeffaflık önemli: sonucun nereden geldiğini, neyi ölçtüğünü ve neyi ölçmediğini burada açıkça yazıyoruz.</p>
   <div class="mgrid">
-   <div class="m"><h3>1. Duyguların çıkarılması</h3><p>Yazdığın metin bir dil modeline (Claude) gönderilir. Model metni kelime parçalarına göre değil anlamına göre okur: “sevgilimi özledim” sevgi değil özlem olarak, “mutlu değilim” mutluluk değil olarak değerlendirilir. Her duygu için 1–5 arası bir yoğunluk ve kısa bir gerekçe döner; hepsini sen onaylar ya da düzeltirsin.</p></div>
+   <div class="m"><h3>1. Duyguların çıkarılması</h3><p>Yazdığın metin, <b>TREMO</b> veri setindeki 23.540 Türkçe duygu anlatımıyla eğittiğimiz bir modelle, doğrudan senin tarayıcında analiz edilir; hiçbir sunucuya gönderilmez. Model 2–5 harflik karakter parçalarından (TF-IDF) 6 temel duyguyu (mutluluk, üzüntü, korku, öfke, tiksinme, şaşırma) tahmin eden bir lojistik regresyondur; Türkçenin ekleri sayesinde “üzüldüm”, “üzgünüm”, “üzülüyorum” aynı kökten tanınır.</p><p>Modelin üstünde bir <b>kural katmanı</b> çalışır: “mutlu değilim”, “sevinemiyorum” gibi olumsuzlamaları ters çevirir; “çok”, “biraz” gibi kelimelerden yoğunluğu ayarlar; özlem, stres, yorgunluk, grip ya da spor gibi modelin bilmediği durumları Türkçe kalıplarla yakalar.</p></div>
+   <div class="m"><h3>Modelin başarısı</h3><p>Hiç görmediği 2.354 test cümlesinde ölçüldü. Siteye boyutu ve hızı nedeniyle karakter TF-IDF modeli kondu.</p><div class="mbars" id="mbars"></div><p class="hint">Makro F1, her duyguya eşit ağırlık veren başarı ölçüsüdür. BERTurk daha isabetli ama ~160 kat büyük olduğu için tarayıcıya uygun değil.</p></div>
    <div class="m"><h3>2. İndeksin hesaplanması</h3><p>Her duygunun skalada bir aralığı vardır. Sonuç, yoğunluğa göre ağırlıklandırılmış ortalamadır:</p><div class="formula">alt = Σ(yᵢ · minᵢ) / Σ yᵢ</div><div class="formula">üst = Σ(yᵢ · maxᵢ) / Σ yᵢ</div><p>Gösterilen sayı bu iki değerin ortasıdır. Öneri kartları, ilgili davranışı orta yoğunlukla eklediğinde bu ortalamanın nasıl değişeceğini gösterir.</p></div>
    <div class="m"><h3>3. Skalanın kaynağı ve sınırları</h3><p>Seviye adları ve sınırları David R. Hawkins'in <i>Power vs. Force</i> kitabındaki bilinç haritasından alınmıştır.<sup><a href="#r10">10</a></sup> Hawkins bu değerleri kas testi (uygulamalı kinesiyoloji) ile belirlediğini söyler; bu yöntem bilimsel olarak doğrulanmamıştır ve sayılar fiziksel bir frekansı (Hz) ölçmez.</p><p>Bu yüzden indeksi sıralı bir duygu haritası olarak kullanıyoruz: korkunun kabulden, kabulün huzurdan “aşağıda” olduğunu söyleyen sezgisel bir sıra. Önerilerin etkileri ise skala değil, aşağıdaki hakemli çalışmalar tarafından destekleniyor.</p></div>
-   <div class="m"><h3>4. Bu site ne değildir?</h3><p>Bir tanı aracı değildir ve psikolojik ya da tıbbi bir değerlendirmenin yerini tutmaz. Uzun süredir kendini kötü hissediyorsan bir uzmana danışmak en etkili adımdır. Acil bir durumda 112'yi ara.</p><p>Gizlilik: Kayıtların ve mektupların sadece senin tarayıcında tutulur. Analiz için yazdığın metin Anthropic’in Claude modeline gönderilir, ama bu sitede saklanmaz. Topluluk ortalamasına katılırsan yalnızca sonuç sayısı, saati ve ülke bilgisi anonim olarak kaydedilir.</p></div>
+   <div class="m"><h3>4. Bu site ne değildir?</h3><p>Bir tanı aracı değildir ve psikolojik ya da tıbbi bir değerlendirmenin yerini tutmaz. Uzun süredir kendini kötü hissediyorsan bir uzmana danışmak en etkili adımdır. Acil bir durumda 112'yi ara.</p><p>Gizlilik: Kayıtların ve mektupların sadece senin tarayıcında tutulur. Yazdığın metin de tarayıcında analiz edilir; hiçbir sunucuya gönderilmez ve hiçbir yerde saklanmaz. Topluluk ortalamasına katılırsan yalnızca sonuç sayısı, saati ve ülke bilgisi anonim olarak kaydedilir.</p></div>
   </div>
   <details class="lib">
    <summary>Duygu kütüphanesi ve değer aralıkları</summary>
-   <p class="hint">Bir maddeye tıklayarak ölçümüne elle ekleyebilirsin. Yapay zekâ listede olmayan bir his bulursa onu “yeni” etiketiyle buraya ekler.</p>
+   <p class="hint">Bir maddeye tıklayarak ölçümüne elle ekleyebilirsin. Listede olmayan bir duygu için kendi maddeni ekleyebilirsin.</p>
    <div class="cats" id="cats"></div>
    <div class="add">
     <h4>Yeni madde ekle</h4>
@@ -622,9 +624,9 @@ footer p{margin:8px 0 0}
 <script>
 {
 const DEF=[
- {c:"Olumsuz hisler",items:[["utanç",20,30],["suçluluk",30,45],["umutsuzluk",40,60],["üzüntü",60,90],["kalp kırıklığı",55,90],["özlem",70,110],["hayal kırıklığı",70,110],["yalnızlık",60,100],["korku",90,110],["kaygı",90,120],["kırgınlık",80,120],["stres",100,140],["kıskançlık",110,140],["öfke",140,160]]},
+ {c:"Olumsuz hisler",items:[["utanç",20,30],["suçluluk",30,45],["umutsuzluk",40,60],["üzüntü",60,90],["kalp kırıklığı",55,90],["özlem",70,110],["hayal kırıklığı",70,110],["yalnızlık",60,100],["korku",90,110],["kaygı",90,120],["kırgınlık",80,120],["stres",100,140],["kıskançlık",110,140],["tiksinme",90,130],["öfke",140,160]]},
  {c:"Fiziksel durum",items:[["hastalık",50,100],["grip",70,110],["uykusuzluk",90,140],["baş ağrısı",90,130],["yorgunluk",100,150],["dinlenmiş",250,320],["enerjik",300,380]]},
- {c:"Olumlu hisler",items:[["cesaret",200,230],["merak",260,320],["umut",300,350],["rahatlama",300,360],["kabul",340,380],["heyecan",320,400],["sevgi",480,520],["mutluluk",500,560],["minnettarlık",520,580],["huzur",580,640]]},
+ {c:"Olumlu hisler",items:[["şaşkınlık",200,260],["cesaret",200,230],["merak",260,320],["umut",300,350],["rahatlama",300,360],["kabul",340,380],["heyecan",320,400],["sevgi",480,520],["mutluluk",500,560],["minnettarlık",520,580],["huzur",580,640]]},
  {c:"Aktiviteler",items:[["sosyal medya",120,200],["duyguyu yazmak",300,380],["spor",300,400],["müzik",350,450],["arkadaşlarla vakit",350,450],["nefes egzersizi",380,480],["doğa yürüyüşü",400,500],["meditasyon",450,600]]}
 ];
 const LV=[[20,"Utanç"],[30,"Suçluluk"],[50,"İlgisizlik"],[75,"Keder"],[100,"Korku"],[125,"İstek"],[150,"Öfke"],[175,"Gurur"],[200,"Cesaret"],[250,"Tarafsızlık"],[310,"İsteklilik"],[350,"Kabul"],[400,"Akıl"],[500,"Sevgi"],[540,"Neşe"],[600,"Huzur"],[700,"Aydınlanma"]];
@@ -721,46 +723,228 @@ $("found").addEventListener("input",e=>{
  r.previousElementSibling.textContent="Yoğunluk: "+W[p.w-1];calc();
 });
 
-async function callAI(body){
- const r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
- if(r.status===429){const e=new Error("rate");e.code="rate_limited";throw e}
- if(r.status===503){const e=new Error("off");e.code="off";throw e}
- if(!r.ok)throw new Error("ai "+r.status);
- return r.json();
+/* ===== kendi duygu modelimiz (TREMO ile eğitildi) + Türkçe kural katmanı ===== */
+// frekans duygu modeli: sklearn TF-IDF(char_wb) + LogisticRegression çıkarımının birebir JS karşılığı
+function trNormalize(s){
+  s=String(s).replace(/I/g,"ı").replace(/İ/g,"i").toLowerCase();
+  s=s.replace(/https?:\/\/\S+|@\w+/g," ");
+  s=s.replace(/[^a-zçğıöşüâîû0-9\s]/g," ");
+  return s.replace(/\s+/g," ").trim();
 }
+function charWbNgrams(text,minN,maxN){
+  const out=[];
+  for(const word of text.split(" ").filter(Boolean)){
+    const w=" "+word+" ",L=[...w].length,ch=[...w];
+    for(let n=minN;n<=maxN;n++){
+      let off=0;out.push(ch.slice(off,off+n).join(""));
+      while(off+n<L){off++;out.push(ch.slice(off,off+n).join(""))}
+      if(off===0)break;
+    }
+  }
+  return out;
+}
+function makeModel(M){
+  const index=new Map(M.terms.map((t,i)=>[t,i]));
+  return function predict(text){
+    const norm=trNormalize(text),counts=new Map();
+    for(const g of charWbNgrams(norm,M.ngram[0],M.ngram[1])){const i=index.get(g);if(i!==undefined)counts.set(i,(counts.get(i)||0)+1)}
+    const feats=[];let ss=0;
+    for(const [i,c] of counts){const tf=M.sublinear?1+Math.log(c):c,v=tf*M.idf[i];feats.push([i,v]);ss+=v*v}
+    const nrm=Math.sqrt(ss)||1;
+    const z=M.intercept.map((b,k)=>{let s=b;for(const [i,v] of feats)s+=M.coef[k][i]*v/nrm;return s});
+    const mx=Math.max(...z),e=z.map(x=>Math.exp(x-mx)),S=e.reduce((a,b)=>a+b,0);
+    return {classes:M.classes,probs:e.map(x=>x/S),known:feats.length};
+  };
+}
+// frekans. hibrit duygu çözümleyici: TREMO modeli + Türkçe kural katmanı
+// Kullanım: const analyze = makeAnalyzer(predict); analyze("metin") -> {items:[{n,w,why}], crisis, line, note}
+const NEG_SUFFIX = /(m[ıiuü]yor|m[ae]d[ıi]|m[ae]y[ıi]p|m[ae]z|m[ae]m[ıi]|m[ae]yacak|m[ae]s[ıi]n|m[ae]k ist[ae]m)/;
+const NEG_WORD = /^(değil|değilim|değiliz|değildi|değildim|değilsin)$/;
+const UP = /^(çok|aşırı|fazla|fazlasıyla|inanılmaz|acayip|müthiş|son|cidden|gerçekten|resmen|berbat|feci|deli|epey|bayağı|baya)$/;
+const DOWN = /^(biraz|azıcık|birazcık|hafif|hafiften|az|azcık|bi|kısmen)$/;
+
+// [madde adı, kök/kalıp, aile]  aile: üzüntü | korku | öfke | mutluluk | fiziksel | etkinlik
+const LEX = [
+  ["üzüntü", /kötü hissed|moralim bozuk|keyfim yok|canım sıkkın|içim sıkıl|ağladım|ağlıyorum|ağlamak istiyorum|üzgün|üzül|hüzün/, "üzüntü"],
+  ["özlem", /özl[eü]|hasret|burnumda tüt/, "üzüntü"],
+  ["kalp kırıklığı", /kalbim kırıl|kalbimi kır|ayrıldık|ayrıldı|terk ett|beni bıraktı|aldatıl|aldattı/, "üzüntü"],
+  ["hayal kırıklığı", /hayal kırıklığ|beklentim|boşa çıktı|olmadı işte/, "üzüntü"],
+  ["yalnızlık", /yalnız|kimsem yok|tek başıma|kimse anlamıyor/, "üzüntü"],
+  ["umutsuzluk", /umutsuz|çaresiz|hiçbir şey düzelme|anlamı yok|her şey boş/, "üzüntü"],
+  ["kırgınlık", /kırıldım|kırgın|alındım|incindim/, "üzüntü"],
+  ["utanç", /utan[dçı]|rezil|mahcup|yerin dibine/, "üzüntü"],
+  ["suçluluk", /suçlu|vicdan|pişman/, "üzüntü"],
+  ["kaygı", /endişe|kaygı|tedirgin|ya .{2,40}(s[ae]m|m[ae]zs[ae]m)\b|panik/, "korku"],
+  ["stres", /stres|gergin|bunal|baskı altında|yetiştiremi|sıkıştım|boğul/, "korku"],
+  ["kıskançlık", /kıskan/, "öfke"],
+  ["yorgunluk", /yorgun|yoruldu|yorul|bitkin|tüken|halsiz|enerjim yok|takatim/, "fiziksel"],
+  ["uykusuzluk", /uykusuz|uyuyamadı|uyuyamıyor|uykum kaçtı|gözüme uyku/, "fiziksel"],
+  ["grip", /grip|nezle|soğuk algın|ateşim|öksür|burnum ak/, "fiziksel"],
+  ["baş ağrısı", /başım ağrı|baş ağrı|başım çatla|migren/, "fiziksel"],
+  ["hastalık", /hastayım|hasta oldum|hastalandım|midem ağrı|karnım ağrı|ağrım var/, "fiziksel"],
+  ["dinlenmiş", /dinlendim|dinlenmiş|iyi uyudum|dinç/, "fiziksel"],
+  ["enerjik", /enerjik|enerji dolu|zinde|enerjim yerinde|enerjim yüksek/, "fiziksel"],
+  ["umut", /umut(?!suz)|umarım|düzelecek|güzel olacak/, "mutluluk"],
+  ["heyecan", /heyecan/, "mutluluk"],
+  ["huzur", /huzur|içim rahat|sakinim|sakinleştim|dingin/, "mutluluk"],
+  ["rahatlama", /rahatla|ferahla|oh be|yük kalktı/, "mutluluk"],
+  ["minnettarlık", /minnet|şükür|şükred|teşekkür|iyi ki/, "mutluluk"],
+  ["sevgi", /seviyorum|seviyoruz|sevdiğim|aşığım|aşık|sevgi dolu/, "mutluluk"],
+  ["merak", /merak/, "mutluluk"],
+  ["cesaret", /cesaret|cesur|göze aldım/, "mutluluk"],
+  ["kabul", /kabullen|kabul ettim|olduğu gibi|olan oldu/, "mutluluk"],
+  ["sosyal medya", /sosyal medya|instagram|tiktok|twitter|youtube|telefona gömül|ekrana bak/, "etkinlik"],
+  ["spor", /spor|koştum|koşu|antrenman|egzersiz|yüzdüm|salona gittim|gym|pilates/, "etkinlik"],
+  ["müzik", /müzik|şarkı/, "etkinlik"],
+  ["arkadaşlarla vakit", /arkadaş|dostlarım|ailemle|annemle|babamla|kardeşimle|sohbet/, "etkinlik"],
+  ["doğa yürüyüşü", /doğa|yürüyüş|parkta|ormanda|sahilde|deniz kenar/, "etkinlik"],
+  ["meditasyon", /meditasyon|yoga/, "etkinlik"],
+  ["nefes egzersizi", /nefes egzersiz|derin nefes/, "etkinlik"],
+];
+
+// model sınıfı -> sitedeki madde
+const CLASS_ITEM = { mutluluk: "mutluluk", üzüntü: "üzüntü", korku: "korku", öfke: "öfke", tiksinme: "tiksinme", şaşırma: "şaşkınlık" };
+// olumsuzlanınca modeli düzelten kökler
+const CLASS_STEMS = {
+  mutluluk: /^(mutlu|sevin|neşe|keyif|iyiy|iyi|güzel|harika|mükemmel|gül)/,
+  üzüntü: /^(üzgün|üzül|kederli|hüzün)/,
+  korku: /^(kork|endişe|kaygı)/,
+  öfke: /^(kız[gd]|sinir|öfke)/,
+};
+const CRISIS = /intihar|kendimi öldür|ölmek istiyorum|yaşamak istemiyorum|kendime zarar|hayatıma son|canıma kıy|bileklerimi kes|uyuyup uyanmasam|ölsem (de|keşke)|keşke ölsem/;
+
+function trLow(s) { return String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase(); }
+
+function makeAnalyzer(predict) {
+  return function analyze(text) {
+    const low = trLow(text);
+    const clean = low.replace(/[^a-zçğıöşüâîû0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    const toks = clean.split(" ").filter(Boolean);
+    if (CRISIS.test(clean)) return { crisis: true, items: [] };
+
+    // cümleyi "ama/fakat/ancak" ile parçalara böl; son parça biraz daha ağır sayılır
+    const found = new Map();
+    const intensityAt = (idx) => {
+      let w = 3;
+      for (let j = Math.max(0, idx - 2); j < idx; j++) { if (UP.test(toks[j])) w++; if (DOWN.test(toks[j])) w--; }
+      return Math.max(1, Math.min(5, w));
+    };
+    const negatedAt = (idx, stemLen) => {
+      const t = toks[idx], rest = t.slice(stemLen);
+      if (NEG_SUFFIX.test(rest)) return true;
+      if (toks[idx + 1] && NEG_WORD.test(toks[idx + 1])) return true;
+      if (toks[idx + 2] && NEG_WORD.test(toks[idx + 2]) && /^(hiç|pek)$/.test(toks[idx - 1] || "")) return true;
+      return false;
+    };
+    // token konumunu bul: kalıbın eşleştiği karakter konumundan hangi kelimede olduğunu çıkar
+    const tokenIndexAt = (pos) => { let c = 0; for (let i = 0; i < toks.length; i++) { c += toks[i].length + 1; if (pos < c) return i; } return toks.length - 1; };
+
+    for (const [name, re, fam] of LEX) {
+      const m = re.exec(clean);
+      if (!m) continue;
+      const idx = tokenIndexAt(m.index);
+      const stemLen = Math.max(0, m.index + m[0].length - (clean.slice(0, m.index).lastIndexOf(" ") + 1));
+      if (fam !== "etkinlik" && negatedAt(idx, Math.min(stemLen, toks[idx].length))) continue;
+      if (name === "enerjik" && /enerjim yok/.test(clean)) continue;
+      found.set(name, { n: name, w: intensityAt(idx), fam, why: m[0].trim() });
+    }
+
+    // model
+    const r = predict(text);
+    const probs = Object.fromEntries(r.classes.map((c, i) => [c, r.probs[i]]));
+    // olumsuzlama düzeltmesi
+    let negNote = false;
+    toks.forEach((t, i) => {
+      for (const [cls, re] of Object.entries(CLASS_STEMS)) {
+        const m = re.exec(t);
+        if (m && negatedAt(i, m[0].length)) {
+          negNote = true;
+          const moved = probs[cls];
+          probs[cls] = 0.02;
+          if (cls === "mutluluk") probs["üzüntü"] = (probs["üzüntü"] || 0) + moved * 0.8;
+        }
+      }
+    });
+    if (/\bmutsuz/.test(clean)) { probs["üzüntü"] += probs.mutluluk; probs.mutluluk = 0.02; }
+    const S = Object.values(probs).reduce((a, b) => a + b, 0);
+    for (const k in probs) probs[k] /= S;
+
+    const famPresent = new Set([...found.values()].map((x) => x.fam));
+    const emoFound = [...found.values()].some((x) => !["fiziksel", "etkinlik"].includes(x.fam));
+    const ranked = Object.entries(probs).sort((a, b) => b[1] - a[1]);
+    const globalUp = toks.some((t) => UP.test(t)) ? 1 : 0, globalDown = toks.some((t) => DOWN.test(t)) ? 1 : 0;
+    ranked.slice(0, 2).forEach(([cls, p], rank) => {
+      const fam = cls === "tiksinme" || cls === "şaşırma" ? cls : cls;
+      if (famPresent.has(fam)) return; // daha özel bir madde zaten var (ör. özlem > üzüntü)
+      const emoCount = [...found.values()].filter((x) => !["fiziksel", "etkinlik"].includes(x.fam) && !x.model).length;
+      const need = emoCount >= 2 ? 1.1 : emoFound ? 0.8 : found.size ? 0.6 : rank === 0 ? 0.4 : 0.45;
+      if (p < need) return;
+      if (negNote && p < 0.5) return;
+      if (r.known < 3) return; // model metinden neredeyse hiçbir şey tanımadı
+      const w = Math.max(1, Math.min(5, (p >= 0.9 ? 4 : p >= 0.65 ? 3 : 2) + globalUp - globalDown));
+      found.set(CLASS_ITEM[cls], { n: CLASS_ITEM[cls], w, fam: cls, why: `model: %${Math.round(p * 100)} ${cls}`, model: true });
+    });
+
+    const items = [...found.values()].slice(0, 6);
+    return { crisis: false, items, probs, negNote, line: sceneLine(items), comment: commentFor(items) };
+  };
+}
+
+const pick = (arr, seed) => arr[Math.abs(seed) % arr.length];
+function sceneLine(items) {
+  if (!items.length) return null;
+  const has = (n) => items.some((x) => x.n === n), fam = (f) => items.some((x) => x.fam === f);
+  const seed = items.map((x) => x.n.length * x.w).reduce((a, b) => a + b, 0);
+  const neg = fam("üzüntü") || fam("korku") || fam("öfke") || fam("tiksinme"), pos = fam("mutluluk");
+  if (has("özlem") && has("arkadaşlarla vakit")) return "Uzaklara bakıyorsun, ama yanında biri var.";
+  if (has("özlem")) return pick(["Denizde bir kayık; aklın hâlâ kıyıda.", "Uzaklara bakıyorsun; ufuk sisli ama orada."], seed);
+  if (has("kalp kırıklığı")) return "Ay çatlak ama hâlâ ışık veriyor.";
+  if (has("yalnızlık")) return "Tek bir lamba yanıyor; gece de bir gün biter.";
+  if (neg && pos) return pick(["Bulutlar var, ama arasından ışık sızıyor.", "Fırtına dinmek üzere; ufukta açıklık görünüyor."], seed);
+  if (fam("öfke")) return "Gök gürlüyor; fırtınalar da geçer.";
+  if (fam("korku")) return pick(["Rüzgâr sert esiyor, ama ayakların yerde.", "Gökyüzü huzursuz; sen yine de oradasın."], seed);
+  if (fam("üzüntü")) return pick(["Yağmur yağıyor; toprak da böyle yeşerir.", "Bugün gökyüzü ağır, sen de biraz öylesin."], seed);
+  if (fam("fiziksel") && !has("yorgunluk") && !has("uykusuzluk") && !has("dinlenmiş") && !has("enerjik")) return "Bedenin bugün biraz yorgun düşmüş; sıcak bir çay ve dinlenme zamanı.";
+  if (has("yorgunluk") || has("uykusuzluk")) return "Gün ağır geçti; bu akşam dinlenmeyi hak ediyorsun.";
+  if (has("huzur") || has("rahatlama")) return "Deniz durgun, nefesin yavaş.";
+  if (has("arkadaşlarla vakit")) return "Yanında biri var; yük paylaşınca hafifliyor.";
+  if (pos) return pick(["Güneş bugün içeriden doğuyor.", "Gökyüzü açık, sen de öylesin."], seed);
+  if (fam("tiksinme")) return "Hava ağır; temiz bir nefes iyi gelir.";
+  if (fam("şaşırma")) return "Gökyüzünde beklenmedik bir renk var.";
+  return "Bugün gökyüzü karışık; hepsi senin bir parçan.";
+}
+function commentFor(items) {
+  if (!items.length) return "";
+  const fam = (f) => items.some((x) => x.fam === f), has = (n) => items.some((x) => x.n === n);
+  const neg = fam("üzüntü") || fam("korku") || fam("öfke") || fam("tiksinme");
+  if (neg && fam("mutluluk")) return "Zor bir şeyle iyi bir şeyi aynı günde taşıyorsun; ikisi de gerçek.";
+  if (has("özlem")) return "Özlemek, bir şeyin senin için değerli olduğunu gösterir.";
+  if (fam("korku")) return "Kaygı, önemsediğin bir şeyin habercisidir. Bir dakikalık nefes egzersizi bile bedenini sakinleştirebilir.";
+  if (fam("öfke")) return "Öfke bir sınırın aşıldığını söyler. Ona isim vermek, ilk adımdır.";
+  if (fam("üzüntü")) return "Bunu yazman bile önemli; duyguyu adlandırmak yükünü hafifletir.";
+  if (fam("fiziksel") && !fam("mutluluk")) return "Bedenin dinlenmek istiyor olabilir; bugün kendine biraz yumuşak davran.";
+  if (fam("mutluluk")) return "Bu anı fark etmen güzel; iyi hisleri fark etmek onları büyütür.";
+  return "";
+}
+
+let analyzer=null,modelP=null;
+function loadModel(){if(!modelP)modelP=fetch("/model/frekans_model.json").then(r=>{if(!r.ok)throw new Error("model "+r.status);return r.json()}).then(M=>{analyzer=makeAnalyzer(makeModel(M));return analyzer});return modelP}
 async function analyze(t){
- busy=true;$("go").disabled=true;$("go").textContent="Analiz ediliyor…";say("");
+ busy=true;$("go").disabled=true;$("go").textContent=analyzer?"Analiz ediliyor…":"Model yükleniyor…";say("");
  try{
-  const list=data.map(g=>g.c+": "+g.items.map(i=>`${i.n} ${i.a}-${i.b}`).join(", ")).join("\n");
-  const r=await callAI({kind:"analyze",text:t,catalog:list,cats:data.map(g=>g.c)});
-  const ms=Array.isArray(r&&r.maddeler)?r.maddeler:[];
-  picked.clear();
-  order=Array.isArray(r&&r.oneriler)?r.oneriler.map(String):null;
-  auraLine=r&&r.manzara?String(r.manzara).slice(0,90):null;
-  ms.forEach(m=>{
-   const n=low(m.ad||"");if(!n||n.length>40)return;
-   const w=Math.min(5,Math.max(1,Math.round(+m.yogunluk||3)));
-   const ex=find(n);
-   if(ex)picked.set(n,{n,a:ex.a,b:ex.b,w,why:String(m.gerekce||"")});
-   else{let a=Math.round(+m.min),b=Math.round(+m.max);if(!isFinite(a)||!isFinite(b))return;a=Math.max(20,Math.min(1000,a));b=Math.max(20,Math.min(1000,b));if(a>b)[a,b]=[b,a];
-    const g=data.find(x=>x.c===m.kategori)||data[0];g.items.push({n,a,b});save();
-    picked.set(n,{n,a,b,w,why:String(m.gerekce||""),isNew:true})}
-  });
-  if(r&&r.kriz){say("Yazdıkların çok ağır bir yükü anlatıyor gibi. Bunu tek başına taşımak zorunda değilsin: şimdi güvendiğin biriyle konuş, acil bir durumdaysan 112'yi ara.",true)}
-  else if(!ms.length)say("Yazdıklarından bir his çıkaramadım. Biraz daha anlatır mısın?");
-  else say(String(r.yorum||""));
-  render();
-  if(!(r&&r.kriz))document.getElementById("olc").scrollIntoView();
+  const A=await loadModel(),r=A(t);
+  picked.clear();order=null;
+  if(r.crisis){auraLine=null;render();say("Yazdıkların çok ağır bir yükü anlatıyor gibi. Bunu tek başına taşımak zorunda değilsin: şimdi güvendiğin biriyle konuş, acil bir durumdaysan 112'yi ara.",true);return}
+  r.items.forEach(it=>{const ex=find(it.n);if(ex)picked.set(it.n,{n:it.n,a:ex.a,b:ex.b,w:it.w,why:it.model?it.why:"“"+it.why+"”"})});
+  auraLine=r.line;
+  if(!picked.size){render();say("Yazdıklarından bir duygu çıkaramadım. Biraz daha anlatır mısın ya da aşağıdaki listeden seçer misin?");return}
+  render();say(r.comment||"");
+  document.getElementById("olc").scrollIntoView();
  }catch(e){
-  if(e&&e.code==="off"){fallback(t);$("mode").textContent="Yapay zekâ analizi yakında açılacak. Şimdilik listedeki duyguları adlarıyla tanıyorum; aşağıdaki listeden de seçebilirsin.";$("pick").open=true;return}
-  say(e&&e.code==="rate_limited"?"Çok sık istek gönderildi, biraz bekleyip tekrar dene.":"Analiz şu an yapılamadı. Metin kutusunun altındaki listeden seçebilirsin.");$("pick").open=true;
+  say("Model şu an yüklenemedi. Metin kutusunun altındaki listeden seçebilirsin.");console.warn(e);
  }finally{busy=false;$("go").disabled=false;$("go").textContent="Analiz et"}
 }
-function fallback(t){
- const words=low(t).split(/[^a-zçğıöşü]+/i).filter(Boolean);
- let n=0;all().forEach(i=>{if(i.n.split(" ").every(p=>words.includes(p))){picked.set(i.n,{n:i.n,a:i.a,b:i.b,w:3});n++}});
- order=null;render();if(!n)say("Yazdıklarında listedeki bir duyguyu bulamadım. Yapay zekâ analizi açılana kadar metin kutusunun altındaki listeden seçebilirsin.");$("pick").open=true;
-}
+$("txt").addEventListener("focus",loadModel,{once:true});
 $("f").addEventListener("submit",e=>{
  e.preventDefault();const t=$("txt").value.trim();if(!t||busy)return;
  analyze(t);
@@ -987,7 +1171,7 @@ function drawDet(){
  if(L.length<need){$("detSub").textContent="Kayıtların arttıkça seni neyin yükseltip neyin düşürdüğünü bulur.";$("detBody").innerHTML=`<p class="hint" style="margin-top:14px">İlk içgörüler için ${need} ölçüm gerekiyor: ${L.length}/${need} tamam.</p><div class="prog"><i style="width:${L.length/need*100}%"></i></div>`;return}
  const P=patterns(L);
  $("detSub").textContent=`${L.length} ölçüm incelendi. Bunlar ilişki, kesin neden değil; ama tekrar eden bir örüntü üzerine düşünmeye değer.`;
- $("detBody").innerHTML=(demo?'<span class="demo">örnek veri · kaydedilmedi</span>':"")+(P.length?`<div class="ins">${P.map(x=>`<div><b class="${x.up?"up":"dn"}">${esc(x.v)}</b><span>${esc(x.t)}</span></div>`).join("")}</div>`:'<p class="hint" style="margin-top:14px">Henüz belirgin bir örüntü yok. Farklı günlerde ve farklı durumlarda ölçüm yaptıkça netleşecek.</p>')+(P.length&&!demo?`<div class="acts" style="margin-top:16px"><button class="go" id="aiDet">Yapay zekâya yorumlat</button></div><div class="aiw" id="aiOut" hidden></div>`:"");
+ $("detBody").innerHTML=(demo?'<span class="demo">örnek veri · kaydedilmedi</span>':"")+(P.length?`<div class="ins">${P.map(x=>`<div><b class="${x.up?"up":"dn"}">${esc(x.v)}</b><span>${esc(x.t)}</span></div>`).join("")}</div>`:'<p class="hint" style="margin-top:14px">Henüz belirgin bir örüntü yok. Farklı günlerde ve farklı durumlarda ölçüm yaptıkça netleşecek.</p>')+(false?`<div class="acts" style="margin-top:16px"><button class="go" id="aiDet">Yapay zekâya yorumlat</button></div><div class="aiw" id="aiOut" hidden></div>`:"");
  const b=$("aiDet");if(b)b.addEventListener("click",async()=>{
   b.disabled=true;b.textContent="Yorumlanıyor…";
   try{const r=await callAI({kind:"patterns",lines:P.map(x=>x.t)});
@@ -1158,11 +1342,13 @@ if(!calm){
 /* aktif menü bağlantısı */
 {const links=[...document.querySelectorAll("nav .scroll a")],secs=links.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});secs.forEach(s=>spy.observe(s))}
+{const MB=[["BERTurk (ince ayar)",.920,"442 MB"],["Karakter TF-IDF + SVM",.883,"2,8 MB"],["Karakter TF-IDF + LR",.876,"1,9 MB",1],["Kelime TF-IDF + LR",.864,"1,3 MB"]];
+ $("mbars").innerHTML=MB.map(([n,f,s,on])=>`<div class="mb${on?" on":""}"><span>${n}${on?" · sitede":""}</span><i style="width:${((f-.8)/.2*100).toFixed(0)}%"></i><em>${f.toFixed(3)}</em></div>`).join("")+'<p class="hint" style="margin:4px 0 0">Çubuklar 0,80–1,00 arası makro F1 gösterir.</p>';}
 render();drawLog();drawLetters();drawDet();drawProg();drawHerkes();
 
 sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);
-$("mode").textContent="";
-fetch("/api/analyze").then(r=>r.json()).then(j=>{$("mode").textContent=j.ai?"Yazdığın metin anlamına göre analiz edilir. Sonra yoğunlukları ayarlayabilir, yanlış olanı × ile kaldırabilirsin.":"Yapay zekâ analizi yakında açılacak. Şimdilik duygularını aşağıdaki listeden seç; seçtiğin anda frekansın hesaplanır."}).catch(()=>{});
+$("mode").textContent="Yazdığın metin, kendi eğittiğimiz Türkçe duygu modeliyle tarayıcında analiz edilir; hiçbir yere gönderilmez. Sonra yoğunlukları ayarlayabilir, yanlış olanı × ile kaldırabilirsin.";
+setTimeout(loadModel,2500);
 }
 </script>
 </body>

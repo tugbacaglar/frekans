@@ -1,33 +1,72 @@
 # Şu an frekansım kaç?
 
 [![Testler](https://github.com/tugbacaglar/frekans/actions/workflows/test.yml/badge.svg)](https://github.com/tugbacaglar/frekans/actions/workflows/test.yml)
+[![Canlı](https://img.shields.io/badge/canl%C4%B1-frekans--sandy.vercel.app-e8457f)](https://frekans-sandy.vercel.app)
+![Bağımlılık yok](https://img.shields.io/badge/npm%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1%C4%9F%C4%B1-0-3d1033)
 
-Duygularını yaz, kendi eğittiğimiz Türkçe duygu modeli ruh halini analiz etsin; Hawkins skalasında frekansını öğren, ortalama insanla ve Türkiye ile kıyasla, bilimsel önerilerle yükselt.
+Duygularını kendi cümlelerinle yaz; **kendi eğittiğimiz Türkçe duygu modeli** ne hissettiğini ve ne kadar yoğun hissettiğini çıkarsın,
+duygu durumunu Hawkins skalasından esinlenen bir indekse çevirsin, ortalama insanla kıyaslasın ve araştırmalara dayanan önerilerle yol göstersin.
 
-## Proje yapısı
+**Canlı:** https://frekans-sandy.vercel.app
 
+![Demo: cümle yazılır, Enter'a basılır, sonuç ve açıklaması gelir](docs/demo.gif)
+
+## Öne çıkanlar
+
+- **Yapay zekâ API'si yok.** Duygu analizi, TREMO veri setiyle eğitilmiş kendi modelimizle (karakter TF-IDF + lojistik regresyon) **tamamen tarayıcıda** çalışır. Yazılan metin sunucuya gitmez.
+- **scikit-learn ile birebir aynı çıkarım.** Python'da eğitilen model JSON'a aktarıldı; JavaScript tahmin kodu sklearn çıktısıyla doğrulandı (en büyük olasılık farkı 0,00005).
+- **Türkçe kural katmanı.** Modelin öğrenemediği olumsuzlama, karışık cümleler, yoğunluk sözcükleri, deyimler ve kriz ifadeleri için hibrit bir katman.
+- **Gerçek hatalardan test seti.** Kullanıcıların bildirdiği hatalar 44 testlik bir sete dönüştürüldü; her gönderimde GitHub Actions'ta otomatik çalışır.
+- **Framework yok.** Saf HTML, CSS ve JavaScript; Vercel sunucusuz fonksiyonları ve Upstash Redis ile anonim topluluk ortalaması. Tamamen ücretsiz altyapı.
+- **Gizlilik öncelikli.** Günlük, mektuplar ve program cihazda kalır; KVKK aydınlatma metni, açık rıza onayı, IP adresi yerine özet.
+
+## Ekran görüntüleri
+
+| Sonuç ve skala | “Bu ne demek?” açıklaması |
+|---|---|
+| ![Sonuç ekranı](docs/screenshots/sonuc.png) | ![Seviye açıklaması](docs/screenshots/anlam.png) |
+| **Günlük ve duygu takvimi** | **Aura paylaşım kartı** |
+| ![Günlük](docs/screenshots/gunluk.png) | ![Aura](docs/screenshots/aura.png) |
+
+<p align="center"><img src="docs/screenshots/mobil.png" width="280" alt="Telefonda düşük bir sonuç: fırtınalı iç hava durumu"></p>
+
+## Mimari
+
+```mermaid
+flowchart LR
+  subgraph Tarayıcı
+    UI["index.html + css/style.css<br/>js/app.js, js/ui/*"]
+    CORE["js/frekans-core.js<br/>model çıkarımı + kural katmanı<br/>skala ve puanlama"]
+    LS[("localStorage<br/>günlük, mektuplar, program")]
+    UI -->|metin| CORE -->|duygular, yoğunluk, indeks| UI
+    UI <--> LS
+  end
+  MODEL["model/frekans_model.json<br/>TF-IDF sözlüğü + LR ağırlıkları"] -->|ilk odaklanmada yüklenir| CORE
+  subgraph Vercel
+    PULSE["api/pulse.js<br/>anonim topluluk ortalaması"]
+    FB["api/feedback.js<br/>iletişim + yanlış sonuç bildirimi"]
+  end
+  UI -->|yalnızca sayı, onayla| PULSE
+  UI -->|yalnızca açık rızayla| FB
+  PULSE & FB --> REDIS[("Upstash Redis")]
+  ADMIN["admin.html<br/>ADMIN_KEY ile"] --> FB
+  NB["notebooks/*.ipynb<br/>Colab'de eğitim"] -->|dışa aktarım| MODEL
+  TESTS["tests/ + GitHub Actions"] -->|aynı çekirdek ve model| CORE
 ```
-index.html        Arayüz (HTML + CSS + JS, framework yok)
-js/frekans-core.js  Skala, puanlama, model çıkarımı ve Türkçe kural katmanı (DOM bağımsız)
-tests/            Zor cümle test seti ve Node test çalıştırıcısı
-.github/workflows/test.yml  Her gönderimde testleri çalıştıran GitHub Actions
-model/frekans_model.json  Tarayıcıda çalışan duygu modeli (TF-IDF + lojistik regresyon)
-api/pulse.js      Anonim topluluk ortalaması (Upstash Redis)
-api/feedback.js   İletişim mesajları ve "sonuç yanlış" bildirimleri
-admin.html        Mesajları ve bildirimleri görmek için yönetim sayfası (ADMIN_KEY ile)
-lib/redis.js      Redis istemcisi + hız sınırı
-manifest.webmanifest, icon-*.png  Ana ekrana eklenebilir uygulama (PWA)
-sitemap.xml, robots.txt, og.png   SEO ve paylaşım önizlemesi
-vercel.json       Güvenlik başlıkları
-env.example       Ortam değişkenleri örneği
-```
 
-Hiçbir npm paketi gerekmez. Duygu analizi tamamen tarayıcıda yapılır; yazılan metin hiçbir sunucuya gönderilmez.
+### Bir cümlenin yolculuğu
+
+1. **Bölme:** Cümle “ama, fakat, yine de” gibi zıtlık bağlaçlarından parçalara ayrılır.
+2. **Kriz kontrolü:** Kendine zarar verme ifadeleri yakalanırsa analiz durur ve 112 mesajı gösterilir.
+3. **Sözlük:** Türkçe kalıplar model sınıflarında olmayan durumları yakalar (özlem, stres, yorgunluk, grip, spor...). Eşleşmeler kelime başından olmalıdır (“umutluyum” ≠ “mutluyum”).
+4. **Olumsuzlama:** “-mıyor, -madım” ekleri ve 3 kelimeye kadar uzaktaki “değil/değildi” ilgili duyguyu tersine çevirir.
+5. **Model:** Karakter n-gramları TF-IDF'e çevrilip lojistik regresyonla 6 duygu olasılığı hesaplanır. Sözlük zaten bir duygu bulduysa, metinde hiç duygu ipucu yoksa ya da cümle bir parçaysa model daha yüksek güven ister.
+6. **Yoğunluk:** “çok, aşırı, biraz” gibi sözcükler ağırlığı değiştirir.
+7. **Puanlama:** Her duygunun skaladaki aralığı yoğunlukla ağırlıklandırılıp ortalanır; sonuç 17 seviyeden birine düşer ve kişiye o seviyenin ne anlama geldiği anlatılır.
 
 ## Duygu modeli
 
-Sitedeki analiz, TREMO veri setiyle (Toçoğlu & Alpkoçak, 2018; 23.540 Türkçe duygu anlatımı, 6 sınıf) eğitilmiş kendi modelimizle yapılır.
-Eğitim not defteri: `notebooks/frekans_duygu_modeli.ipynb`.
+TREMO veri seti (Toçoğlu & Alpkoçak, 2018): 23.540 Türkçe duygu anlatımı, 6 sınıf. Eğitim not defteri: [`notebooks/frekans_duygu_modeli.ipynb`](notebooks/frekans_duygu_modeli.ipynb).
 
 | Model | Doğruluk | Makro F1 | Boyut |
 |---|---|---|---|
@@ -35,76 +74,79 @@ Eğitim not defteri: `notebooks/frekans_duygu_modeli.ipynb`.
 | Karakter TF-IDF + Lojistik Regresyon | 0.876 | 0.879 | 2.8 MB |
 | Karakter TF-IDF + Doğrusal SVM | 0.880 | 0.883 | 2.8 MB |
 | BERTurk (ince ayar) | 0.921 | 0.920 | 442.5 MB |
+| **Sitedeki model** (30.000 karakter n-gram, LR) | **0.874** | **0.876** | **~640 KB sıkıştırılmış** |
 
-Test kümesi: eğitimde hiç kullanılmayan 2.354 cümle. Siteye, tarayıcıda çalışabilmesi için 30.000 karakter n-gramlık
-karakter TF-IDF + lojistik regresyon modeli kondu (test doğruluğu 0.874, makro F1 0.876; sıkıştırılmış ~640 KB, cümle başına ~0,1 ms).
-Tahmin kodu (`index.html` içinde `makeModel`) scikit-learn çıktısıyla birebir doğrulanmıştır (en büyük olasılık farkı 0,00005).
+Test kümesi: eğitimde hiç kullanılmayan 2.354 cümle. BERTurk daha doğru, ancak 440 MB'lık bir model tarayıcıda çalıştırılamaz ve sunucuda çalıştırmak hem maliyet hem de gizlilik demek.
+Seçilen model %95'lik doğruluğu korurken 700 kat küçük ve cümle başına ~0,1 ms'de çalışıyor.
 
-**Kural katmanı.** Test sırasında modelin olumsuzlamayı öğrenmediği görüldü ("mutlu değilim" → mutluluk), çünkü TREMO'da bu kalıp nadirdir.
-Bu yüzden modelin üstüne Türkçe bir kural katmanı eklendi: olumsuzlama ("değil", "-mıyor", "-madım") olasılıkları düzeltir, "çok/biraz" gibi
-kelimeler yoğunluğu ayarlar, model sınıflarında olmayan durumlar (özlem, stres, yorgunluk, grip, spor...) kalıplarla yakalanır.
-Kendine zarar verme ifadeleri ayrıca tespit edilip yardım mesajı gösterilir.
-Olumsuzluk 3 kelimeye kadar uzakta da yakalanır ("güzel bir gün **değildi**"). Zıtlık bağlaçlarıyla ("ama", "fakat", "yine de")
-kurulan karışık cümleler parçalara ayrılıp her parça ayrı analiz edilir ve sonuçlar birleştirilir
-("güzel bir gün değildi **ama** akşam mutlu oldum" → üzüntü + mutluluk). Parçalarda model daha temkinli eşiklerle çalışır.
-
-TREMO yalnızca ticari olmayan kullanım içindir.
+**Bilinen sınır:** TREMO'da “nötr” sınıfı yok; model “arkadaşımla birlikte yazdım bunu” gibi olay anlatımlarına yüksek mutluluk verebilir.
+Kural katmanı bunun çoğunu engelliyor; kalanı testlerde `todo` olarak belgelendi. Sıradaki adım, sitedeki “Sonuç yanlış mı?” bildirimleriyle nötr örnekler toplayıp modeli yeniden eğitmek.
 
 ## Testler
 
-```
+```bash
 npm test
 ```
 
-`tests/cases.json` içinde, sitede gerçekten yaşanmış hatalardan derlenmiş zor cümleler bulunur:
-kelime içi eşleşmeler ("sevgilim" ≠ sevgi, "umutluyum" ≠ mutluyum), uzak olumsuzlama ("güzel bir gün değildi"),
-"ama" ile kurulan karışık cümleler, aktivitelerin duyguyu ezmemesi, deyimler, duygu içermeyen anlatımlar ve kriz ifadeleri.
-Her test cümlenin hangi duyguları içermesi / içermemesi gerektiğini ve indeksin aralığını kontrol eder.
-Testler tarayıcıdaki kodun aynısını (`js/frekans-core.js`) ve aynı model dosyasını kullanır; ek paket gerekmez.
-Henüz çözülmemiş sınırlar `todo` olarak işaretlenir (ör. model nötr sınıfı bilmediği için bazı olay anlatımlarına mutluluk verebilir).
+[`tests/cases.json`](tests/cases.json), sitede gerçekten yaşanmış hatalardan derlenmiş zor cümleleri içerir. Her test, cümlede hangi duyguların bulunması ve bulunmaması gerektiğini, indeksin hangi aralıkta olması gerektiğini kontrol eder.
 
-## Canlıya alma
+| Grup | Örnek | Neyi korur |
+|---|---|---|
+| Kelime içi eşleşme | eski **sevgilim**i özledim | “sev” → sevgi sanılmaması |
+| Olumsuzlama | çok güzel bir gün **değildi** | uzak olumsuzlamanın yakalanması |
+| Karışık cümleler | güzel bir gün değildi **ama** akşam mutlu oldum | iki duygunun birlikte bulunması |
+| Aktiviteler | **arkadaşımla birlikte** yazdım ama çok üzgünüm | aktivitenin üzüntüyü ezmemesi |
+| Deyimler | **içim içimi yiyor** | kalıpların tanınması |
+| Duygusuz anlatım | markete gittim ekmek aldım | olmayan bir duygunun uydurulmaması |
+| Kriz | … ama yaşamak istemiyorum | 112 mesajının hiçbir koşulda kaçmaması |
 
-### 1. GitHub
-1. GitHub'da yeni bir repo aç (örneğin `frekans`).
-2. Bu klasördeki dosyaları yükle (web arayüzünde "uploading an existing file" ile sürükle bırak) ya da:
-   ```bash
-   git init && git add . && git commit -m "ilk sürüm"
-   git branch -M main
-   git remote add origin https://github.com/KULLANICI_ADIN/frekans.git
-   git push -u origin main
-   ```
+Testler tarayıcıdaki kodun ve modelin aynısını Node'un yerleşik `node:test` modülüyle çalıştırır; ek paket gerekmez.
 
-### 2. Vercel
-1. https://vercel.com → GitHub ile giriş yap → **Add New… → Project** → repoyu seç → **Import**.
-2. **Framework Preset:** Other. Build ayarlarına dokunma.
-3. **Deploy**. Bir dakika içinde `frekans-xxx.vercel.app` adresinde yayında.
+## Proje yapısı
 
-### 3. Topluluk ortalaması (Türkiye'nin frekansı)
-1. Vercel'de projeyi aç → **Storage** → **Upstash for Redis** (Marketplace) → ücretsiz planla oluştur → projeye bağla.
-2. `KV_REST_API_URL` ve `KV_REST_API_TOKEN` değişkenleri otomatik eklenir (adları `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` olarak da gelebilir; ikisi de çalışır).
-3. **Deployments** → son dağıtım → **Redeploy**.
+```
+index.html                 Sayfa iskeleti ve içerik (14 bölüm, hash ile yönlendirme)
+css/style.css              Stiller (açık/koyu tema, iç hava durumu temaları)
+js/frekans-core.js         DOM'dan bağımsız çekirdek: model çıkarımı, kural katmanı, skala, puanlama
+js/app.js                  Ölçüm ekranı: analiz, sonuç, açıklama, öneriler
+js/ui/                     Özellik başına bir dosya:
+  aura.js                    paylaşılabilir aura kartı (canvas)
+  letters.js                 gelecekteki sana mektup
+  weather.js                 sonuca göre gökyüzü teması
+  sound.js                   ölçümün sese çevrilmesi (Web Audio)
+  speech.js                  konuşarak yazma (Web Speech API)
+  patterns.js, calendar.js   günlükteki eğilimler ve duygu takvimi
+  program.js                 21 günlük program
+  community.js               topluluk ortalaması
+  feedback.js                iletişim ve “sonuç yanlış mı” bildirimi
+  router.js, result-bar.js, motion.js
+js/main.js                 Başlangıç
+model/frekans_model.json   Duygu modeli
+api/pulse.js, api/feedback.js, lib/redis.js   Vercel sunucusuz fonksiyonları
+admin.html                 Yönetim sayfası
+tests/                     Test seti ve çalıştırıcı
+notebooks/                 Model eğitimi (Colab)
+docs/                      Ekran görüntüleri, demo ve kurulum rehberi
+```
 
-Redis bağlanmadan da site çalışır; sadece bu bölüm "yakında açılacak" der. Ülke bilgisi Vercel'in `x-vercel-ip-country` başlığından gelir; Türkiye'den en az 3 kişi katılınca başlık "Türkiye şu an nasıl?" olur.
+## Yerelde çalıştırma
 
-### 4. Yönetim sayfası
-1. Vercel → proje → **Settings → Environment Variables** → `ADMIN_KEY` adında, kimsenin tahmin edemeyeceği uzun bir değer ekle → **Redeploy**.
-2. `site-adresin/admin.html` sayfasında bu anahtarla gelen mesajları ve yanlış sonuç bildirimlerini görürsün.
-3. Bildirimleri **CSV olarak kopyala** düğmesiyle alıp modelin bir sonraki sürümünü eğitirken kullanabilirsin.
+```bash
+python3 -m http.server 8000   # ya da: npx serve .
+# http://localhost:8000
+```
 
-### 5. (İsteğe bağlı) Alan adı
-Vercel → proje → **Settings → Domains** → kendi alan adını ekle.
+Duygu analizi, günlük ve diğer tüm özellikler sunucusuz çalışır. Topluluk ortalaması ve iletişim formu için `vercel dev` ve Upstash bilgileri gerekir; kurulum adımları [`docs/DEPLOY.md`](docs/DEPLOY.md) içinde.
 
-## Maliyet ve gizlilik
+## Gizlilik
 
-- Site tamamen ücretsiz çalışır: Vercel Hobby + Upstash ücretsiz plan. Yapay zekâ API'si kullanılmaz.
-- Kullanıcının yazdığı metin tarayıcıda analiz edilir, hiçbir yere gönderilmez ve saklanmaz. Günlük, mektuplar ve 21 günlük program kullanıcının tarayıcısında (localStorage) durur.
-- Topluluk için saklananlar: anonim cihaz kimliği, sonuç sayısı, zaman ve ülke kodu. Kişi başı saatte 20 kayıt sınırı vardır.
-- "Sonuç yanlış mı?" bildirimi yalnızca kullanıcı onay kutusunu işaretleyip gönderirse kaydedilir: cümle, modelin tahmini ve kullanıcının seçtiği doğru duygu.
-- İletişim formundaki mesajlar ve isteğe bağlı iletişim bilgisi yalnızca `ADMIN_KEY` ile görülebilir.
+- Yazılan metin tarayıcıda analiz edilir; sunucuya gönderilmez ve saklanmaz. Günlük, mektuplar ve 21 günlük program cihazda (localStorage) durur.
+- Topluluk için yalnızca sonuç sayısı, zaman, ülke kodu ve rastgele bir cihaz kimliği saklanır.
+- “Sonuç yanlış mı?” bildirimi ve iletişim mesajları yalnızca açık rıza onay kutusuyla gönderilir ve yalnızca `ADMIN_KEY` ile görülebilir.
 - IP adresi saklanmaz; hız sınırı için yalnızca SHA-256 özeti en fazla 1 saat tutulur.
-- Sitede KVKK m.10 uyarınca bir aydınlatma metni (`#gizlilik`) bulunur; iletişim formu ve bildirimler açık rıza onay kutusuyla gönderilir.
+- Sitede KVKK m.10 uyarınca bir aydınlatma metni bulunur.
 
 ## Kaynak ve sorumluluk notu
 
-Skala David R. Hawkins'in *Power vs. Force* (1995) kitabındaki bilinç haritasına dayanır ve bilimsel olarak doğrulanmış bir ölçüm değildir; site bunu Yöntem bölümünde açıkça belirtir. Öneriler hakemli çalışmalara dayanır (sitedeki Kaynakça). Site tanı koymaz; kriz durumunda 112'yi gösterir.
+Skala David R. Hawkins'in *Power vs. Force* (1995) kitabındaki bilinç haritasından esinlenir ve bilimsel olarak doğrulanmış bir ölçüm değildir; site bunu açıkça belirtir ve sayıyı fiziksel bir frekans olarak değil, duygu durumu indeksi olarak sunar.
+Öneriler hakemli çalışmalara dayanır (sitedeki Kaynakça). Site tanı koymaz; kriz ifadelerinde 112'yi gösterir. TREMO veri seti yalnızca ticari olmayan kullanım içindir.

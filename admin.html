@@ -96,7 +96,7 @@ function statsHTML(S,RS){
 try{$("k").value=sessionStorage.getItem("fk")||""}catch(e){}
 $("f").addEventListener("submit",async e=>{
  e.preventDefault();$("msg").textContent="Yükleniyor…";
- const r=await fetch("/api/feedback?key="+encodeURIComponent($("k").value),{cache:"no-store"});
+ const r=await fetch("/api/feedback",{cache:"no-store",headers:{"X-Admin-Key":$("k").value}});
  if(!r.ok){$("msg").textContent=r.status===401?"Anahtar yanlış ya da ADMIN_KEY tanımlı değil.":"Veri alınamadı ("+r.status+").";return}
  try{sessionStorage.setItem("fk",$("k").value)}catch(e){}
  data=await r.json();$("msg").textContent="";$("csv").hidden=!data.reports.length;

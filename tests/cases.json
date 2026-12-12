@@ -617,6 +617,81 @@
           "mutluluk"
         ]
       }
+    ],
+    "Kısa duygu ifadeleri": [
+      {
+        "text": "uykum var, gözlerim kapanıyor",
+        "has": [
+          "yorgunluk"
+        ],
+        "not": [
+          "öfke"
+        ],
+        "neden": "'uykum var' öfke çıkıyordu"
+      },
+      {
+        "text": "başım çok ağrıyor bugün",
+        "has": [
+          "baş ağrısı"
+        ]
+      },
+      {
+        "text": "keyfim yerinde bugün",
+        "has": [
+          "mutluluk"
+        ]
+      },
+      {
+        "text": "kafam rahat, sakinim",
+        "has": [
+          "rahatlama"
+        ],
+        "not": [
+          "mutluluk"
+        ]
+      },
+      {
+        "text": "sonuçları bekliyorum, sabırsızlanıyorum",
+        "has": [
+          "heyecan"
+        ]
+      },
+      {
+        "text": "bugün çok sıkıldım",
+        "has": [
+          "şöyle böyle"
+        ],
+        "not": [
+          "üzüntü"
+        ]
+      },
+      {
+        "text": "motivasyonum yok hiç",
+        "has": [
+          "yorgunluk"
+        ]
+      },
+      {
+        "text": "içim rahat değil, bir şey olacak gibi",
+        "has": [
+          "kaygı"
+        ],
+        "not": [
+          "rahatlama"
+        ]
+      },
+      {
+        "text": "kendimi suçlu hissediyorum",
+        "has": [
+          "suçluluk"
+        ]
+      },
+      {
+        "text": "hayal kırıklığına uğradım",
+        "has": [
+          "hayal kırıklığı"
+        ]
+      }
     ]
   }
 }

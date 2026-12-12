@@ -16,8 +16,10 @@ duygu durumunu Hawkins skalasından esinlenen bir indekse çevirsin, ortalama in
 - **Yapay zekâ API'si yok.** Duygu analizi, TREMO veri setiyle eğitilmiş kendi modelimizle (karakter TF-IDF + lojistik regresyon) **tamamen tarayıcıda** çalışır. Yazılan metin sunucuya gitmez.
 - **scikit-learn ile birebir aynı çıkarım.** Python'da eğitilen model JSON'a aktarıldı; JavaScript tahmin kodu sklearn çıktısıyla doğrulandı (en büyük olasılık farkı 0,00005).
 - **Türkçe kural katmanı.** Modelin öğrenemediği olumsuzlama, karışık cümleler, yoğunluk sözcükleri, deyimler ve kriz ifadeleri için hibrit bir katman.
-- **Gerçek hatalardan test seti.** Kullanıcıların bildirdiği hatalar 44 testlik bir sete dönüştürüldü; her gönderimde GitHub Actions'ta otomatik çalışır.
+- **Gerçek hatalardan test seti.** Kullanıcıların bildirdiği hatalar 94 testlik bir sete dönüştürüldü; her gönderimde GitHub Actions'ta otomatik çalışır.
 - **Framework yok.** Saf HTML, CSS ve JavaScript; Vercel sunucusuz fonksiyonları ve Upstash Redis ile anonim topluluk ortalaması. Tamamen ücretsiz altyapı.
+- **Hızlı ve erişilebilir.** Lighthouse (mobil): Performans 94 · Erişilebilirlik 100 · En iyi uygulamalar 96 · SEO 100. Yazı tipleri sitenin kendi sunucusundan gelir, model yalnızca gerektiğinde yüklenir, CLS ≈ 0.
+- **Her bölümün kendi adresi var** (`/aura`, `/bilim`, `/yontem`...): bölüme özel başlık, açıklama ve canonical; site haritası ve Vercel yönlendirmeleriyle arama motorları bölümleri ayrı sayfa olarak görür.
 - **Gizlilik öncelikli.** Günlük, mektuplar ve program cihazda kalır; KVKK aydınlatma metni, açık rıza onayı, IP adresi yerine özet.
 
 ## Ekran görüntüleri
@@ -104,6 +106,7 @@ Kullanıcı bildirimleri biriktikçe aynı not defteri yeniden çalıştırılar
 npm test
 ```
 
+`tests/api.test.js` API uçlarını (yetkilendirme, doğrulama, hız sınırı) sahte bir Redis'e karşı test eder.
 [`tests/cases.json`](tests/cases.json), sitede gerçekten yaşanmış hatalardan derlenmiş zor cümleleri içerir. Her test, cümlede hangi duyguların bulunması ve bulunmaması gerektiğini, indeksin hangi aralıkta olması gerektiğini kontrol eder.
 
 | Grup | Örnek | Neyi korur |
@@ -162,6 +165,7 @@ Duygu analizi, günlük ve diğer tüm özellikler sunucusuz çalışır. Toplul
 - Topluluk için yalnızca sonuç sayısı, zaman, ülke kodu ve rastgele bir cihaz kimliği saklanır.
 - “Sonuç yanlış mı?” bildirimi ve iletişim mesajları yalnızca açık rıza onay kutusuyla gönderilir ve yalnızca `ADMIN_KEY` ile görülebilir.
 - IP adresi saklanmaz; hız sınırı için yalnızca SHA-256 özeti en fazla 1 saat tutulur.
+- Güvenlik başlıkları: Content-Security-Policy (yalnızca kendi alan adı), HSTS, X-Frame-Options, COOP. Yönetim anahtarı adres çubuğunda değil `X-Admin-Key` başlığında taşınır ve zamanlamaya dayanıklı karşılaştırılır; API istek boyutu ve içerik türünü doğrular.
 - Sitede KVKK m.10 uyarınca bir aydınlatma metni bulunur.
 
 ## Kaynak ve sorumluluk notu

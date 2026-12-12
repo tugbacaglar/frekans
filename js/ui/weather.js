@@ -32,5 +32,6 @@ function drawWx(t){
  }
  if(v>=500){sparks.forEach(s=>{const a=.5+.5*Math.sin(t*2+s.p);c.fillStyle=`rgba(255,255,255,${.5*a})`;c.beginPath();c.arc(s.x*W,s.y*H,1.6,0,Math.PI*2);c.fill()})}
 }
-(function wl(ts){if(wVis||still)drawWx(still?0:ts/1000);if(!still)requestAnimationFrame(wl)})(0);
+// ~30 kare/sn yeterli: işlemciyi ve pili yormasın
+let wLast=-1e9;(function wl(ts){if((wVis||still)&&ts-wLast>=32){wLast=ts;drawWx(still?0:ts/1000)}if(!still)requestAnimationFrame(wl)})(0);
 if(still)new ResizeObserver(()=>drawWx(0)).observe(wcv);

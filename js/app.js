@@ -44,7 +44,7 @@ const LVT={
 "Aydınlanma":["Bu, skalanın en üstü: kendinden büyük bir şeyle bütünlük, derin bir anlam ve hayranlık duygusu. Gündelik hayatta nadir yaşanır ve genelde kısa sürer.","Hayranlık duygusu üzerine yapılan araştırmalar, bu tür anların kişinin kendine odaklanmasını azalttığını ve insanları daha cömert, daha bağlı hissettirdiğini gösteriyor.","Bu anı yaşadığın yeri ve hissi kısaca yaz. Böyle anlar, zor günlerde tutunabileceğin değerli birer çapa olur."]};
 const lvRange=name=>{const i=LV.findIndex(l=>l[1]===name);return LV[i][0]+(LV[i+1]?"–"+(LV[i+1][0]-1):"+")};
 function meanUI(r){const m=$("mean");if(!r){m.hidden=true;return}const name=lvOf(r.mid),[d,z,n]=LVT[name];
- m.hidden=false;m.innerHTML=`<h3>Bu ne demek? <span>${r.mid} · ${esc(name)}</span></h3><p>${esc(d)}</p><p><b>Zihninde ve bedeninde:</b> ${esc(z)}</p><p><b>Şimdi:</b> ${esc(n)}</p><small>Bu sayı fiziksel bir frekans değil; yazdığın duyguların yoğunluğuna göre hesaplanan bir indeks ve yalnızca şu anı anlatır. <a href="#yontem" data-goto="rehber">Tüm seviyeleri gör →</a></small>`}
+ m.hidden=false;m.innerHTML=`<h3>Bu ne demek? <span>${r.mid} · ${esc(name)}</span></h3><p>${esc(d)}</p><p><b>Zihninde ve bedeninde:</b> ${esc(z)}</p><p><b>Şimdi:</b> ${esc(n)}</p><small>Bu sayı fiziksel bir frekans değil; yazdığın duyguların yoğunluğuna göre hesaplanan bir indeks ve yalnızca şu anı anlatır. <a href="/yontem" data-goto="rehber">Tüm seviyeleri gör →</a></small>`}
 function guideUI(){const me=cur?lvOf(cur.mid):null;$("rehberL").innerHTML=[...LV].reverse().map(([v,name])=>{const[d,z,n]=LVT[name];return`<details class="gl${name===me?" me":""}"${name===me?" open":""}><summary><em>${lvRange(name)}</em><b>${esc(name)}${name===me?" · şu an sen":""}</b><span>${esc(d.split(/(?<=[.!?])\s/)[0])}</span></summary><p>${esc(d)}</p><p><b>Zihninde ve bedeninde:</b> ${esc(z)}</p><p><b>Şimdi:</b> ${esc(n)}</p></details>`}).join("")}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-goto]");if(!a)return;setTimeout(()=>{const t=$(a.dataset.goto);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},120)});
 
@@ -134,7 +134,7 @@ async function analyze(t){
   auraLine=r.line;
   if(!picked.size){$("rep").hidden=false;render();say("Yazdıklarından bir duygu çıkaramadım. Biraz daha anlatır mısın ya da aşağıdaki listeden seçer misin?");return}
   render();say(r.comment||"");$("rep").hidden=false;
-  if(curView!=="olc")location.hash="#olc";document.getElementById("olc").scrollIntoView();
+  if(curView!=="olc")go("olc");document.getElementById("olc").scrollIntoView();
  }catch(e){
   say(analyzer?"Sonuç gösterilirken bir sorun oluştu. Sayfayı yenileyip tekrar dener misin?":"Model şu an yüklenemedi. Metin kutusunun altındaki listeden seçebilirsin.");console.warn(e);
  }finally{busy=false;$("go").disabled=false;$("go").textContent="Analiz et"}

@@ -35,9 +35,8 @@
 ]}]}
 </script>
 <meta name="theme-color" content="#3d1033">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
 <script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -45,15 +44,16 @@
 
 <nav>
  <div class="wrap">
-  <a class="logo" href="/" id="logo" aria-label="Ana sayfa"><b>frekans<span>.</span></b></a>
+  <a class="logo" href="/" id="logo" title="Ana sayfa"><b>frekans<span>.</span></b></a>
   <button class="mnu" id="mnu" aria-expanded="false" aria-controls="navlinks">☰ Menü</button>
   <div class="scroll" id="navlinks">
-   <a href="#olc">Ölç</a><a href="#aura">Aura</a><a href="#kiyas">Kıyasla</a><a href="#herkes">Herkes</a><a href="#yukselt">Öneriler</a><a href="#bilim">Bilim</a><a href="#gunluk">Günlük</a><a href="#mektup">Mektup</a><a href="#program">21 gün</a><a href="#nefes">Nefes</a><a href="#yontem">Yöntem</a><a href="#kaynak">Kaynakça</a><a href="#hakkinda">Hakkında</a>
+   <a href="/">Ölç</a><a href="/aura">Aura</a><a href="/kiyasla">Kıyasla</a><a href="/herkes">Herkes</a><a href="/oneriler">Öneriler</a><a href="/bilim">Bilim</a><a href="/gunluk">Günlük</a><a href="/mektup">Mektup</a><a href="/21-gun">21 gün</a><a href="/nefes">Nefes</a><a href="/yontem">Yöntem</a><a href="/kaynakca">Kaynakça</a><a href="/hakkinda">Hakkında</a>
   </div>
   <button class="thm" id="thm" aria-label="Koyu / açık tema"><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
  </div>
 </nav>
 
+<main id="main">
 <header class="hero nores" id="olc" data-view="olc">
  <canvas id="wx" aria-hidden="true"></canvas>
  <div class="wrap">
@@ -80,7 +80,7 @@
   <div class="mean" id="mean" hidden></div>
   <div class="say" id="say" hidden></div>
   <div class="letter" id="letter" hidden></div>
-  <a class="nudge" id="nudge" href="#mektup" hidden>Şu an iyi bir yerdesin. Zor bir günde okuman için kendine bir mektup bırak →</a>
+  <a class="nudge" id="nudge" href="/mektup" hidden>Şu an iyi bir yerdesin. Zor bir günde okuman için kendine bir mektup bırak →</a>
  </div>
 </header>
 
@@ -90,12 +90,13 @@
   <p class="lead">Duyguyu kelimelere dökmek, beyinde amigdalanın tepkisini azaltan ölçülebilir bir etki yaratıyor.<sup><a href="#r3">3</a></sup> Yani bu kutuya yazmak, ölçümün kendisi kadar değerli.</p>
   <div class="writer" id="writer">
   <form class="row" id="f">
-   <div class="tw"><textarea id="txt" enterkeyhint="go" placeholder="Ne hissettiğini, neden ve ne kadar yoğun hissettiğini birkaç cümleyle anlat. Örn: bugün çok yorgunum, sınav yüzünden biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea><button type="button" class="mic" id="mic" hidden aria-label="Konuşarak yaz" title="Konuşarak yaz"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg><span id="micT">Konuş</span></button></div>
+   <div class="tw"><textarea id="txt" enterkeyhint="go" placeholder="Ne hissettiğini, neden ve ne kadar yoğun hissettiğini birkaç cümleyle anlat. Örn: bugün çok yorgunum, sınav yüzünden biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea><button type="button" class="mic" id="mic" hidden aria-label="Konuş" title="Konuşarak yaz"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg><span id="micT">Konuş</span></button></div>
    <button class="go" id="go">Analiz et</button>
   </form>
   <p class="cnt" id="cnt" aria-live="polite"></p>
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
   </div>
+  <script>if(matchMedia("(max-width:700px)").matches)document.querySelector("#olc > .wrap").appendChild(document.getElementById("writer"))</script>
   <div class="pick" id="pick"><p class="plab">Ya da duygularını listeden seç:</p><button type="button" class="pickT" id="pickT" aria-expanded="false" aria-controls="cats2"><span>Yazmak yerine duygularını listeden de seçebilirsin</span><b aria-hidden="true">▾</b></button><div class="cats" id="cats2"></div></div>
   <div class="found" id="found"></div>
   <div class="rep" id="rep" hidden>
@@ -103,7 +104,7 @@
    <div class="repbox" id="repBox" hidden>
     <p style="margin:0 0 8px">Asıl hissettiğin hangisiydi?</p>
     <div class="repopts" id="repOpts"></div>
-    <label class="share" style="margin-top:6px"><input type="checkbox" id="repOk"> <span>Yazdığım cümleyi, modeli geliştirmek için anonim olarak gönder. <a href="#gizlilik">Ayrıntılar</a></span></label>
+    <label class="share" style="margin-top:6px"><input type="checkbox" id="repOk"> <span>Yazdığım cümleyi, modeli geliştirmek için anonim olarak gönder. <a href="/gizlilik">Ayrıntılar</a></span></label>
     <div class="acts"><button class="go" id="repSend" type="button" disabled>Gönder</button><button class="ghost" id="repCancel" type="button">Vazgeç</button></div>
     <p class="hint" id="repMsg" style="margin:6px 0 0"></p>
    </div>
@@ -114,7 +115,7 @@
 <section class="kesfet" data-view="olc">
  <div class="wrap">
   <h2>Keşfet</h2>
-  <div class="tiles"><a class="tile" href="#aura"><b>Aura kartın</b><span>Ruh halinin manzarası; indir, paylaş.</span></a><a class="tile" href="#kiyas"><b>Kıyasla</b><span>Ortalama bir insana göre neredesin?</span></a><a class="tile" href="#herkes"><b>Herkes</b><span>Topluluğun ve Türkiye'nin frekansı.</span></a><a class="tile" href="#yukselt"><b>Öneriler</b><span>Kanıta dayalı, sana göre sıralı öneriler.</span></a><a class="tile" href="#bilim"><b>Bilim</b><span>Nöroplastisite ve genişlet-inşa et.</span></a><a class="tile" href="#gunluk"><b>Günlük</b><span>Grafiğin, duygu takvimin, örüntülerin.</span></a><a class="tile" href="#mektup"><b>Mektup</b><span>Zor bir gün için kendine yaz.</span></a><a class="tile" href="#program"><b>21 gün</b><span>Günde tek adımlık program.</span></a><a class="tile" href="#nefes"><b>Nefes</b><span>5 dakikalık döngüsel iç çekiş.</span></a><a class="tile" href="#yontem"><b>Yöntem</b><span>Model, hesaplama ve gizlilik.</span></a><a class="tile" href="#hakkinda"><b>Hakkında</b><span>Proje hakkında bilgi ve iletişim.</span></a></div>
+  <div class="tiles"><a class="tile" href="/aura"><b>Aura kartın</b><span>Ruh halinin manzarası; indir, paylaş.</span></a><a class="tile" href="/kiyasla"><b>Kıyasla</b><span>Ortalama bir insana göre neredesin?</span></a><a class="tile" href="/herkes"><b>Herkes</b><span>Topluluğun ve Türkiye'nin frekansı.</span></a><a class="tile" href="/oneriler"><b>Öneriler</b><span>Kanıta dayalı, sana göre sıralı öneriler.</span></a><a class="tile" href="/bilim"><b>Bilim</b><span>Nöroplastisite ve genişlet-inşa et.</span></a><a class="tile" href="/gunluk"><b>Günlük</b><span>Grafiğin, duygu takvimin, örüntülerin.</span></a><a class="tile" href="/mektup"><b>Mektup</b><span>Zor bir gün için kendine yaz.</span></a><a class="tile" href="/21-gun"><b>21 gün</b><span>Günde tek adımlık program.</span></a><a class="tile" href="/nefes"><b>Nefes</b><span>5 dakikalık döngüsel iç çekiş.</span></a><a class="tile" href="/yontem"><b>Yöntem</b><span>Model, hesaplama ve gizlilik.</span></a><a class="tile" href="/hakkinda"><b>Hakkında</b><span>Proje hakkında bilgi ve iletişim.</span></a></div>
  </div>
 </section>
 
@@ -148,7 +149,7 @@
    <div><div class="stat">≈ <span data-count="204">204</span></div><p>Hawkins'in insanlık ortalaması için verdiği değer; yani ortalama insan “cesaret” eşiğinin hemen üstünde.<sup><a href="#r10">10</a></sup></p></div>
    <div><div class="stat">%<span data-count="85">85</span></div><p>Hawkins'e göre insanların bu oranı 200 eşiğinin altında yaşıyor. Düşük çıkman çoğunluktan farklı olduğun anlamına gelmez.<sup><a href="#r10">10</a></sup></p></div>
    <div><div class="stat" id="gap">–</div><p id="gapt">Ölçüm yaptığında ortalamaya olan farkın burada görünecek.</p></div>
-   <p style="font-size:14px">Bu değerler Hawkins'in kendi yöntemine dayanır ve bağımsız bilimsel çalışmalarla doğrulanmamıştır. Bu yüzden kıyası kesin bir ölçüm değil, bir yön gösterici olarak oku. Ayrıntı <a href="#yontem">Yöntem</a> bölümünde.</p>
+   <p style="font-size:14px">Bu değerler Hawkins'in kendi yöntemine dayanır ve bağımsız bilimsel çalışmalarla doğrulanmamıştır. Bu yüzden kıyası kesin bir ölçüm değil, bir yön gösterici olarak oku. Ayrıntı <a href="/yontem">Yöntem</a> bölümünde.</p>
   </div>
  </div>
 </section>
@@ -329,7 +330,7 @@
 </section>
 
 <div class="rbar" id="rbar" hidden>
- <div class="wrap"><div class="rb"><span class="rbn" id="rbN">–</span><span class="rbl"><b id="rbL"></b><small id="rbS"></small></span><a class="rbg" href="#olc">Sonucu gör</a><button class="go" id="saveBar">Kaydet</button></div></div>
+ <div class="wrap"><div class="rb"><span class="rbn" id="rbN">–</span><span class="rbl"><b id="rbL"></b><small id="rbS"></small></span><a class="rbg" href="/">Sonucu gör</a><button class="go" id="saveBar">Kaydet</button></div></div>
 </div>
 <section id="hakkinda" data-view="hakkinda">
  <div class="wrap ab">
@@ -345,7 +346,7 @@
    <label>Mesajınız<textarea id="fbm" maxlength="2000" required></textarea></label>
    <label>Adınız <small>(isteğe bağlı)</small><input id="fbn" maxlength="80" autocomplete="name"></label>
    <label>E-posta adresiniz <small>(isteğe bağlı, yanıt almak isterseniz)</small><input id="fbc" type="email" maxlength="120" autocomplete="email"></label>
-   <label class="share fbok"><input type="checkbox" id="fbok" required> <span><a href="#gizlilik">Aydınlatma metnini</a> okudum; mesajımın ve iletişim bilgilerimin yanıtlanmak amacıyla yurt dışındaki sunucularda saklanmasına onay veriyorum.</span></label>
+   <label class="share fbok"><input type="checkbox" id="fbok" required> <span><a href="/gizlilik">Aydınlatma metnini</a> okudum; mesajımın ve iletişim bilgilerimin yanıtlanmak amacıyla yurt dışındaki sunucularda saklanmasına onay veriyorum.</span></label>
    <button class="go" id="fbs">Gönder</button>
    <p class="fbmsg" id="fbr" aria-live="polite"></p>
    <p class="hint" style="margin:0">Mesajınız ve iletişim bilgileriniz yalnızca site yönetimi tarafından görüntülenir ve üçüncü kişilerle paylaşılmaz.</p>
@@ -360,7 +361,7 @@
   <p class="hint">Son güncelleme: 12 Aralık 2026</p>
 
   <h3>1. Veri sorumlusu</h3>
-  <p>Site, kâr amacı gütmeyen bireysel bir proje olarak yönetilmektedir. KVKK kapsamındaki tüm soru ve başvurularınızı <a href="#hakkinda">Hakkında</a> sayfasındaki iletişim formu aracılığıyla iletebilirsiniz.</p>
+  <p>Site, kâr amacı gütmeyen bireysel bir proje olarak yönetilmektedir. KVKK kapsamındaki tüm soru ve başvurularınızı <a href="/hakkinda">Hakkında</a> sayfasındaki iletişim formu aracılığıyla iletebilirsiniz.</p>
 
   <h3>2. Yalnızca cihazınızda kalan veriler</h3>
   <p>Aşağıdaki veriler tarayıcınızın yerel depolamasında tutulur ve hiçbir sunucuya gönderilmez; site yönetiminin bu verilere erişimi yoktur:</p>
@@ -386,7 +387,7 @@
   <p>IP adresiniz kaydedilmez. Formların kötüye kullanılmasını önlemek için IP adresinizden geri döndürülemez bir özet oluşturulur ve en fazla 1 saat tutulur. Sitenin tüm bağlantıları HTTPS ile şifrelenir; kayıtlara yalnızca şifreyle korunan yönetim paneli üzerinden erişilebilir.</p>
 
   <h3>5. Yurt dışına aktarım</h3>
-  <p>Site Vercel Inc. altyapısında barındırılır ve sunucuya gönderilen veriler Upstash Inc. veritabanında saklanır; bu hizmet sağlayıcıların sunucuları yurt dışında bulunabilir. Bildirim ve iletişim formlarında verdiğiniz onay, verilerinizin bu amaçla yurt dışındaki sunucularda saklanmasına yönelik açık rızanızı da kapsar (KVKK m.9). Yazı tipleri Google Fonts üzerinden yüklenir; bu sırada tarayıcınız Google sunucularına bağlanır.</p>
+  <p>Site Vercel Inc. altyapısında barındırılır ve sunucuya gönderilen veriler Upstash Inc. veritabanında saklanır; bu hizmet sağlayıcıların sunucuları yurt dışında bulunabilir. Bildirim ve iletişim formlarında verdiğiniz onay, verilerinizin bu amaçla yurt dışındaki sunucularda saklanmasına yönelik açık rızanızı da kapsar (KVKK m.9). Yazı tipleri sitenin kendi sunucusundan yüklenir; üçüncü taraf bir hizmete bağlanılmaz.</p>
 
   <h3>6. Çerezler</h3>
   <p>Reklam, analitik ya da takip çerezi kullanılmaz. Site yalnızca yukarıda açıklanan yerel depolamayı kullanır.</p>
@@ -399,11 +400,12 @@
  </div>
 </section>
 
+</main>
 <footer>
  <div class="wrap">
   <b>frekans.</b>
   <p>Bir öz-farkındalık aracıdır; tanı koymaz, tedavi önermez. Kendine zarar verme düşüncen varsa ya da acil bir durumdaysan 112'yi ara.</p>
-  <p class="flinks"><a href="#gizlilik">Gizlilik ve KVKK</a><a href="#hakkinda">İletişim</a><a href="#yontem">Yöntem</a></p>
+  <p class="flinks"><a href="/gizlilik">Gizlilik ve KVKK</a><a href="/hakkinda">İletişim</a><a href="/yontem">Yöntem</a></p>
  </div>
 </footer>
 

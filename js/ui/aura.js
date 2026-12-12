@@ -95,7 +95,7 @@ function drawAura(ctx,W,H,time,m){
 
 const acv=$("auraCv"),actx=acv.getContext("2d");
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let aVis=true;new IntersectionObserver(e=>{aVis=e[0].isIntersecting}).observe(acv);
+let aVis=false;new IntersectionObserver(e=>{aVis=e[0].isIntersecting}).observe(acv);
 (function loop(ts){if(aVis||still)drawAura(actx,540,960,still?0:ts/1000,auraModel());if(!still)requestAnimationFrame(loop)})(0);
 function auraBlob(){return new Promise(res=>{const c=document.createElement("canvas");c.width=1080;c.height=1920;drawAura(c.getContext("2d"),1080,1920,performance.now()/1000,auraModel());c.toBlob(res,"image/png")})}
 $("auraDl").addEventListener("click",async()=>{

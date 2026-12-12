@@ -30,6 +30,7 @@ export default async function handler(req, res) {
   }
   try {
     if (req.method === "POST") {
+      if (Number(req.headers["content-length"] || 0) > 2000) return res.status(413).json({ error: "çok büyük" });
       const b = req.body || {};
       const id = typeof b.id === "string" && /^[A-Za-z0-9.-]{6,64}$/.test(b.id) ? b.id : null;
       const mid = Math.round(Number(b.mid));

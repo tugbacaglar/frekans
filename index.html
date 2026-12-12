@@ -535,9 +535,9 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
   </div>
   <details class="io">
    <summary>Kayıtlarını yedekle veya başka cihaza taşı</summary>
-   <p class="hint">Kayıtların yalnızca bu tarayıcıda saklanır. Başka bir cihaza taşımak için yedeği indir, diğer cihazda “Yedekten yükle”yi seçip o dosyayı aç.</p>
-   <input type="file" id="ioFile" accept=".json,application/json" hidden>
-   <div class="acts"><button class="ghost" id="exp">Yedeği indir</button><button class="ghost" id="imp">Yedekten yükle</button><button class="ghost" id="wipe">Tüm kayıtları sil</button></div>
+   <p class="hint">Kayıtların yalnızca bu tarayıcıda saklanır. İndirdiğin tablo Excel veya Google E-Tablolar’da açılır; başka bir cihaza taşımak için aynı dosyayı orada “Yedekten yükle” ile seçmen yeterli.</p>
+   <input type="file" id="ioFile" accept=".csv,.json,text/csv,application/json" hidden>
+   <div class="acts"><button class="ghost" id="exp">Tablo olarak indir</button><button class="ghost" id="imp">Yedekten yükle</button><button class="ghost" id="wipe">Tüm kayıtları sil</button></div>
    <p class="hint" id="ioMsg"></p>
   </details>
  </div>
@@ -1184,16 +1184,24 @@ $("saveBtn").addEventListener("click",()=>{
 $("log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){logs=logs.filter(x=>x.t!==+b.dataset.del);store(KL,logs);drawLog()}});
 $("exp").addEventListener("click",()=>{
  if(!logs.length){$("ioMsg").textContent="Henüz kayıtlı bir ölçümün yok.";return}
- const u=URL.createObjectURL(new Blob([JSON.stringify(logs)],{type:"application/json"})),a=document.createElement("a");
- a.href=u;a.download="frekans-kayitlarim-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+ const p2=n=>String(n).padStart(2,"0"),q=v=>/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+ const rows=[["Tarih","Saat","Frekans","Seviye","Alt sınır","Üst sınır","Duygular"]].concat([...logs].sort((a,b)=>a.t-b.t).map(x=>{const d=new Date(x.t);return[`${p2(d.getDate())}.${p2(d.getMonth()+1)}.${d.getFullYear()}`,`${p2(d.getHours())}:${p2(d.getMinutes())}`,x.mid,lvOf(x.mid),x.lo,x.hi,(x.items||[]).join(", ")]}));
+ const csv="\ufeff"+rows.map(r=>r.map(v=>q(String(v))).join(";")).join("\r\n");
+ const u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");
+ a.href=u;a.download="frekans-kayitlarim-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
  $("ioMsg").textContent=logs.length+" kayıt indirildi.";
 });
 $("imp").addEventListener("click",()=>$("ioFile").click());
 $("ioFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
- try{const v=JSON.parse(await f.text());if(!Array.isArray(v))throw 0;
-  const have=new Set(logs.map(x=>x.t));let n=0;
-  v.forEach(x=>{if(x&&isFinite(+x.t)&&isFinite(+x.mid)&&!have.has(+x.t)){logs.push({t:+x.t,mid:+x.mid,lo:+x.lo||+x.mid,hi:+x.hi||+x.mid,items:Array.isArray(x.items)?x.items.map(String).slice(0,10):[]});n++}});
-  store(KL,logs);drawLog();$("ioMsg").textContent=n+" kayıt eklendi.";
+ try{const raw=(await f.text()).replace(/^\ufeff/,"");let v;
+  if(/^\s*\[/.test(raw))v=JSON.parse(raw);
+  else{v=[];raw.split(/\r?\n/).forEach(line=>{const c=[];let cur="",inq=false;for(let i=0;i<line.length;i++){const ch=line[i];if(inq){if(ch=='"'&&line[i+1]=='"'){cur+='"';i++}else if(ch=='"')inq=false;else cur+=ch}else if(ch=='"')inq=true;else if(ch==";"){c.push(cur);cur=""}else cur+=ch}c.push(cur);
+   const dm=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(c[0]||""),tm=/^(\d{1,2}):(\d{2})$/.exec(c[1]||"");if(!dm||!tm)return;
+   v.push({t:new Date(+dm[3],+dm[2]-1,+dm[1],+tm[1],+tm[2]).getTime(),mid:+c[2],lo:+c[4],hi:+c[5],items:(c[6]||"").split(",").map(x=>x.trim()).filter(Boolean)})})}
+  if(!Array.isArray(v)||!v.length)throw 0;
+  const mk=t=>Math.floor(+t/60000),have=new Set(logs.map(x=>mk(x.t)));let n=0;
+  v.forEach(x=>{if(x&&isFinite(+x.t)&&isFinite(+x.mid)&&!have.has(mk(x.t))){have.add(mk(x.t));logs.push({t:+x.t,mid:+x.mid,lo:+x.lo||+x.mid,hi:+x.hi||+x.mid,items:Array.isArray(x.items)?x.items.map(String).slice(0,10):[]});n++}});
+  logs.sort((a,b)=>a.t-b.t);store(KL,logs);drawLog();$("ioMsg").textContent=n?n+" kayıt eklendi.":"Bu dosyadaki kayıtların hepsi zaten burada.";
  }catch(e){$("ioMsg").textContent="Bu dosya bir frekans yedeği değil."}
 });
 $("wipe").addEventListener("click",()=>{

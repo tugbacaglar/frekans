@@ -537,16 +537,17 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .ml small button{min-height:32px;padding:0 10px;background:transparent;color:var(--mute);font-weight:500}
 .ml p{margin:6px 0 0;font-family:var(--fh);font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ml.sealed p{filter:blur(6px);user-select:none}
+#mMsg.bad{color:var(--pink);font-weight:600}
 .mempty{color:var(--mute);background:var(--alt);border-radius:18px;padding:24px}
 </style>
 <section id="mektup" data-view="mektup">
  <div class="wrap mk">
   <div>
    <h2>Gelecekteki sana mektup</h2>
-   <p class="lead">İyi hissettiğin bir anda, zor bir gün yaşayacak olan kendine yaz. İndeksin 200'ün altına düştüğü bir gün site bu mektuplardan birini sana gösterir. O gün en çok ihtiyaç duyduğun ses, kendi sesin olabilir.</p>
+   <p class="lead">İyi hissettiğin bir anda, zor bir gün yaşayacak olan kendine yaz. Mektubun mühürlenir ve ne zaman açılacağını bilmezsin: gerçekten ihtiyaç duyduğun bir gün, ölçümünün hemen ardından karşına çıkar. O gün en çok ihtiyaç duyduğun ses, kendi sesin olabilir.</p>
    <textarea id="mTxt" placeholder="Sevgili ben, şu an bunu okuyorsan zor bir gün geçiriyorsun. Şunu hatırla…" aria-label="Mektup"></textarea>
    <div class="acts" style="margin-top:12px"><button class="go" id="mSave">Mektubu mühürle</button></div>
-   <p class="hint" id="mMsg">Mektuplar sadece bu tarayıcıda saklanır. Mühürlenen mektuplar o güne kadar bulanık kalır.</p>
+   <p class="hint" id="mMsg">Mektuplar sadece bu tarayıcıda saklanır ve açılacakları güne kadar okunamaz. Zor bir günde okunacakları için yalnızca umut ve şefkat taşıyan mektuplar mühürlenir.</p>
   </div>
   <div class="mlist" id="mList"></div>
  </div>
@@ -1312,16 +1313,26 @@ const dstr=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"
 function drawLetters(){
  $("mList").innerHTML=letters.length?[...letters].reverse().map(l=>`<div class="ml${l.opened?"":" sealed"}"><small><span>${esc(dstr(l.t))}${l.mid?" · frekans "+(+l.mid):""}${l.opened?"":" · mühürlü"}</span><button data-rm="${+l.t}" aria-label="Mektubu sil">Sil</button></small><p>${esc(l.opened?l.text:l.text.slice(0,90).replace(/\S/g,"•"))}</p></div>`).join(""):`<div class="mempty">Henüz mektubun yok. İlk mektubunu yazdığında burada mühürlü olarak duracak.</div>`;
 }
-$("mSave").addEventListener("click",()=>{
- const t=$("mTxt").value.trim();if(t.length<10){$("mMsg").textContent="Biraz daha yaz; zor bir günde okuyacağın bir mektup bu.";return}
+// Mektup yalnızca olumlu/şefkatli ise mühürlenir; tonu kendi modelimizle ölçeriz
+async function letterTone(t){const A=await loadModel(),r=A(t);if(r.crisis)return{crisis:true};
+ const it=r.items.map(x=>{const e=find(x.n);return e?{n:x.n,a:e.a,b:e.b,w:x.w}:null}).filter(Boolean);const sc=it.length?score(it):null;const kind=CARE.test(t.toLocaleLowerCase("tr"))||it.some(x=>x.a>=200);return{mid:sc?sc.mid:null,kind}}
+const CARE=/geçecek|geçer|inanıyorum|güçlüsün|güçlü|iyi davran|kendine (iyi|şefkat|zaman)|seviyorum|sevgi|yanındayım|yalnız değilsin|umut|başaracaksın|başardın|üstesinden|gurur|hak ediyorsun|iyi olacak|düzelecek|nefes al|sarıl|değerlisin|yeterlisin|merak etme|her şey yoluna/;
+$("mSave").addEventListener("click",async()=>{
+ const t=$("mTxt").value.trim(),b=$("mSave"),msg=$("mMsg");msg.classList.remove("bad");
+ if(t.length<10){msg.textContent="Biraz daha yaz; zor bir günde okuyacağın bir mektup bu.";return}
+ b.disabled=true;b.textContent="Mektubun okunuyor…";
+ let tone={mid:null};try{tone=await letterTone(t)}catch(e){console.warn(e)}
+ b.disabled=false;b.textContent="Mektubu mühürle";
+ if(tone.crisis){msg.classList.add("bad");msg.textContent="Yazdıkların çok ağır bir yükü anlatıyor gibi. Bunu tek başına taşımak zorunda değilsin: şimdi güvendiğin biriyle konuş, acil bir durumdaysan 112'yi ara.";return}
+ if(tone.mid!=null&&tone.mid<AVG&&!tone.kind){msg.classList.add("bad");msg.textContent="Bu mektup zor bir günde okunacak ama şu hâliyle biraz ağır duruyor. Kendine şefkatli, umut veren birkaç cümle ekler misin? Örneğin: “Bu da geçecek, daha önce de üstesinden geldin.”";return}
  letters.push({t:Date.now(),text:t.slice(0,2000),mid:cur?cur.mid:null,opened:false});store(KM,letters);$("mTxt").value="";
- $("mMsg").textContent="Mektubun mühürlendi. İhtiyaç duyduğun gün seni bulacak.";drawLetters();
+ msg.textContent="Mektubun mühürlendi. Ne zaman açılacağını bilmeyeceksin; ama ihtiyaç duyduğun gün seni bulacak.";drawLetters();
 });
 $("mList").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){letters=letters.filter(l=>l.t!==+b.dataset.rm);store(KM,letters);drawLetters()}});
 function letterCheck(){
  const box=$("letter"),nudge=$("nudge");
  nudge.hidden=!(cur&&cur.mid>=300);
- if(!cur||cur.mid>=200||!letters.length){if(!cur)box.hidden=true;return}
+ if(!cur||cur.mid>=AVG||!letters.length){if(!cur)box.hidden=true;return}
  const key=[...picked.keys()].join("|");if(shownFor===key)return;shownFor=key;
  const pool=letters.filter(l=>!l.opened);const l=(pool.length?pool:letters)[Math.floor(Math.random()*(pool.length?pool:letters).length)];
  box.hidden=false;

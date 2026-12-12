@@ -85,7 +85,7 @@ const LEX = [
   ["huzur", /huzur|içim rahat|sakinim|sakinleştim|dingin/, "mutluluk"],
   ["rahatlama", /rahatla|ferahla|oh be|yük kalktı/, "mutluluk"],
   ["minnettarlık", /minnet|şükür|şükred|teşekkür|iyi ki/, "mutluluk"],
-  ["sevgi", /seviyorum|seviyoruz|sevdiğim|aşığım|aşık|sevgi dolu/, "mutluluk"],
+  ["sevgi", /seviyorum|seviyoruz|aşığım|aşık oldum|sevgi dolu/, "mutluluk"], // "sevdiğim dizi" bir his değil, bir nitelemedir
   ["merak", /merak/, "mutluluk"],
   ["cesaret", /cesaret|cesur|göze aldım/, "mutluluk"],
   ["kabul", /kabullen|kabul ettim|olduğu gibi|olan oldu/, "mutluluk"],

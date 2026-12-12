@@ -15,6 +15,8 @@
       { "text": "eski sevgilimi özledim", "has": ["özlem"], "not": ["sevgi", "mutluluk"], "range": [50, 130], "neden": "'sevgilim' içindeki 'sev' sevgi sayılıyordu" },
       { "text": "sevgilimle çok mutluyum", "has": ["mutluluk"], "not": ["sevgi"] },
       { "text": "bugün umutluyum", "has": ["umut"], "not": ["mutluluk"], "neden": "'umutluyum' içindeki 'mutluyum' mutluluk sayılıyordu" },
+      { "text": "en sevdiğim dizi bitiyor üzgünüm", "has": ["üzüntü"], "not": ["sevgi", "mutluluk"], "range": [40, 130], "neden": "kullanıcı bildirimi: 'sevdiğim dizi' sevgi sayılıp 288 çıkıyordu" },
+      { "text": "sevdiğim yemeği yedim ama canım sıkkın", "has": ["üzüntü"], "not": ["sevgi"] },
       { "text": "canım sıkkın ama yine de umutluyum", "has": ["üzüntü", "umut"], "not": ["mutluluk"] }
     ],
     "Olumsuzlama": [

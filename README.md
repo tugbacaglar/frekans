@@ -77,7 +77,7 @@ TREMO veri seti (Toçoğlu & Alpkoçak, 2018): 23.540 Türkçe duygu anlatımı,
 | **Sitedeki model** (30.000 karakter n-gram, LR) | **0.874** | **0.876** | **~640 KB sıkıştırılmış** |
 
 Test kümesi: eğitimde hiç kullanılmayan 2.354 cümle. BERTurk daha doğru, ancak 440 MB'lık bir model tarayıcıda çalıştırılamaz ve sunucuda çalıştırmak hem maliyet hem de gizlilik demek.
-Seçilen model %95'lik doğruluğu korurken 700 kat küçük ve cümle başına ~0,1 ms'de çalışıyor.
+Seçilen model BERTurk'ün doğruluğunun %95'ini korurken yaklaşık 230 kat küçük (1,9 MB; sıkıştırılmış ~640 KB) ve cümle başına ~0,1 ms'de çalışıyor.
 
 **Bilinen sınır:** TREMO'da “nötr” sınıfı yok; model “arkadaşımla birlikte yazdım bunu” gibi olay anlatımlarına yüksek mutluluk verebilir.
 Kural katmanı bunun çoğunu engelliyor; kalanı testlerde `todo` olarak belgelendi. Sıradaki adım, sitedeki “Sonuç yanlış mı?” bildirimleriyle nötr örnekler toplayıp modeli yeniden eğitmek.

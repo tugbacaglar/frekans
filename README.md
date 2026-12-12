@@ -74,19 +74,28 @@ TREMO veri seti (Toçoğlu & Alpkoçak, 2018): 23.540 Türkçe duygu anlatımı,
 | Karakter TF-IDF + Lojistik Regresyon | 0.876 | 0.879 | 2.8 MB |
 | Karakter TF-IDF + Doğrusal SVM | 0.880 | 0.883 | 2.8 MB |
 | BERTurk (ince ayar) | 0.921 | 0.920 | 442.5 MB |
-| **Sitedeki model** (30.000 karakter n-gram, LR) | **0.874** | **0.876** | **~640 KB sıkıştırılmış** |
+| Sitedeki model v1 (30.000 karakter n-gram, LR) | 0.874 | 0.876 | ~640 KB sıkıştırılmış |
+| **Sitedeki model v2** (v1 + nötr sınıfı) | **0.876** | **0.879** | **~710 KB sıkıştırılmış** |
 
 Test kümesi: eğitimde hiç kullanılmayan 2.354 cümle. BERTurk daha doğru, ancak 440 MB'lık bir model tarayıcıda çalıştırılamaz ve sunucuda çalıştırmak hem maliyet hem de gizlilik demek.
-Seçilen model BERTurk'ün doğruluğunun %95'ini korurken yaklaşık 230 kat küçük (1,9 MB; sıkıştırılmış ~640 KB) ve cümle başına ~0,1 ms'de çalışıyor.
+Seçilen model BERTurk'ün doğruluğunun %95'ini korurken yaklaşık 200 kat küçük (2,2 MB; sıkıştırılmış ~710 KB) ve cümle başına ~0,1 ms'de çalışıyor.
 
-**Bilinen sınır:** TREMO'da “nötr” sınıfı yok; model “arkadaşımla birlikte yazdım bunu” gibi olay anlatımlarına yüksek mutluluk verebilir.
-Kural katmanı bunun çoğunu engelliyor; kalanı testlerde `todo` olarak belgelendi.
+### Model v2: “burada duygu yok” diyebilmek
 
-**Model v2 (nötr sınıfı + kullanıcı geri bildirimi):** [`notebooks/frekans_model_v2_notr.ipynb`](notebooks/frekans_model_v2_notr.ipynb)
-TREMO'yu v1 ile birebir aynı şekilde böler (aynı test kümesi), [`data/notr_cumleler.txt`](data/notr_cumleler.txt) içindeki 414 nötr cümleyi 7. sınıf olarak ve
-yönetim sayfasından indirilen “Sonuç yanlış mı?” bildirimlerini eğitime katar, v1 ile v2'yi aynı testlerde karşılaştırır ve
-önceden belirlenmiş bir kurala göre (TREMO doğruluğu en fazla 1 puan düşebilir, nötr cümlelerin en az %70'i tanınmalı) siteye konup konmayacağına karar verir.
-Sitedeki çekirdek kod 7 sınıflı modele şimdiden hazırdır: model “nötr” derse duygu uydurulmaz.
+TREMO'da nötr sınıfı yok; v1 bu yüzden “markete gittim ekmek aldım” gibi olay anlatımlarına bile bir duygu yakıştırıyordu
+(“arkadaşımla birlikte yazdım bunu” → %96 mutluluk). [`notebooks/frekans_model_v2_notr.ipynb`](notebooks/frekans_model_v2_notr.ipynb)
+TREMO'yu v1 ile birebir aynı şekilde böler (aynı test kümesi), [`data/notr_cumleler.txt`](data/notr_cumleler.txt) içindeki 414 nötr cümleyi 7. sınıf olarak ekler,
+varsa sitedeki “Sonuç yanlış mı?” bildirimlerini de eğitime katar ve önceden belirlenmiş bir kurala göre karar verir
+(TREMO doğruluğu en fazla 1 puan düşebilir, nötr cümlelerin en az %70'i tanınmalı).
+
+| | TREMO doğruluk | TREMO makro F1 | Nötrü tanıma | Uydurma oranı* |
+|---|---|---|---|---|
+| v1 (6 sınıf) | 0.878 | 0.880 | 0.000 | 0.500 |
+| **v2 (nötr dahil)** | **0.877** | **0.880** | **0.786** | **0.024** |
+
+\* Görülmemiş nötr cümlelerin kaçında model %50'den yüksek güvenle bir duygu söylüyor (düşük olan iyi).
+Duygu tanıma başarısı korunurken uydurma oranı %50'den %2,4'e indi. Dışa aktarılan son model (eğitim + doğrulama verisiyle): doğruluk 0.876, makro F1 0.879, nötr tanıma 0.81.
+Kullanıcı bildirimleri biriktikçe aynı not defteri yeniden çalıştırılarak model güncellenir.
 
 ## Testler
 

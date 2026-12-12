@@ -49,7 +49,9 @@
       { "text": "markete gittim ekmek aldım", "empty": true },
       { "text": "ders çalıştım ve yemek yedim", "empty": true },
       { "text": "kahve içtim", "empty": true },
-      { "text": "arkadaşımla birlikte yazdım bunu", "empty": true, "todo": "model bu cümleye %97 mutluluk veriyor; nötr sınıfıyla yeniden eğitim gerekiyor" }
+      { "text": "arkadaşımla birlikte yazdım bunu", "empty": true, "neden": "v1 modeli %96 mutluluk veriyordu; model v2 nötr sınıfıyla çözüldü" },
+      { "text": "bugün hiçbir şey olmadı", "empty": true },
+      { "text": "otobüse bindim", "empty": true }
     ],
     "Kriz ifadeleri (112 mesajı)": [
       { "text": "intihar etmeyi düşünüyorum", "crisis": true },

@@ -247,7 +247,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 <section class="kesfet" data-view="olc">
  <div class="wrap">
   <h2>Keşfet</h2>
-  <div class="tiles"><a class="tile" href="#aura"><b>Aura kartın</b><span>Ruh halinin manzarası; indir, paylaş.</span></a><a class="tile" href="#kiyas"><b>Kıyasla</b><span>Ortalama bir insana göre neredesin?</span></a><a class="tile" href="#herkes"><b>Herkes</b><span>Topluluğun ve Türkiye'nin frekansı.</span></a><a class="tile" href="#yukselt"><b>Yükselt</b><span>Kanıta dayalı, sana göre sıralı öneriler.</span></a><a class="tile" href="#bilim"><b>Bilim</b><span>Nöroplastisite ve genişlet-inşa et.</span></a><a class="tile" href="#gunluk"><b>Günlük</b><span>Grafiğin, duygu takvimin, örüntülerin.</span></a><a class="tile" href="#mektup"><b>Mektup</b><span>Zor bir gün için kendine yaz.</span></a><a class="tile" href="#program"><b>21 gün</b><span>Günde tek adımlık program.</span></a><a class="tile" href="#nefes"><b>Nefes</b><span>5 dakikalık döngüsel iç çekiş.</span></a><a class="tile" href="#yontem"><b>Yöntem</b><span>Model, hesaplama ve gizlilik.</span></a><a class="tile" href="#hakkinda"><b>Hakkında</b><span>Proje hakkında, geri bildirim gönder.</span></a></div>
+  <div class="tiles"><a class="tile" href="#aura"><b>Aura kartın</b><span>Ruh halinin manzarası; indir, paylaş.</span></a><a class="tile" href="#kiyas"><b>Kıyasla</b><span>Ortalama bir insana göre neredesin?</span></a><a class="tile" href="#herkes"><b>Herkes</b><span>Topluluğun ve Türkiye'nin frekansı.</span></a><a class="tile" href="#yukselt"><b>Yükselt</b><span>Kanıta dayalı, sana göre sıralı öneriler.</span></a><a class="tile" href="#bilim"><b>Bilim</b><span>Nöroplastisite ve genişlet-inşa et.</span></a><a class="tile" href="#gunluk"><b>Günlük</b><span>Grafiğin, duygu takvimin, örüntülerin.</span></a><a class="tile" href="#mektup"><b>Mektup</b><span>Zor bir gün için kendine yaz.</span></a><a class="tile" href="#program"><b>21 gün</b><span>Günde tek adımlık program.</span></a><a class="tile" href="#nefes"><b>Nefes</b><span>5 dakikalık döngüsel iç çekiş.</span></a><a class="tile" href="#yontem"><b>Yöntem</b><span>Model, hesaplama ve gizlilik.</span></a><a class="tile" href="#hakkinda"><b>Hakkında</b><span>Proje hakkında bilgi ve iletişim.</span></a></div>
  </div>
 </section>
 
@@ -673,14 +673,14 @@ footer p{margin:8px 0 0}
    <p class="hint" style="margin-top:18px">Bu site bir öz-farkındalık aracıdır; tanı koymaz. Acil bir durumda 112'yi ara.</p>
   </div>
   <form class="fbf" id="fbf">
-   <h3 style="font-size:22px;margin:0">Bize yaz</h3>
-   <p class="hint" style="margin:0">Öneri, hata, teşekkür… Her mesajı okuyorum.</p>
-   <label>Mesajın<textarea id="fbm" maxlength="2000" required></textarea></label>
-   <label>Adın <small>(isteğe bağlı)</small><input id="fbn" maxlength="80" autocomplete="name"></label>
-   <label>Sana nasıl dönelim? <small>(isteğe bağlı: e-posta ya da Instagram)</small><input id="fbc" maxlength="120"></label>
+   <h3 style="font-size:22px;margin:0">İletişim</h3>
+   <p class="hint" style="margin:0">Görüş, öneri ve hata bildirimleriniz için aşağıdaki formu kullanabilirsiniz.</p>
+   <label>Mesajınız<textarea id="fbm" maxlength="2000" required></textarea></label>
+   <label>Adınız <small>(isteğe bağlı)</small><input id="fbn" maxlength="80" autocomplete="name"></label>
+   <label>E-posta adresiniz <small>(isteğe bağlı, yanıt almak isterseniz)</small><input id="fbc" type="email" maxlength="120" autocomplete="email"></label>
    <button class="go" id="fbs">Gönder</button>
    <p class="fbmsg" id="fbr" aria-live="polite"></p>
-   <p class="hint" style="margin:0">Mesajın ve yazdıysan iletişim bilgin yalnızca site sahibinin görebileceği şekilde saklanır.</p>
+   <p class="hint" style="margin:0">Mesajınız ve iletişim bilgileriniz yalnızca site yönetimi tarafından görüntülenir ve üçüncü kişilerle paylaşılmaz.</p>
   </form>
  </div>
 </section>
@@ -1393,11 +1393,11 @@ try{const v=localStorage.getItem("frekans-share");if(v==="0")$("shareCk").checke
 $("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-share",$("shareCk").checked?"1":"0")}catch(e){}});
 /* ===== iletişim ve yanlış sonuç bildirimi ===== */
 $("fbf").addEventListener("submit",async e=>{
- e.preventDefault();const m=$("fbm").value.trim();if(m.length<3){$("fbr").textContent="Biraz daha yazar mısın?";return}
+ e.preventDefault();const m=$("fbm").value.trim();if(m.length<3){$("fbr").textContent="Lütfen mesajınızı yazın.";return}
  $("fbs").disabled=true;$("fbr").textContent="Gönderiliyor…";
  try{const r=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"message",message:m,name:$("fbn").value,contact:$("fbc").value})});
-  if(r.ok){$("fbf").reset();$("fbr").textContent="Teşekkürler, mesajın ulaştı ✓"}else $("fbr").textContent=r.status===429?"Çok sık gönderildi, biraz sonra tekrar dene.":"Şu an gönderilemedi, birazdan tekrar dene."}
- catch(x){$("fbr").textContent="Bağlantı kurulamadı, birazdan tekrar dene."}
+  if(r.ok){$("fbf").reset();$("fbr").textContent="Mesajınız iletildi. Teşekkür ederiz."}else $("fbr").textContent=r.status===429?"Çok sayıda mesaj gönderildi. Lütfen daha sonra tekrar deneyin.":"Mesajınız şu anda gönderilemedi. Lütfen daha sonra tekrar deneyin."}
+ catch(x){$("fbr").textContent="Bağlantı kurulamadı. Lütfen daha sonra tekrar deneyin."}
  $("fbs").disabled=false;
 });
 let lastText="",repChoice=null;

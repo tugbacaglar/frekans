@@ -63,7 +63,7 @@ const DOWN = /^(biraz|azıcık|birazcık|hafif|hafiften|az|azcık|bi|kısmen)$/;
 
 // [madde adı, kök/kalıp, aile]  aile: üzüntü | korku | öfke | mutluluk | fiziksel | etkinlik
 const LEX = [
-  ["üzüntü", /kötü hissed|kötüyüm|kötü bir gün|berbat|mutsuz|moralim bozuk|moralsiz|keyfim yok|keyifsiz|canım sıkkın|içim sıkıl|ağladım|ağlıyorum|ağlamak istiyorum|üzgün|üzül|hüzün|bunalım|depresif|kalbim ağır|canım sıkılıyor|içim daral|hayat çok zor|ağlayasım/, "üzüntü"],
+  ["üzüntü", /kötü hissed|kötüyüm|kötü bir gün|berbat|mutsuz|moralim bozuk|moralsiz|keyfim yok|keyifsiz|canım sıkkın|içim sıkıl|ağladım|ağlıyorum|ağlamak istiyorum|üzgün|üzül|hüzün|bunalım|depresif|kalbim ağır|içim kapalı|içim kapandı|içim buruk|buruk|kasvetli|hüzünlü|içim daraldı|canım sıkılıyor|içim daral|hayat çok zor|ağlayasım/, "üzüntü"],
   ["öfke", /tartıştı|tartıştık|sinirli|sinirlen|sinirden|öfke|kızgın|kızdım|kızıyorum|delirdim|deliye dön|çıldır|nefret|kavga|tepem att|deliriyorum|beynimden vurulmuşa|çileden çık/, "öfke"],
   ["korku", /korktum|korkuyorum|korkunç|ödüm|dehşet/, "korku"],
   ["özlem", /özl[eü]|hasret|burnumda tüt/, "üzüntü"],

@@ -126,6 +126,8 @@ async function analyze(t){
  busy=true;$("go").disabled=true;$("go").textContent=analyzer?"Analiz ediliyor…":"Model yükleniyor…";say("");
  try{
   const A=await loadModel(),r=A(t);lastText=t;repChoice=null;$("rep").hidden=true;$("repBox").hidden=true;$("repOpen").hidden=false;$("repOk").checked=false;[...$("repOpts").children].forEach(x=>x.classList.remove("on"));
+  // Metinde hiç duygu yoksa ("hava yağmurlu") ölçüm yapmayız; kişiyi duygusunu yazmaya yönlendiririz
+  if(!r.crisis&&r.items.length&&r.items.every(i=>i.auto)){noFeeling();return}
   picked.clear();order=null;
   if(r.crisis){auraLine=null;render();say("Yazdıkların çok ağır bir yükü anlatıyor gibi. Bunu tek başına taşımak zorunda değilsin: şimdi güvendiğin biriyle konuş, acil bir durumdaysan 112'yi ara.",true);return}
   r.items.forEach(it=>{const ex=find(it.n);if(ex)picked.set(it.n,{n:it.n,a:ex.a,b:ex.b,w:it.w,why:it.model?it.why:"“"+it.why+"”"})});
@@ -239,3 +241,7 @@ $("bStop").addEventListener("click",()=>bStop());
 
 // telefonda duygu listesi isteğe bağlı: dokununca açılır
 $("pickT").addEventListener("click",()=>{const p=$("pick"),o=!p.classList.contains("open");p.classList.toggle("open",o);$("pickT").setAttribute("aria-expanded",o)});
+
+function noFeeling(){const c=$("cnt"),w=$("txt").closest(".tw");
+ c.className="cnt warn";c.innerHTML='<span class="cb"><i style="width:100%"></i></span>Yazdıklarında bir duygu göremedim. Buraya olanları değil, <b>nasıl hissettiğini</b> yaz. Örneğin: “Hava yağmurlu, içim biraz kapalı.”';
+ w.classList.remove("short");void w.offsetWidth;w.classList.add("short");$("txt").focus()}

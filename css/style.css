@@ -416,3 +416,10 @@ footer p{margin:8px 0 0}
  .pick:not(.open) .cats{display:none}
  .pick.open .pickT b{transform:rotate(180deg)}
 }
+
+/* bilgisayarda, henüz ölçüm yokken üst bölüm daha kısa: büyük "–" yer kaplamasın, yazı kutusu ilk ekranda daha çok görünsün */
+@media(min-width:701px){
+ .hero.nores{padding-bottom:34px}
+ .hero.nores .dial{margin-top:22px}
+ .hero.nores .big{display:none}
+}

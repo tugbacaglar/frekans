@@ -204,7 +204,7 @@ nav a.on{background:#ffffff22;color:#fff}
 textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card);font-size:16px;resize:vertical}
 .row .go{align-self:end}
 .tw{position:relative}.tw textarea{padding-bottom:56px}
-.mic{position:absolute;right:10px;bottom:12px;display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 14px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}
+.mic{position:absolute;right:26px;bottom:12px;display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 14px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}
 .mic.on{background:var(--pink);color:#fff;animation:micp 1.4s ease-in-out infinite}
 @keyframes micp{0%,100%{box-shadow:0 0 0 0 #e8457f66}50%{box-shadow:0 0 0 10px #e8457f00}}
 .hint{color:var(--mute);font-size:14px;margin:10px 0 0}
@@ -231,7 +231,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
   <h2>Nasıl hissediyorsun?</h2>
   <p class="lead">Duyguyu kelimelere dökmek, beyinde amigdalanın tepkisini azaltan ölçülebilir bir etki yaratıyor.<sup><a href="#r3">3</a></sup> Yani bu kutuya yazmak, ölçümün kendisi kadar değerli.</p>
   <form class="row" id="f">
-   <div class="tw"><textarea id="txt" placeholder="Örn: bugün çok yorgunum, biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea><button type="button" class="mic" id="mic" hidden aria-label="Konuşarak yaz" title="Konuşarak yaz"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg><span id="micT">Konuş</span></button></div>
+   <div class="tw"><textarea id="txt" enterkeyhint="go" placeholder="Örn: bugün çok yorgunum, biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea><button type="button" class="mic" id="mic" hidden aria-label="Konuşarak yaz" title="Konuşarak yaz"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg><span id="micT">Konuş</span></button></div>
    <button class="go" id="go">Analiz et</button>
   </form>
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
@@ -1018,6 +1018,9 @@ function commentFor(items) {
 }
 
 let analyzer=null,modelP=null;
+// Enter ile analiz et; Shift+Enter yeni satır
+$("txt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!$("go").disabled)$("go").click()}});
+
 function loadModel(){if(!modelP)modelP=fetch("/model/frekans_model.json").then(r=>{if(!r.ok)throw new Error("model "+r.status);return r.json()}).then(M=>{analyzer=makeAnalyzer(makeModel(M));return analyzer});return modelP}
 async function analyze(t){
  busy=true;$("go").disabled=true;$("go").textContent=analyzer?"Analiz ediliyor…":"Model yükleniyor…";say("");

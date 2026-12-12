@@ -430,3 +430,6 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 
 /* listeyle Keşfet arasındaki boşluk biraz daha az */
 .input{padding-bottom:24px}
+
+/* 500 ve üzeri: güneşli ve sıcak gökyüzü */
+.hero.day.sun{background:linear-gradient(180deg,#2a86ec 0%,#5fb8ff 38%,#bfe6ff 72%,#fff1cf 100%)}

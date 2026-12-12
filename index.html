@@ -59,7 +59,7 @@
  <div class="wrap">
   <div class="wxl" id="wxl">İç hava durumu: <b id="wxn">bekleniyor</b></div>
   <h1>Şu an frekansım kaç?</h1>
-  <p class="lead">Duygularını kendi cümlelerinle yaz. Kendi eğittiğimiz Türkçe duygu modeli ne hissettiğini ve ne kadar yoğun hissettiğini çıkarır, sen onaylarsın; duygu durumunu Hawkins skalasında bir indekse çeviririz ve ortalama insanla kıyaslarız.</p>
+  <p class="lead">Duygularını kendi cümlelerinle yaz. Türkçe metinler üzerinde eğitilmiş duygu analizi modeli hissettiğin duyguları ve yoğunluklarını belirler; sen sonucu onaylarsın. Duygu durumun, Hawkins skalasından esinlenen bir indekse dönüştürülür ve ortalama değerle karşılaştırılır.</p>
   <div class="dial">
    <div>
     <div class="big" id="num">–</div>
@@ -281,7 +281,7 @@
   <h2>Nasıl hesaplıyoruz?</h2>
   <p class="lead">Şeffaflık önemli: sonucun nereden geldiğini, neyi ölçtüğünü ve neyi ölçmediğini burada açıkça yazıyoruz.</p>
   <div class="mgrid">
-   <div class="m"><h3>1. Duyguların çıkarılması</h3><p>Yazdığın metin, <b>TREMO</b> veri setindeki 23.540 Türkçe duygu anlatımıyla eğittiğimiz bir modelle, doğrudan senin tarayıcında analiz edilir; hiçbir sunucuya gönderilmez. Model 2–5 harflik karakter parçalarından (TF-IDF) 6 temel duyguyu (mutluluk, üzüntü, korku, öfke, tiksinme, şaşırma) tahmin eden bir lojistik regresyondur; Türkçenin ekleri sayesinde “üzüldüm”, “üzgünüm”, “üzülüyorum” aynı kökten tanınır.</p><p>Modelin üstünde bir <b>kural katmanı</b> çalışır: “mutlu değilim”, “sevinemiyorum” gibi olumsuzlamaları ters çevirir; “çok”, “biraz” gibi kelimelerden yoğunluğu ayarlar; özlem, stres, yorgunluk, grip ya da spor gibi modelin bilmediği durumları Türkçe kalıplarla yakalar.</p></div>
+   <div class="m"><h3>1. Duyguların çıkarılması</h3><p>Yazdığın metin, <b>TREMO</b> veri setindeki 23.540 Türkçe duygu anlatımıyla eğitilmiş bir modelle, doğrudan senin tarayıcında analiz edilir; hiçbir sunucuya gönderilmez. Model 2–5 harflik karakter parçalarından (TF-IDF) 6 temel duyguyu (mutluluk, üzüntü, korku, öfke, tiksinme, şaşırma) tahmin eden bir lojistik regresyondur; Türkçenin ekleri sayesinde “üzüldüm”, “üzgünüm”, “üzülüyorum” aynı kökten tanınır.</p><p>Modelin üstünde bir <b>kural katmanı</b> çalışır: “mutlu değilim”, “sevinemiyorum” gibi olumsuzlamaları ters çevirir; “çok”, “biraz” gibi kelimelerden yoğunluğu ayarlar; özlem, stres, yorgunluk, grip ya da spor gibi modelin bilmediği durumları Türkçe kalıplarla yakalar.</p></div>
    <div class="m"><h3>Modelin başarısı</h3><p>Hiç görmediği 2.354 test cümlesinde ölçüldü. Siteye boyutu ve hızı nedeniyle karakter TF-IDF modeli kondu.</p><div class="mbars" id="mbars"></div><p class="hint">Makro F1, her duyguya eşit ağırlık veren başarı ölçüsüdür. BERTurk daha isabetli ama ~160 kat büyük olduğu için tarayıcıya uygun değil.</p></div>
    <div class="m"><h3>2. İndeksin hesaplanması</h3><p>Her duygunun skalada bir aralığı vardır. Sonuç, yoğunluğa göre ağırlıklandırılmış ortalamadır:</p><div class="formula">alt = Σ(yᵢ · minᵢ) / Σ yᵢ</div><div class="formula">üst = Σ(yᵢ · maxᵢ) / Σ yᵢ</div><p>Gösterilen sayı bu iki değerin ortasıdır. Öneri kartları, ilgili davranışı orta yoğunlukla eklediğinde bu ortalamanın nasıl değişeceğini gösterir.</p></div>
    <div class="m"><h3>3. Skalanın kaynağı ve sınırları</h3><p>Seviye adları ve sınırları David R. Hawkins'in <i>Power vs. Force</i> kitabındaki bilinç haritasından alınmıştır.<sup><a href="#r10">10</a></sup> Hawkins bu değerleri kas testi (uygulamalı kinesiyoloji) ile belirlediğini söyler; bu yöntem bilimsel olarak doğrulanmamıştır ve sayılar fiziksel bir frekansı (Hz) ölçmez.</p><p>Bu yüzden indeksi sıralı bir duygu haritası olarak kullanıyoruz: korkunun kabulden, kabulün huzurdan “aşağıda” olduğunu söyleyen sezgisel bir sıra. Önerilerin etkileri ise skala değil, aşağıdaki hakemli çalışmalar tarafından destekleniyor.</p></div>
@@ -336,7 +336,7 @@
   <div>
    <h2>Hakkında</h2>
    <p class="lead">“Şu an frekansım kaç?”, kâr amacı gütmeyen bağımsız bir kişisel projedir.</p>
-   <p>Sitedeki duygu analizi, TREMO veri setiyle eğitilmiş kendi Türkçe duygu modeliyle ve Türkçe bir kural katmanıyla tamamen tarayıcıda yapılır.</p>
+   <p>Sitedeki duygu analizi, TREMO veri setiyle eğitilmiş bir Türkçe duygu sınıflandırma modeli ve Türkçe bir kural katmanıyla tamamen tarayıcıda yapılır.</p>
    <p class="hint" style="margin-top:18px">Bu site bir öz-farkındalık aracıdır; tanı koymaz. Acil bir durumda 112'yi ara.</p>
   </div>
   <form class="fbf" id="fbf">

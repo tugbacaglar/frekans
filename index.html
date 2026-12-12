@@ -84,7 +84,7 @@ nav .scroll a.on{background:#ffffff22;color:#fff}
 .rbl{display:flex;flex-direction:column;min-width:0;margin-right:auto}.rbl b{font-size:16px}.rbl small{color:#f0cfe0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbg{color:#f0cfe0;font-size:14px;text-decoration:none;white-space:nowrap}
 @media(max-width:560px){.rbg{display:none}.rbn{font-size:30px}}
-footer{padding-bottom:90px}
+
 </style>
 <script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -658,7 +658,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .refs li::before{counter-increment:r;content:counter(r);font-weight:700;color:var(--pink)}
 .refs li:target{background:var(--soft);border-radius:8px}
 .refs a{overflow-wrap:anywhere}
-footer{background:var(--plum);color:#f0cfe0;padding:36px 0;font-size:14px}
+footer{background:var(--plum);color:#f0cfe0;padding:36px 0 calc(120px + env(safe-area-inset-bottom));font-size:14px}
 footer b{color:#fff;font-family:Fraunces,Georgia,serif;font-size:20px}
 footer p{margin:8px 0 0}
 </style>
@@ -1037,7 +1037,7 @@ function commentFor(items) {
 
 let analyzer=null,modelP=null;
 // Daha güvenilir sonuç için en az MINW karakterlik ayrıntı iste
-const MINW=40,wc=t=>t.replace(/\s+/g," ").trim().length;
+const MINW=25,wc=t=>t.replace(/\s+/g," ").trim().length;
 function cntUp(force){const t=$("txt").value,n=wc(t),c=$("cnt");cntUp.v=t;
  if(!n&&!force){c.className="cnt";c.innerHTML='<span class="cb"><i style="width:0"></i></span>En az '+MINW+' karakter yaz: ne hissediyorsun, neden, bedenin nasıl?';return}
  const ok=n>=MINW;c.className="cnt"+(ok?" ok":force?" warn":"");

@@ -236,3 +236,6 @@ $("bStop").addEventListener("click",()=>bStop());
 {const mq=matchMedia("(max-width:700px)"),w=$("writer"),home=w.previousElementSibling,top=document.querySelector("#olc > .wrap");
  const place=()=>{if(mq.matches){if(w.parentElement!==top)top.appendChild(w)}else if(w.previousElementSibling!==home)home.after(w)};
  place();mq.addEventListener("change",place)}
+
+// telefonda duygu listesi isteğe bağlı: dokununca açılır
+$("pickT").addEventListener("click",()=>{const p=$("pick"),o=!p.classList.contains("open");p.classList.toggle("open",o);$("pickT").setAttribute("aria-expanded",o)});

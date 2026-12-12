@@ -836,17 +836,19 @@ const DOWN = /^(biraz|azıcık|birazcık|hafif|hafiften|az|azcık|bi|kısmen)$/;
 
 // [madde adı, kök/kalıp, aile]  aile: üzüntü | korku | öfke | mutluluk | fiziksel | etkinlik
 const LEX = [
-  ["üzüntü", /kötü hissed|moralim bozuk|keyfim yok|canım sıkkın|içim sıkıl|ağladım|ağlıyorum|ağlamak istiyorum|üzgün|üzül|hüzün/, "üzüntü"],
+  ["üzüntü", /kötü hissed|kötüyüm|kötü bir gün|berbat|mutsuz|moralim bozuk|moralsiz|keyfim yok|keyifsiz|canım sıkkın|içim sıkıl|ağladım|ağlıyorum|ağlamak istiyorum|üzgün|üzül|hüzün|bunalım|depresif|kalbim ağır/, "üzüntü"],
+  ["öfke", /sinirli|sinirlen|sinirden|öfke|kızgın|kızdım|kızıyorum|delirdim|deliye dön|çıldır|nefret|kavga/, "öfke"],
+  ["korku", /korktum|korkuyorum|korkunç|ödüm|dehşet/, "korku"],
   ["özlem", /özl[eü]|hasret|burnumda tüt/, "üzüntü"],
   ["kalp kırıklığı", /kalbim kırıl|kalbimi kır|ayrıldık|ayrıldı|terk ett|beni bıraktı|aldatıl|aldattı/, "üzüntü"],
   ["hayal kırıklığı", /hayal kırıklığ|beklentim|boşa çıktı|olmadı işte/, "üzüntü"],
-  ["yalnızlık", /yalnız|kimsem yok|tek başıma|kimse anlamıyor/, "üzüntü"],
+  ["yalnızlık", /yalnız|kimsem yok|tek başıma|kimse (beni )?anlamıyor/, "üzüntü"],
   ["umutsuzluk", /umutsuz|çaresiz|hiçbir şey düzelme|anlamı yok|her şey boş/, "üzüntü"],
   ["kırgınlık", /kırıldım|kırgın|alındım|incindim/, "üzüntü"],
   ["utanç", /utan[dçı]|rezil|mahcup|yerin dibine/, "üzüntü"],
   ["suçluluk", /suçlu|vicdan|pişman/, "üzüntü"],
   ["kaygı", /endişe|kaygı|tedirgin|ya .{2,40}(s[ae]m|m[ae]zs[ae]m)\b|panik/, "korku"],
-  ["stres", /stres|gergin|bunal|baskı altında|yetiştiremi|sıkıştım|boğul/, "korku"],
+  ["stres", /stres|gergin|bunal|baskı altında|yetiştiremi|sıkıştım|boğul|bıktım|usandım|üst üste|kafam karışık/, "korku"],
   ["kıskançlık", /kıskan/, "öfke"],
   ["yorgunluk", /yorgun|yoruldu|yorul|bitkin|tüken|halsiz|enerjim yok|takatim/, "fiziksel"],
   ["uykusuzluk", /uykusuz|uyuyamadı|uyuyamıyor|uykum kaçtı|gözüme uyku/, "fiziksel"],
@@ -855,6 +857,7 @@ const LEX = [
   ["hastalık", /hastayım|hasta oldum|hastalandım|midem ağrı|karnım ağrı|ağrım var/, "fiziksel"],
   ["dinlenmiş", /dinlendim|dinlenmiş|iyi uyudum|dinç/, "fiziksel"],
   ["enerjik", /enerjik|enerji dolu|zinde|enerjim yerinde|enerjim yüksek/, "fiziksel"],
+  ["mutluluk", /mutluyum|mutlu oldum|sevindim|seviniyorum|neşeli|harika|süper|muhteşem|çok güzel|güzel bir gün|keyifliyim|eğlendik|eğlendim/, "mutluluk"],
   ["umut", /umut(?!suz)|umarım|düzelecek|güzel olacak/, "mutluluk"],
   ["heyecan", /heyecan/, "mutluluk"],
   ["huzur", /huzur|içim rahat|sakinim|sakinleştim|dingin/, "mutluluk"],
@@ -866,9 +869,9 @@ const LEX = [
   ["kabul", /kabullen|kabul ettim|olduğu gibi|olan oldu/, "mutluluk"],
   ["sosyal medya", /sosyal medya|instagram|tiktok|twitter|youtube|telefona gömül|ekrana bak/, "etkinlik"],
   ["spor", /spor|koştum|koşu|antrenman|egzersiz|yüzdüm|salona gittim|gym|pilates/, "etkinlik"],
-  ["müzik", /müzik|şarkı/, "etkinlik"],
-  ["arkadaşlarla vakit", /arkadaş|dostlarım|ailemle|annemle|babamla|kardeşimle|sohbet/, "etkinlik"],
-  ["doğa yürüyüşü", /doğa|yürüyüş|parkta|ormanda|sahilde|deniz kenar/, "etkinlik"],
+  ["müzik", /müzik dinle|şarkı dinle|müzik yap|şarkı söyle|konsere|gitar çal|piyano çal/, "etkinlik"],
+  ["arkadaşlarla vakit", /(arkadaş\S*|dost\S*|ailemle|annemle|babamla|kardeşimle|sevgilimle)\s+(\S+\s+){0,3}?(konuş|buluş|görüş|sohbet|gez|takıl|eğlen|vakit|zaman geçir|kahve|yemeğ|yemek yedi|çıktı|dışarı|sinema|güldü|dertleş)|sohbet ettim|dertleştim/, "etkinlik"],
+  ["doğa yürüyüşü", /doğada|yürüyüş|yürüdüm|parkta|ormanda|sahilde|deniz kenar/, "etkinlik"],
   ["meditasyon", /meditasyon|yoga/, "etkinlik"],
   ["nefes egzersizi", /nefes egzersiz|derin nefes/, "etkinlik"],
 ];
@@ -917,7 +920,7 @@ function makeAnalyzer(predict) {
       const stemLen = Math.max(0, m.index + m[0].length - (clean.slice(0, m.index).lastIndexOf(" ") + 1));
       if (fam !== "etkinlik" && negatedAt(idx, Math.min(stemLen, toks[idx].length))) continue;
       if (name === "enerjik" && /enerjim yok/.test(clean)) continue;
-      found.set(name, { n: name, w: intensityAt(idx), fam, why: m[0].trim() });
+      found.set(name, { n: name, w: fam === "etkinlik" ? Math.min(2, intensityAt(idx)) : intensityAt(idx), fam, why: m[0].trim() });
     }
 
     // model
@@ -948,7 +951,7 @@ function makeAnalyzer(predict) {
       const fam = cls === "tiksinme" || cls === "şaşırma" ? cls : cls;
       if (famPresent.has(fam)) return; // daha özel bir madde zaten var (ör. özlem > üzüntü)
       const emoCount = [...found.values()].filter((x) => !["fiziksel", "etkinlik"].includes(x.fam) && !x.model).length;
-      const need = emoCount >= 2 ? 1.1 : emoFound ? 0.8 : found.size ? 0.6 : rank === 0 ? 0.4 : 0.45;
+      const need = emoCount >= 2 ? 1.1 : emoFound ? 0.8 : found.size ? 0.55 : rank === 0 ? 0.4 : 0.45;
       if (p < need) return;
       if (negNote && p < 0.5) return;
       if (r.known < 3) return; // model metinden neredeyse hiçbir şey tanımadı

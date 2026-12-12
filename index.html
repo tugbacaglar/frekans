@@ -191,6 +191,10 @@ nav a.on{background:#ffffff22;color:#fff}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:20px}
 textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card);font-size:16px;resize:vertical}
 .row .go{align-self:end}
+.tw{position:relative}.tw textarea{padding-bottom:56px}
+.mic{position:absolute;right:10px;bottom:12px;display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 14px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px}
+.mic.on{background:var(--pink);color:#fff;animation:micp 1.4s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 #e8457f66}50%{box-shadow:0 0 0 10px #e8457f00}}
 .hint{color:var(--mute);font-size:14px;margin:10px 0 0}
 .found{margin-top:24px;display:grid;gap:10px}
 .found h3{font-size:22px}
@@ -215,7 +219,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
   <h2>Nasıl hissediyorsun?</h2>
   <p class="lead">Duyguyu kelimelere dökmek, beyinde amigdalanın tepkisini azaltan ölçülebilir bir etki yaratıyor.<sup><a href="#r3">3</a></sup> Yani bu kutuya yazmak, ölçümün kendisi kadar değerli.</p>
   <form class="row" id="f">
-   <textarea id="txt" placeholder="Örn: bugün çok yorgunum, biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea>
+   <div class="tw"><textarea id="txt" placeholder="Örn: bugün çok yorgunum, biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea><button type="button" class="mic" id="mic" hidden aria-label="Konuşarak yaz" title="Konuşarak yaz"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg><span id="micT">Konuş</span></button></div>
    <button class="go" id="go">Analiz et</button>
   </form>
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
@@ -594,7 +598,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <div class="m"><h3>Modelin başarısı</h3><p>Hiç görmediği 2.354 test cümlesinde ölçüldü. Siteye boyutu ve hızı nedeniyle karakter TF-IDF modeli kondu.</p><div class="mbars" id="mbars"></div><p class="hint">Makro F1, her duyguya eşit ağırlık veren başarı ölçüsüdür. BERTurk daha isabetli ama ~160 kat büyük olduğu için tarayıcıya uygun değil.</p></div>
    <div class="m"><h3>2. İndeksin hesaplanması</h3><p>Her duygunun skalada bir aralığı vardır. Sonuç, yoğunluğa göre ağırlıklandırılmış ortalamadır:</p><div class="formula">alt = Σ(yᵢ · minᵢ) / Σ yᵢ</div><div class="formula">üst = Σ(yᵢ · maxᵢ) / Σ yᵢ</div><p>Gösterilen sayı bu iki değerin ortasıdır. Öneri kartları, ilgili davranışı orta yoğunlukla eklediğinde bu ortalamanın nasıl değişeceğini gösterir.</p></div>
    <div class="m"><h3>3. Skalanın kaynağı ve sınırları</h3><p>Seviye adları ve sınırları David R. Hawkins'in <i>Power vs. Force</i> kitabındaki bilinç haritasından alınmıştır.<sup><a href="#r10">10</a></sup> Hawkins bu değerleri kas testi (uygulamalı kinesiyoloji) ile belirlediğini söyler; bu yöntem bilimsel olarak doğrulanmamıştır ve sayılar fiziksel bir frekansı (Hz) ölçmez.</p><p>Bu yüzden indeksi sıralı bir duygu haritası olarak kullanıyoruz: korkunun kabulden, kabulün huzurdan “aşağıda” olduğunu söyleyen sezgisel bir sıra. Önerilerin etkileri ise skala değil, aşağıdaki hakemli çalışmalar tarafından destekleniyor.</p></div>
-   <div class="m"><h3>4. Bu site ne değildir?</h3><p>Bir tanı aracı değildir ve psikolojik ya da tıbbi bir değerlendirmenin yerini tutmaz. Uzun süredir kendini kötü hissediyorsan bir uzmana danışmak en etkili adımdır. Acil bir durumda 112'yi ara.</p><p>Gizlilik: Kayıtların ve mektupların sadece senin tarayıcında tutulur. Yazdığın metin de tarayıcında analiz edilir ve saklanmaz. Tek istisna: “Sonuç yanlış mı?” bölümünden kendi isteğinle gönderdiğin cümle, modeli geliştirmek için anonim olarak kaydedilir. Topluluk ortalamasına katılırsan yalnızca sonuç sayısı, saati ve ülke bilgisi anonim olarak kaydedilir.</p></div>
+   <div class="m"><h3>4. Bu site ne değildir?</h3><p>Bir tanı aracı değildir ve psikolojik ya da tıbbi bir değerlendirmenin yerini tutmaz. Uzun süredir kendini kötü hissediyorsan bir uzmana danışmak en etkili adımdır. Acil bir durumda 112'yi ara.</p><p>Gizlilik: Kayıtların ve mektupların sadece senin tarayıcında tutulur. Yazdığın metin de tarayıcında analiz edilir ve saklanmaz. Konuşarak yazmayı kullanırsan sesin, metne çevrilmek üzere tarayıcının konuşma tanıma hizmetine (Chrome’da Google, Safari’de Apple) gider; bu sitede saklanmaz. Tek istisna: “Sonuç yanlış mı?” bölümünden kendi isteğinle gönderdiğin cümle, modeli geliştirmek için anonim olarak kaydedilir. Topluluk ortalamasına katılırsan yalnızca sonuç sayısı, saati ve ülke bilgisi anonim olarak kaydedilir.</p></div>
   </div>
   <details class="lib">
    <summary>Duygu kütüphanesi ve değer aralıkları</summary>
@@ -1391,6 +1395,22 @@ async function pushPulse(c){
 }
 try{const v=localStorage.getItem("frekans-share");if(v==="0")$("shareCk").checked=false}catch(e){}
 $("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-share",$("shareCk").checked?"1":"0")}catch(e){}});
+/* ===== konuşarak yazma ===== */
+{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){
+  const mic=$("mic"),ta=$("txt");mic.hidden=false;let rec=null,base="",on=false;
+  const stop=()=>{on=false;mic.classList.remove("on");$("micT").textContent="Konuş";if(rec)try{rec.stop()}catch(e){}};
+  mic.addEventListener("click",()=>{
+   if(on){stop();return}
+   rec=new SR();rec.lang="tr-TR";rec.interimResults=true;rec.continuous=true;
+   base=ta.value.trim()?ta.value.trim()+" ":"";
+   rec.onresult=e=>{let fin="",tmp="";for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}ta.value=(base+fin+tmp).replace(/\s+/g," ").trimStart()};
+   rec.onerror=e=>{stop();if(e.error==="not-allowed"||e.error==="service-not-allowed")$("mode").textContent="Mikrofon izni verilmedi. Tarayıcının adres çubuğundaki kilit simgesinden mikrofona izin verebilirsin.";else if(e.error==="no-speech")$("mode").textContent="Ses algılanmadı, tekrar dener misin?"};
+   rec.onend=()=>{if(on)stop()};
+   try{rec.start();on=true;mic.classList.add("on");$("micT").textContent="Dinliyorum… durdur"}catch(e){stop()}
+  });
+  $("f").addEventListener("submit",stop);
+ }}
 /* ===== iletişim ve yanlış sonuç bildirimi ===== */
 $("fbf").addEventListener("submit",async e=>{
  e.preventDefault();const m=$("fbm").value.trim();if(m.length<3){$("fbr").textContent="Lütfen mesajınızı yazın.";return}

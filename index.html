@@ -77,6 +77,14 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .js #hours:not(.in) i{height:2%!important}
 nav .scroll a.on{background:#ffffff22;color:#fff}
 .go{transition:transform .15s ease,box-shadow .2s}.go:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px -8px #e8457faa}
+.rbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:#3d1033f2;color:#fff;backdrop-filter:blur(8px);box-shadow:0 -10px 30px -12px #0008;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.rbar.show{transform:none}.rbar[hidden]{display:none}
+.rb{display:flex;align-items:center;gap:14px}
+.rbn{font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1;color:var(--pink);font-weight:700}
+.rbl{display:flex;flex-direction:column;min-width:0;margin-right:auto}.rbl b{font-size:16px}.rbl small{color:#f0cfe0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbg{color:#f0cfe0;font-size:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:560px){.rbg{display:none}.rbn{font-size:30px}}
+footer{padding-bottom:90px}
 </style>
 <script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -601,6 +609,9 @@ footer p{margin:8px 0 0}
  </div>
 </section>
 
+<div class="rbar" id="rbar" hidden>
+ <div class="wrap"><div class="rb"><span class="rbn" id="rbN">–</span><span class="rbl"><b id="rbL"></b><small id="rbS"></small></span><a class="rbg" href="#olc">Sonucu gör</a><button class="go" id="saveBar">Kaydet</button></div></div>
+</div>
 <footer>
  <div class="wrap">
   <b>frekans.</b>
@@ -663,7 +674,7 @@ function render(){
 function calc(){
  const it=[...picked.values()],r=score(it);cur=r;
  const band=$("band"),pin=$("pin"),you=$("you");
- $("saveBtn").disabled=!r;$("saveTop").hidden=!r;$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet";$("saveHer").textContent="Ölçümümü topluluğa ekle";
+ $("saveBtn").disabled=!r;$("saveTop").hidden=!r;rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet";$("saveHer").textContent="Ölçümümü topluluğa ekle";
  if(!r){$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
  countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);
@@ -798,7 +809,7 @@ $("saveBtn").addEventListener("click",()=>{
  logs.push({t:Date.now(),mid:cur.mid,lo:cur.lo,hi:cur.hi,items:[...picked.keys()]});store(KL,logs);drawLog();pushPulse(cur);
  $("saveBtn").textContent="Kaydedildi ✓";setTimeout(()=>$("saveBtn").textContent="Şu anki ölçümü kaydet",4500);
 });
-["saveTop","saveHer"].forEach(id=>$(id).addEventListener("click",()=>{if($("saveBtn").disabled)return;$("shareCk").checked=true;$("saveBtn").click();$(id).textContent="Kaydedildi ✓";}));
+["saveTop","saveHer","saveBar"].forEach(id=>$(id).addEventListener("click",()=>{if($("saveBtn").disabled)return;$("shareCk").checked=true;$("saveBtn").click();$(id).textContent="Kaydedildi ✓";}));
 $("log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){logs=logs.filter(x=>x.t!==+b.dataset.del);store(KL,logs);drawLog()}});
 $("exp").addEventListener("click",async()=>{
  const t=JSON.stringify(logs);$("ioTxt").value=t;
@@ -1111,7 +1122,7 @@ function drawHerkes(){
  $("hours").innerHTML=hrs.map((x,i)=>`<i class="${i===hn?"on":""}" style="height:${x.n?Math.max(4,(+x.m)/700*100):2}%" title="${String(i).padStart(2,"0")}:00 · ${x.n?(+x.m)+" ("+(+x.n)+" ölçüm)":"veri yok"}"></i>`).join("");
 }
 async function loadPulse(){try{const r=await fetch("/api/pulse",{cache:"no-store"});if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}}
-const setSave=t=>["saveBtn","saveTop","saveHer"].forEach(id=>{const b=$(id);if(b)b.textContent=t});
+const setSave=t=>{["saveBtn","saveTop","saveHer"].forEach(id=>{const b=$(id);if(b)b.textContent=t});$("saveBar").textContent=/eklendi$/.test(t)?"Kaydedildi ✓":"Kaydedildi · topluluk ✗"};
 async function pushPulse(c){
  if(!$("shareCk").checked)return;
  const msg=t=>{$("hSub").textContent=t};
@@ -1126,6 +1137,13 @@ const openRefs=()=>{const id=location.hash.slice(1);if(id==="kaynak"||/^r\d+$/.t
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#r"],a[href="#kaynak"]');if(a){$("kaynakD").open=true}});
 window.addEventListener("hashchange",openRefs);openRefs();
 $("thm").addEventListener("click",()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches,n=dark?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("frekans-theme",n)}catch(e){}drawChart()});
+/* ===== yapışık sonuç çubuğu ===== */
+let heroVis=true;
+function rbUpdate(r){const bar=$("rbar");
+ if(!r){bar.classList.remove("show");setTimeout(()=>{if(!cur)bar.hidden=true},450);return}
+ bar.hidden=false;$("rbN").textContent=r.mid;$("rbL").textContent=lvOf(r.mid);$("rbS").textContent=[...picked.keys()].join(" · ");$("saveBar").textContent="Kaydet";
+ requestAnimationFrame(()=>bar.classList.toggle("show",!heroVis));}
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;$("rbar").classList.toggle("show",!heroVis&&!!cur)},{threshold:.15}).observe($("olc"));
 /* ===== hareket ===== */
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let shownNum=null;

@@ -278,7 +278,7 @@ function commentFor(items) {
   const fam = (f) => items.some((x) => x.fam === f), has = (n) => items.some((x) => x.n === n);
   const neg = fam("üzüntü") || fam("korku") || fam("öfke") || fam("tiksinme");
   if (neg && fam("mutluluk")) return "Zor bir şeyle iyi bir şeyi aynı günde taşıyorsun; ikisi de gerçek.";
-  if (items.length === 1 && items[0].auto) return "Yazdıklarında belirgin bir duygu görmedim, bu yüzden seni dengede saydım. Bunun sana nasıl hissettirdiğini de yazarsan daha doğru ölçerim.";
+  if (items.length === 1 && items[0].auto) return "Yazdığın metinde belirgin bir duygu ifadesi bulunamadı; bu nedenle dengede sayıldın. Nasıl hissettiğini de yazarsan ölçüm daha doğru olur.";
   if (has("değersizlik")) return "Bu düşünce çok ağır olabilir; ama bir düşünce, gerçeğin kendisi değildir. Seni seven birinin sana ne söyleyeceğini düşün.";
   if (has("özlem")) return "Özlemek, bir şeyin senin için değerli olduğunu gösterir.";
   if (fam("korku")) return "Kaygı, önemsediğin bir şeyin habercisidir. Bir dakikalık nefes egzersizi bile bedenini sakinleştirebilir.";

@@ -220,6 +220,11 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .mic.on{background:var(--pink);color:#fff;animation:micp 1.4s ease-in-out infinite}
 @keyframes micp{0%,100%{box-shadow:0 0 0 0 #e8457f66}50%{box-shadow:0 0 0 10px #e8457f00}}
 .hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+.cnt{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--mute)}.cnt .cb{display:block;width:140px;height:6px;border-radius:9px;background:var(--soft);margin:0 0 6px;overflow:hidden}.cnt .cb i{display:block;height:100%;background:var(--pink);border-radius:9px;transition:width .2s}
+.cnt.ok{color:#1f9d64}.cnt.ok .cb i{background:#3ecf8e}.cnt.warn{color:var(--pink)}
+.tw.short textarea{border-color:var(--pink)!important;animation:twShake .35s}
+@keyframes twShake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){.tw.short textarea{animation:none}}
 .found{margin-top:24px;display:grid;gap:10px}
 .found h3{font-size:22px}
 .em{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
@@ -243,9 +248,10 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
   <h2>Nasıl hissediyorsun?</h2>
   <p class="lead">Duyguyu kelimelere dökmek, beyinde amigdalanın tepkisini azaltan ölçülebilir bir etki yaratıyor.<sup><a href="#r3">3</a></sup> Yani bu kutuya yazmak, ölçümün kendisi kadar değerli.</p>
   <form class="row" id="f">
-   <div class="tw"><textarea id="txt" enterkeyhint="go" placeholder="Örn: bugün çok yorgunum, biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea><button type="button" class="mic" id="mic" hidden aria-label="Konuşarak yaz" title="Konuşarak yaz"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg><span id="micT">Konuş</span></button></div>
+   <div class="tw"><textarea id="txt" enterkeyhint="go" placeholder="Ne hissettiğini, neden ve ne kadar yoğun hissettiğini birkaç cümleyle anlat. Örn: bugün çok yorgunum, sınav yüzünden biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea><button type="button" class="mic" id="mic" hidden aria-label="Konuşarak yaz" title="Konuşarak yaz"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg><span id="micT">Konuş</span></button></div>
    <button class="go" id="go">Analiz et</button>
   </form>
+  <p class="cnt" id="cnt" aria-live="polite"></p>
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
   <div class="pick" id="pick"><p class="plab">Ya da duygularını listeden seç:</p><div class="cats" id="cats2"></div></div>
   <div class="found" id="found"></div>
@@ -1030,6 +1036,14 @@ function commentFor(items) {
 }
 
 let analyzer=null,modelP=null;
+// Daha güvenilir sonuç için en az MINW karakterlik ayrıntı iste
+const MINW=40,wc=t=>t.replace(/\s+/g," ").trim().length;
+function cntUp(force){const t=$("txt").value,n=wc(t),c=$("cnt");cntUp.v=t;
+ if(!n&&!force){c.className="cnt";c.innerHTML='<span class="cb"><i style="width:0"></i></span>En az '+MINW+' karakter yaz: ne hissediyorsun, neden, bedenin nasıl?';return}
+ const ok=n>=MINW;c.className="cnt"+(ok?" ok":force?" warn":"");
+ c.innerHTML='<span class="cb"><i style="width:'+Math.min(100,n/MINW*100)+'%"></i></span>'+(ok?"Yeterli ayrıntı ✓ Enter'a basabilirsin":force?"Biraz daha anlatır mısın? Tek kelimeden güvenilir bir ölçüm çıkmaz. Ne hissettiğini, nedenini ve ne kadar yoğun olduğunu yaz (en az "+MINW+" karakter, şu an "+n+")":"Biraz daha anlat: "+n+"/"+MINW+" karakter");
+ if(ok)$("txt").closest(".tw").classList.remove("short")}
+$("txt").addEventListener("input",()=>cntUp());setInterval(()=>{const v=$("txt").value;if(v!==cntUp.v){cntUp.v=v;cntUp()}},700);cntUp();
 // Enter ile analiz et; Shift+Enter yeni satır
 $("txt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!$("go").disabled)$("go").click()}});
 
@@ -1052,6 +1066,8 @@ async function analyze(t){
 $("txt").addEventListener("focus",loadModel,{once:true});
 $("f").addEventListener("submit",e=>{
  e.preventDefault();const t=$("txt").value.trim();if(!t||busy)return;
+ if(wc(t)<MINW&&!CRISIS.test(t.toLocaleLowerCase("tr"))){cntUp(true);const w=$("txt").closest(".tw");w.classList.remove("short");void w.offsetWidth;w.classList.add("short");$("txt").focus();return}
+ $("txt").closest(".tw").classList.remove("short");
  analyze(t);
 });
 $("af").addEventListener("submit",e=>{

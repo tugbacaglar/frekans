@@ -391,3 +391,15 @@ footer p{margin:8px 0 0}
 .fbf textarea{min-height:120px;resize:vertical}
 .fbf small{color:var(--mute);font-weight:400}
 .fbmsg{min-height:1.4em;margin:0;font-size:15px}
+
+/* telefonda yazı kutusu üst bölümde: ilk ekranda görünsün (sonuç varsa sonucun altında kalır) */
+@media(max-width:700px){
+ .hero.nores .dial{display:none}
+ .hero .writer{margin-top:26px}
+ .hero .writer textarea{color:var(--ink)}
+ .hero.nores .writer{margin-top:30px}
+ .hero .writer .cnt,.hero .writer .hint{color:#ecc9db}
+ .hero .writer .cnt .cb{background:#ffffff2e}
+ .hero .writer .cnt.ok{color:#8be6b6}.hero .writer .cnt.warn{color:#ff9cc1}
+ .hero.day .writer .cnt,.hero.day .writer .hint{color:#1f3550}.hero.day .writer .cnt.ok{color:#137a4b}.hero.day .writer .cnt.warn{color:#c22a63}
+}

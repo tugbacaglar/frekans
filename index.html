@@ -54,7 +54,7 @@
  </div>
 </nav>
 
-<header class="hero" id="olc" data-view="olc">
+<header class="hero nores" id="olc" data-view="olc">
  <canvas id="wx" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="wxl" id="wxl">İç hava durumu: <b id="wxn">bekleniyor</b></div>
@@ -88,12 +88,14 @@
  <div class="wrap">
   <h2>Nasıl hissediyorsun?</h2>
   <p class="lead">Duyguyu kelimelere dökmek, beyinde amigdalanın tepkisini azaltan ölçülebilir bir etki yaratıyor.<sup><a href="#r3">3</a></sup> Yani bu kutuya yazmak, ölçümün kendisi kadar değerli.</p>
+  <div class="writer" id="writer">
   <form class="row" id="f">
    <div class="tw"><textarea id="txt" enterkeyhint="go" placeholder="Ne hissettiğini, neden ve ne kadar yoğun hissettiğini birkaç cümleyle anlat. Örn: bugün çok yorgunum, sınav yüzünden biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım"></textarea><button type="button" class="mic" id="mic" hidden aria-label="Konuşarak yaz" title="Konuşarak yaz"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg><span id="micT">Konuş</span></button></div>
    <button class="go" id="go">Analiz et</button>
   </form>
   <p class="cnt" id="cnt" aria-live="polite"></p>
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
+  </div>
   <div class="pick" id="pick"><p class="plab">Ya da duygularını listeden seç:</p><div class="cats" id="cats2"></div></div>
   <div class="found" id="found"></div>
   <div class="rep" id="rep" hidden>

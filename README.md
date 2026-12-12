@@ -59,10 +59,11 @@ flowchart LR
 1. **Bölme:** Cümle “ama, fakat, yine de” gibi zıtlık bağlaçlarından parçalara ayrılır.
 2. **Kriz kontrolü:** Kendine zarar verme ifadeleri yakalanırsa analiz durur ve 112 mesajı gösterilir.
 3. **Sözlük:** Türkçe kalıplar model sınıflarında olmayan durumları yakalar (özlem, stres, yorgunluk, grip, spor...). Eşleşmeler kelime başından olmalıdır (“umutluyum” ≠ “mutluyum”).
-4. **Olumsuzlama:** “-mıyor, -madım” ekleri ve 3 kelimeye kadar uzaktaki “değil/değildi” ilgili duyguyu tersine çevirir.
-5. **Model:** Karakter n-gramları TF-IDF'e çevrilip lojistik regresyonla 6 duygu olasılığı hesaplanır. Sözlük zaten bir duygu bulduysa, metinde hiç duygu ipucu yoksa ya da cümle bir parçaysa model daha yüksek güven ister.
-6. **Yoğunluk:** “çok, aşırı, biraz” gibi sözcükler ağırlığı değiştirir.
-7. **Puanlama:** Her duygunun skaladaki aralığı yoğunlukla ağırlıklandırılıp ortalanır; sonuç 17 seviyeden birine düşer ve kişiye o seviyenin ne anlama geldiği anlatılır.
+4. **Türkçe karakter katlama:** “uzgunum, cok mutluyum” gibi Türkçe karakter olmadan yazılan metinler için kural katmanı hem metni hem kalıpları ı→i, ğ→g, ü→u, ş→s, ö→o, ç→c biçimine indirir; kriz ifadeleri de böyle yakalanır.
+5. **Olumsuzlama:** “-mıyor, -madım” ekleri ve 3 kelimeye kadar uzaktaki “değil/değildi” ilgili duyguyu tersine çevirir.
+6. **Model:** Karakter n-gramları TF-IDF'e çevrilip lojistik regresyonla 6 duygu olasılığı hesaplanır. Sözlük zaten bir duygu bulduysa, metinde hiç duygu ipucu yoksa ya da cümle bir parçaysa model daha yüksek güven ister.
+7. **Yoğunluk:** “çok, aşırı, biraz” gibi sözcükler ağırlığı değiştirir.
+8. **Puanlama:** Her duygunun skaladaki aralığı yoğunlukla ağırlıklandırılıp ortalanır; sonuç 17 seviyeden birine düşer ve kişiye o seviyenin ne anlama geldiği anlatılır.
 
 ## Duygu modeli
 

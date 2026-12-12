@@ -51,6 +51,11 @@ function makeModel(M){
 }
 // frekans. hibrit duygu çözümleyici: TREMO modeli + Türkçe kural katmanı
 // Kullanım: const analyze = makeAnalyzer(predict); analyze("metin") -> {items:[{n,w,why}], crisis, line, note}
+// Türkçe karakter olmadan yazılan metinler ("uzgunum", "cok mutluyum") için: hem metni hem kalıpları
+// aynı biçime indiririz (ı→i, ğ→g, ü→u, ş→s, ö→o, ç→c). Harf sayısı değişmez, konumlar korunur.
+const FOLD = { "ı": "i", "ğ": "g", "ü": "u", "ş": "s", "ö": "o", "ç": "c", "â": "a", "î": "i", "û": "u" };
+const fold = (s) => String(s).replace(/[ığüşöçâîû]/g, (c) => FOLD[c]);
+const foldRe = (re) => new RegExp(fold(re.source), re.flags);
 const NEG_SUFFIX = /(m[ıiuü]yor|m[ae]d[ıi]|m[ae]y[ıi]p|m[ae]z|m[ae]m[ıi]|m[ae]yacak|m[ae]s[ıi]n|m[ae]k ist[ae]m)/;
 const NEG_WORD = /^(değil|değilim|değiliz|değildi|değildim|değilsin|değilsiniz|değildik|değilmiş|değildir)$/;
 const UP = /^(çok|aşırı|fazla|fazlasıyla|inanılmaz|acayip|müthiş|son|cidden|gerçekten|resmen|berbat|feci|deli|epey|bayağı|baya)$/;
@@ -108,13 +113,18 @@ const CLASS_STEMS = {
   öfke: /^(kız[gd]|sinir|öfke)/,
 };
 const CRISIS = /intihar|kendimi öldür|ölmek istiyorum|yaşamak istemiyorum|kendime zarar|hayatıma son|canıma kıy|bileklerimi kes|uyuyup uyanmasam|ölsem (de|keşke)|keşke ölsem/;
+const isCrisis = (t) => CRISIS_F.test(fold(trLow(t)));
 
 function trLow(s) { return String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase(); }
+// kural katmanı katlanmış metinle çalışır; model ise özgün metni görür
+const NEG_SUFFIX_F = foldRe(NEG_SUFFIX), NEG_WORD_F = foldRe(NEG_WORD), UP_F = foldRe(UP), DOWN_F = foldRe(DOWN), CRISIS_F = foldRe(CRISIS);
+const LEX_F = LEX.map(([n, re, fam]) => [n, foldRe(re), fam]);
+const CLASS_STEMS_F = Object.fromEntries(Object.entries(CLASS_STEMS).map(([k, re]) => [k, foldRe(re)]));
 
 function makeAnalyzer(predict) {
   // Zıtlık bağlaçlarıyla ("ama", "fakat"...) ayrılan parçaları ayrı ayrı analiz edip birleştir:
   // "güzel bir gün değildi ama akşam mutlu oldum" -> üzüntü + mutluluk
-  const CONTRAST = /\s*(?:[,;]\s*)?\b(?:ama|fakat|ancak|lakin|yine de|buna rağmen|öte yandan)\b\s*/i;
+  const CONTRAST = /\s*(?:[,;]\s*)?\b(?:ama|fakat|ancak|lakin|yine de|buna r[aâ]ğmen|buna ragmen|[öo]te yandan)\b\s*/i;
   return function analyze(text) {
     const parts = String(text).split(CONTRAST).map((x) => x.trim()).filter(Boolean);
     if (parts.length < 2) return analyzeOne(text);
@@ -129,31 +139,31 @@ function makeAnalyzer(predict) {
   };
   function analyzeOne(text, strict) {
     const low = trLow(text);
-    const clean = low.replace(/[^a-zçğıöşüâîû0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    const clean = fold(low.replace(/[^a-zçğıöşüâîû0-9\s]/g, " ").replace(/\s+/g, " ").trim());
     const toks = clean.split(" ").filter(Boolean);
-    if (CRISIS.test(clean)) return { crisis: true, items: [] };
+    if (CRISIS_F.test(clean)) return { crisis: true, items: [] };
 
     // cümleyi "ama/fakat/ancak" ile parçalara böl; son parça biraz daha ağır sayılır
     const found = new Map();
     const intensityAt = (idx) => {
       let w = 3;
-      for (let j = Math.max(0, idx - 2); j < idx; j++) { if (UP.test(toks[j])) w++; if (DOWN.test(toks[j])) w--; }
+      for (let j = Math.max(0, idx - 2); j < idx; j++) { if (UP_F.test(toks[j])) w++; if (DOWN_F.test(toks[j])) w--; }
       return Math.max(1, Math.min(5, w));
     };
     const negatedAt = (idx, stemLen) => {
       const t = toks[idx], rest = t.slice(stemLen);
-      if (NEG_SUFFIX.test(rest)) return true;
+      if (NEG_SUFFIX_F.test(rest)) return true;
       // "güzel bir gün değildi", "pek iyi bir hafta değil": olumsuzluk 3 kelimeye kadar sonra gelebilir (bağlaçta durur)
       for (let k = idx + 1; k <= Math.min(toks.length - 1, idx + 3); k++) {
-        if (/^(ama|fakat|ancak|ve|çünkü|ki|yine|rağmen)$/.test(toks[k])) break;
-        if (NEG_WORD.test(toks[k])) return true;
+        if (/^(ama|fakat|ancak|ve|cunku|ki|yine|ragmen)$/.test(toks[k])) break;
+        if (NEG_WORD_F.test(toks[k])) return true;
       }
       return false;
     };
     // token konumunu bul: kalıbın eşleştiği karakter konumundan hangi kelimede olduğunu çıkar
     const tokenIndexAt = (pos) => { let c = 0; for (let i = 0; i < toks.length; i++) { c += toks[i].length + 1; if (pos < c) return i; } return toks.length - 1; };
 
-    for (const [name, re, fam] of LEX) {
+    for (const [name, re, fam] of LEX_F) {
       // tüm eşleşmelere bak; olumsuzlanmamış ilkini al ("güzel değildi ama mutlu oldum")
       const gre = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
       let m = null, idx = 0;
@@ -177,9 +187,9 @@ function makeAnalyzer(predict) {
     // olumsuzlama düzeltmesi
     let negNote = false;
     const negated = new Set();
-    const stemHits = (cls) => toks.map((t, i) => { const m = CLASS_STEMS[cls].exec(t); return m ? !negatedAt(i, m[0].length) : null; }).filter((x) => x !== null);
+    const stemHits = (cls) => toks.map((t, i) => { const m = CLASS_STEMS_F[cls].exec(t); return m ? !negatedAt(i, m[0].length) : null; }).filter((x) => x !== null);
     toks.forEach((t, i) => {
-      for (const [cls, re] of Object.entries(CLASS_STEMS)) {
+      for (const [cls, re] of Object.entries(CLASS_STEMS_F)) {
         const m = re.exec(t);
         if (m && negatedAt(i, m[0].length) && !stemHits(cls).includes(true)) {
           negNote = true; negated.add(cls);
@@ -193,11 +203,11 @@ function makeAnalyzer(predict) {
     const S = Object.values(probs).reduce((a, b) => a + b, 0);
     for (const k in probs) probs[k] /= S;
 
-    const hasCue = toks.some((t) => Object.values(CLASS_STEMS).some((re) => re.test(t)) || /^(hisse|hiss|duygu|kendimi|moral|ruh)/.test(t));
+    const hasCue = toks.some((t) => Object.values(CLASS_STEMS_F).some((re) => re.test(t)) || /^(hisse|hiss|duygu|kendimi|moral|ruh)/.test(t));
     const famPresent = new Set([...found.values()].map((x) => x.fam));
     const emoFound = [...found.values()].some((x) => !["fiziksel", "etkinlik"].includes(x.fam));
     const ranked = Object.entries(probs).sort((a, b) => b[1] - a[1]);
-    const globalUp = toks.some((t) => UP.test(t)) ? 1 : 0, globalDown = toks.some((t) => DOWN.test(t)) ? 1 : 0;
+    const globalUp = toks.some((t) => UP_F.test(t)) ? 1 : 0, globalDown = toks.some((t) => DOWN_F.test(t)) ? 1 : 0;
     ranked.slice(0, 2).forEach(([cls, p], rank) => {
       const fam = cls === "tiksinme" || cls === "şaşırma" ? cls : cls;
       if (cls === "nötr" || !CLASS_ITEM[cls]) return; // model v2: nötr bir duygu değildir, listeye eklenmez
@@ -212,7 +222,7 @@ function makeAnalyzer(predict) {
       // TREMO'da "nötr" sınıfı yok; model "markete gittim" gibi olay anlatımlarına da yüksek mutluluk verir.
       // Metinde hiç duygu ipucu yoksa (sözlük, kök ya da "hissediyorum/kendimi" gibi) modelden çok yüksek güven iste.
       if (!emoFound && !hasCue && p < 0.9) return;
-      if (strict && !found.size && !toks.some((t) => Object.values(CLASS_STEMS).some((re) => re.test(t)))) return; // duygu sözcüğü olmayan parçada modele tek başına güvenme
+      if (strict && !found.size && !toks.some((t) => Object.values(CLASS_STEMS_F).some((re) => re.test(t)))) return; // duygu sözcüğü olmayan parçada modele tek başına güvenme
       const w = Math.max(1, Math.min(5, (p >= 0.9 ? 4 : p >= 0.65 ? 3 : 2) + globalUp - globalDown));
       found.set(CLASS_ITEM[cls], { n: CLASS_ITEM[cls], w, fam: cls, why: `model: %${Math.round(p * 100)} ${cls}`, model: true });
     });
@@ -269,5 +279,5 @@ function measureText(analyze, text) {
   return { crisis: false, items: picked.map((x) => x.n), mid: sc ? sc.mid : null, level: sc ? lvOf(sc.mid) : null };
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { DEF, LV, AVG, score, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, measureText };
+  module.exports = { DEF, LV, AVG, score, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, isCrisis, fold, measureText };
 }

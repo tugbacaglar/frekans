@@ -140,7 +140,7 @@ async function analyze(t){
 $("txt").addEventListener("focus",loadModel,{once:true});
 $("f").addEventListener("submit",e=>{
  e.preventDefault();const t=$("txt").value.trim();if(!t||busy)return;
- if(wc(t)<MINW&&!CRISIS.test(t.toLocaleLowerCase("tr"))){cntUp(true);const w=$("txt").closest(".tw");w.classList.remove("short");void w.offsetWidth;w.classList.add("short");$("txt").focus();return}
+ if(wc(t)<MINW&&!isCrisis(t)){cntUp(true);const w=$("txt").closest(".tw");w.classList.remove("short");void w.offsetWidth;w.classList.add("short");$("txt").focus();return}
  $("txt").closest(".tw").classList.remove("short");
  analyze(t);
 });

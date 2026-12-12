@@ -7,7 +7,7 @@ function drawLetters(){
 }
 // Mektup yalnızca olumlu/şefkatli ise mühürlenir; tonu kendi modelimizle ölçeriz
 async function letterTone(t){const A=await loadModel(),r=A(t);if(r.crisis)return{crisis:true};
- const it=r.items.map(x=>{const e=find(x.n);return e?{n:x.n,a:e.a,b:e.b,w:x.w}:null}).filter(Boolean);const sc=it.length?score(it):null;const kind=CARE.test(t.toLocaleLowerCase("tr"))||it.some(x=>x.a>=200);return{mid:sc?sc.mid:null,kind}}
+ const it=r.items.map(x=>{const e=find(x.n);return e?{n:x.n,a:e.a,b:e.b,w:x.w}:null}).filter(Boolean);const sc=it.length?score(it):null;const kind=foldRe(CARE).test(fold(trLow(t)))||it.some(x=>x.a>=200);return{mid:sc?sc.mid:null,kind}}
 const CARE=/geçecek|geçer|inanıyorum|güçlüsün|güçlü|iyi davran|kendine (iyi|şefkat|zaman)|seviyorum|sevgi|yanındayım|yalnız değilsin|umut|başaracaksın|başardın|üstesinden|gurur|hak ediyorsun|iyi olacak|düzelecek|nefes al|sarıl|değerlisin|yeterlisin|merak etme|her şey yoluna/;
 $("mSave").addEventListener("click",async()=>{
  const t=$("mTxt").value.trim(),b=$("mSave"),msg=$("mMsg");msg.classList.remove("bad");

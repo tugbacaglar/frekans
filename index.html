@@ -1037,7 +1037,7 @@ function commentFor(items) {
 
 let analyzer=null,modelP=null;
 // Daha güvenilir sonuç için en az MINW karakterlik ayrıntı iste
-const MINW=25,wc=t=>t.replace(/\s+/g," ").trim().length;
+const MINW=18,wc=t=>t.replace(/\s+/g," ").trim().length;
 function cntUp(force){const t=$("txt").value,n=wc(t),c=$("cnt");cntUp.v=t;
  if(!n&&!force){c.className="cnt";c.innerHTML='<span class="cb"><i style="width:0"></i></span>En az '+MINW+' karakter yaz: ne hissediyorsun, neden, bedenin nasıl?';return}
  const ok=n>=MINW;c.className="cnt"+(ok?" ok":force?" warn":"");

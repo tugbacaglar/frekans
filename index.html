@@ -182,6 +182,21 @@ nav a.on{background:#ffffff22;color:#fff}
 .hero.day .cta{background:#ffffffc4}.hero.day .cta .ct{color:#0e2440}
 @media(max-width:560px){.cta{padding:12px}#saveTop{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.cta .ct i,#saveTop{animation:none}}
+.mean{margin-top:26px;max-width:820px;background:#ffffff12;border:1px solid #ffffff24;border-radius:22px;padding:22px 24px}
+.mean h3{font-size:21px;margin-bottom:10px}.mean h3 span{color:var(--pink);margin-left:6px}
+.mean p{margin:0 0 10px;color:#f6e3ee;line-height:1.6}.mean b{color:#fff}
+.mean small{display:block;margin-top:12px;font-size:13px;color:#d9b9cb}.mean small a{color:var(--pink);font-weight:700;white-space:nowrap}
+.hero.day .mean{background:#ffffffc4;border-color:#ffffff}.hero.day .mean p{color:#1f3550}.hero.day .mean b,.hero.day .mean h3{color:#0e2440}.hero.day .mean small{color:#3c5675}
+.rehber{margin-top:34px}.rehber h3{font-size:24px}
+#rehberL{display:grid;gap:8px;margin-top:14px}
+.gl{background:var(--alt);border-radius:16px;padding:0 18px;border:2px solid transparent}
+.gl.me{border-color:var(--pink)}
+.gl summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:86px 130px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary em{font-style:normal;color:var(--pink);font-weight:700;font-variant-numeric:tabular-nums}
+.gl summary span{color:var(--mute);font-size:15px}
+.gl p{margin:0 0 10px;font-size:15px}.gl[open] summary span{display:none}.gl p{max-width:80ch}.gl[open]{padding-bottom:8px}
+@media(max-width:640px){.gl summary{grid-template-columns:76px minmax(0,1fr)}.gl summary span{grid-column:1/-1}.mean{padding:18px}}
 </style>
 <header class="hero" id="olc" data-view="olc">
  <canvas id="wx" aria-hidden="true"></canvas>
@@ -206,6 +221,7 @@ nav a.on{background:#ffffff22;color:#fff}
     <div class="you" id="you" style="opacity:0">sen</div>
    </div>
   </div>
+  <div class="mean" id="mean" hidden></div>
   <div class="say" id="say" hidden></div>
   <div class="letter" id="letter" hidden></div>
   <a class="nudge" id="nudge" href="#mektup" hidden>Şu an iyi bir yerdesin. Zor bir günde okuman için kendine bir mektup bırak →</a>
@@ -633,6 +649,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <div class="m"><h3>3. Skalanın kaynağı ve sınırları</h3><p>Seviye adları ve sınırları David R. Hawkins'in <i>Power vs. Force</i> kitabındaki bilinç haritasından alınmıştır.<sup><a href="#r10">10</a></sup> Hawkins bu değerleri kas testi (uygulamalı kinesiyoloji) ile belirlediğini söyler; bu yöntem bilimsel olarak doğrulanmamıştır ve sayılar fiziksel bir frekansı (Hz) ölçmez.</p><p>Bu yüzden indeksi sıralı bir duygu haritası olarak kullanıyoruz: korkunun kabulden, kabulün huzurdan “aşağıda” olduğunu söyleyen sezgisel bir sıra. Önerilerin etkileri ise skala değil, aşağıdaki hakemli çalışmalar tarafından destekleniyor.</p></div>
    <div class="m"><h3>4. Bu site ne değildir?</h3><p>Bir tanı aracı değildir ve psikolojik ya da tıbbi bir değerlendirmenin yerini tutmaz. Uzun süredir kendini kötü hissediyorsan bir uzmana danışmak en etkili adımdır. Acil bir durumda 112'yi ara.</p><p>Gizlilik: Kayıtların ve mektupların sadece senin tarayıcında tutulur. Yazdığın metin de tarayıcında analiz edilir ve saklanmaz. Konuşarak yazmayı kullanırsan sesin, metne çevrilmek üzere tarayıcının konuşma tanıma hizmetine (Chrome’da Google, Safari’de Apple) gider; bu sitede saklanmaz. Tek istisna: “Sonuç yanlış mı?” bölümünden kendi isteğinle gönderdiğin cümle, modeli geliştirmek için anonim olarak kaydedilir. Topluluk ortalamasına katılırsan yalnızca sonuç sayısı, saati ve ülke bilgisi anonim olarak kaydedilir.</p></div>
   </div>
+  <div class="rehber" id="rehber"><h3>Seviyeler rehberi</h3><p class="hint">Skaladaki her seviyenin ne anlama geldiği. Ayrıntıları görmek için bir seviyeye dokun.</p><div id="rehberL"></div></div>
   <details class="lib">
    <summary>Duygu kütüphanesi ve değer aralıkları</summary>
    <p class="hint">Bir maddeye tıklayarak ölçümüne elle ekleyebilirsin. Listede olmayan bir duygu için kendi maddeni ekleyebilirsin.</p>
@@ -764,6 +781,29 @@ const save=()=>store(K,data);
 const all=()=>data.flatMap(g=>g.items);
 const find=n=>all().find(i=>i.n===n);
 const MAX=800,pct=v=>Math.min(100,Math.max(0,v/MAX*100));
+const LVT={
+"Utanç":["Şu an kendini küçük, yetersiz ya da “yanlış” hissediyor olabilirsin. Utanç, yaptığın bir şeyden çok kim olduğuna dair bir yargı gibi hissettirir; bu yüzden en ağır duygulardan biridir.","Bu hâlde insan saklanmak, görünmez olmak ister; yüz ısınır, göz teması zorlaşır, zihin kendini eleştiren cümleler kurar. Utanç en çok yalnızlıkta büyür, paylaşıldığında gücü azalır.","Güvendiğin biri yanında olsaydı sana ne söylerdi, onu kendine yaz ve bir kez sesli oku. Bu his uzun süredir seninleyse bir uzmanla konuşmak gerçekten iyi gelir."],
+"Suçluluk":["Bir şeyi yanlış yaptığını ya da birini incittiğini düşünüyor olabilirsin. Suçluluk acı verir ama değerlerinin hâlâ yerinde olduğunu da gösterir.","Zihin aynı sahneyi tekrar tekrar oynatır; uyumak ve odaklanmak zorlaşabilir. Kısa süreli suçluluk insanı onarmaya iter, uzadığında ise kendini cezalandırmaya dönüşür.","Onarılabilecek tek bir adım var mı, bak: bir özür, bir mesaj ya da sadece “bundan ders aldım” demek. Sonra aynı affı kendine de tanı."],
+"İlgisizlik":["Şu an hiçbir şey pek önemli gelmiyor; bir boşluk ya da donukluk hissi baskın olabilir. Bu hâl çoğu zaman uzun süre zorlanmanın, yorgunluğun ya da umutsuzluğun ardından gelir.","Motivasyon ve enerji düşer, keyif veren şeyler bile tat vermez. Beyin, harcadığı enerjiyi kısarak kendini korumaya çalışıyor gibidir; bu yüzden büyük adımlar imkânsız görünür.","Büyük kararlar değil, çok küçük bir hareket: ayağa kalk, pencereyi aç ya da sevdiğin bir şarkıyı aç. Bu his iki haftadan uzun sürüyorsa bir uzmana danışmanı öneririz."],
+"Keder":["Şu an kayıp, hayal kırıklığı ya da yorgunluk ağır basıyor gibi. Keder, değer verdiğin bir şeyin eksikliğini hissettiğinde ortaya çıkar.","Bu durumda dikkat daralır, enerji düşer ve geleceği olduğundan daha karanlık görmek kolaylaşır. Bu senin bir kusurun değil; beynin seni korumaya çalışıyor. Duygular kalıcı değildir, saatler içinde bile değişebilir.","Tek bir küçük şey yap: bir bardak su iç, birine yaz ya da beş dakika dışarı çık. Küçük adımlar, ağır günlerde en gerçekçi olanlardır."],
+"Korku":["Şu an kaygı, endişe ya da bir şeylerin kötü gideceği hissi ön planda. Korku, önemsediğin bir şeyin tehlikede olduğunu düşündüğünde ortaya çıkar.","Beden alarm moduna geçer: nefes sığlaşır, kaslar gerilir, zihin olası kötü senaryoları tarar. Bu tepki kısa vadede koruyucudur, ama uzadığında yorar ve dikkati daraltır.","Dört saniye nefes al, altı saniyede ver; bunu birkaç kez tekrarla. Uzun nefes vermek sinir sistemine “güvendesin” mesajı verir. Nefes sayfasında birlikte yapabiliriz."],
+"İstek":["Şu an bir şeye güçlü bir şekilde ihtiyaç duyuyor ya da bir şeyi elde etmek istiyorsun; içinde bir huzursuzluk, bir eksiklik hissi var. İstek harekete geçirir, ama tatmin olmadıkça rahat bırakmaz.","Ödül sistemi etkindir: zihin istenen şeye kilitlenir, diğer her şey arka plana düşer. Bu yüzden kısa vadeli dürtüler uzun vadeli hedeflerin önüne geçebilir.","Bu isteğin altındaki asıl ihtiyacı adlandır: yakınlık mı, güven mi, dinlenme mi? İhtiyacı bilmek, onu daha sağlıklı yollarla karşılamayı kolaylaştırır."],
+"Öfke":["Şu an bir haksızlığa uğradığını, engellendiğini ya da sınırlarının aşıldığını hissediyor olabilirsin. Öfke, bir şeyin değişmesi gerektiğini söyleyen güçlü bir sinyaldir.","Kalp hızlanır, kaslar gerilir, enerji yükselir; düşünceler hızlanır ama esneklik azalır. Bu yüzden öfkeliyken verilen kararlar sonradan farklı görünebilir.","Tepki vermeden önce biraz zaman kazan: kısa bir yürüyüş, birkaç derin nefes ya da yazıp göndermemek. Öfken haklıysa, sakinleştiğinde de haklı olacak; o zaman çok daha etkili konuşursun."],
+"Gurur":["Şu an kendinle ilgili güçlü bir değer hissi var; bir başarı, bir duruş ya da bir kimlik önemli geliyor. Bu his başkalarının onayına ve kıyaslamaya bağlı olduğunda kırılgan olabilir.","Bu enerji motive eder, ama eleştiri ya da kıyas karşısında savunmaya geçmeyi de kolaylaştırır. Koşullara bağlı bir değer duygusu, koşullar değiştikçe dalgalanır.","Başarını takdir et ve kendine sor: bunu kimse görmese de değerli bulur muydum? İçten gelen bu değer, Cesaret seviyesine geçişin anahtarıdır."],
+"Cesaret":["Şu an zorluklarla yüzleşmeye, sorumluluk almaya hazır hissediyorsun. Hawkins'in modelinde 200, kişinin olaylara yalnızca tepki vermekten çıkıp onları şekillendirmeye başladığı eşik olarak görülür.","Kaygı hâlâ olabilir, ama seni durdurmuyor; yeni şeyler denemeye ve hata yapmayı göze almaya açıksın. Öğrenmenin ve değişimin başladığı yer burası.","Bir süredir ertelediğin küçük bir şeyi bugün başlat. Cesaret, tekrarlandıkça güçlenen bir kas gibidir."],
+"Tarafsızlık":["Şu an dengeli, sakin ve görece rahat bir yerdesin; olaylar seni kolay kolay savurmuyor. “Olursa olur, olmazsa da idare ederim” esnekliği bu seviyenin özelliğidir.","Stres düşük olduğunda zihin daha net düşünür ve farklı seçenekleri tartmak kolaylaşır. Bu, iyi kararlar vermek için elverişli bir an.","Bu sakinliği bir şeye yatırmak için iyi bir zaman: bir plan yap, yeni bir şey öğren ya da birine yardım et."],
+"İsteklilik":["Şu an hevesli, açık ve harekete geçmeye hazır hissediyorsun. Yeni şeylere “evet” demek, işini iyi yapmak istemek bu seviyenin işaretleridir.","Olumlu duygular dikkat alanını genişletir: daha çok fırsat görür, daha yaratıcı düşünürsün. Bu enerji, yeni bir alışkanlık kazanmak için en verimli zamanlardan biri.","Bu enerjiyi 21 günlük programdaki bir adıma ya da uzun süredir yapmak istediğin bir şeye aktar."],
+"Kabul":["Şu an hayatı olduğu gibi görebiliyor, kontrol edemediğin şeylerle barışık durabiliyorsun. Kabul vazgeçmek değildir; neyin değiştirilebileceğini netçe görmektir.","Direnç azaldığında zihin gereksiz yükten kurtulur; duygu düzenleme araştırmaları kabullenmenin stresi azalttığını gösteriyor. Kendine ve başkalarına karşı daha anlayışlı olursun.","Seni zorlayan bir durumu düşün ve kendine sor: bunun hangi kısmı benim elimde? Yalnızca o kısma odaklan."],
+"Akıl":["Şu an net, meraklı ve anlamaya odaklı bir zihin hâlindesin. Olaylara duygulardan çok mantıkla ve merakla yaklaşıyorsun.","Plan yapma ve problem çözmeyle ilgili beyin bölgelerinin en rahat çalıştığı durumlardan biri bu; öğrenmek ve karmaşık işleri çözmek kolaylaşır.","Zor bir problemi ya da öğrenmek istediğin bir konuyu bu ana sakla. Bilim sayfasında bu hâlin beyindeki karşılığını okuyabilirsin."],
+"Sevgi":["Şu an bağ kurma, şefkat ve minnet ön planda. Bu seviyedeki sevgi yalnızca romantik değildir; insanlara ve hayata karşı genel bir sıcaklıktır.","Bu tür olumlu duygular dikkat alanını genişletir: daha çok fırsat fark eder, insanlara daha kolay yaklaşırsın. Fredrickson'a göre bu anlar zamanla kalıcı kaynaklara dönüşür.","Bu hissi kime borçlu olduğunu düşün ve ona söyle. Ya da zor bir gün için kendine bir mektup bırak."],
+"Neşe":["Şu an içten gelen bir sevinç ve hafiflik var; küçük şeyler bile keyif veriyor. Neşe, paylaşıldıkça çoğalan bir duygudur.","Bedende hafiflik ve enerji olur; olumlu duygular stresin bedendeki etkilerinden toparlanmayı hızlandırır. Bu anlar psikolojik dayanıklılığı besler.","Bu anı fark et ve birkaç saniye tadını çıkar; olumlu anları bilinçli olarak yaşamak etkilerini uzatır. Zor bir gün için kendine bir mektup da bırakabilirsin."],
+"Huzur":["Şu an derin bir sakinlik ve iç dinginlik içindesin; bir şeylere yetişme ya da bir şeyi değiştirme telaşı yok. Bu hâl meditasyonla ya da doğada geçirilen zamanla sık ilişkilendirilir.","Sinir sistemi dinlenme moduna geçer: nefes yavaşlar, kalp ritmi düzenlenir, kaslar gevşer. Bu hâl bedenin toparlanması için de elverişlidir.","Bu hissi neyin getirdiğini not et: bir yer, bir insan, bir alışkanlık. Zor bir günde aynı yola geri dönebilirsin."],
+"Aydınlanma":["Bu, skalanın en üstü: kendinden büyük bir şeyle bütünlük, derin bir anlam ve hayranlık duygusu. Gündelik hayatta nadir yaşanır ve genelde kısa sürer.","Hayranlık duygusu üzerine yapılan araştırmalar, bu tür anların kişinin kendine odaklanmasını azalttığını ve insanları daha cömert, daha bağlı hissettirdiğini gösteriyor.","Bu anı yaşadığın yeri ve hissi kısaca yaz. Böyle anlar, zor günlerde tutunabileceğin değerli birer çapa olur."]};
+const lvRange=name=>{const i=LV.findIndex(l=>l[1]===name);return LV[i][0]+(LV[i+1]?"–"+(LV[i+1][0]-1):"+")};
+function meanUI(r){const m=$("mean");if(!r){m.hidden=true;return}const name=lvOf(r.mid),[d,z,n]=LVT[name];
+ m.hidden=false;m.innerHTML=`<h3>Bu ne demek? <span>${r.mid} · ${esc(name)}</span></h3><p>${esc(d)}</p><p><b>Zihninde ve bedeninde:</b> ${esc(z)}</p><p><b>Şimdi:</b> ${esc(n)}</p><small>Bu sayı fiziksel bir frekans değil; yazdığın duyguların yoğunluğuna göre hesaplanan bir indeks ve yalnızca şu anı anlatır. <a href="#yontem" data-goto="rehber">Tüm seviyeleri gör →</a></small>`}
+function guideUI(){const me=cur?lvOf(cur.mid):null;$("rehberL").innerHTML=[...LV].reverse().map(([v,name])=>{const[d,z,n]=LVT[name];return`<details class="gl${name===me?" me":""}"${name===me?" open":""}><summary><em>${lvRange(name)}</em><b>${esc(name)}${name===me?" · şu an sen":""}</b><span>${esc(d.split(/(?<=[.!?])\s/)[0])}</span></summary><p>${esc(d)}</p><p><b>Zihninde ve bedeninde:</b> ${esc(z)}</p><p><b>Şimdi:</b> ${esc(n)}</p></details>`}).join("")}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-goto]");if(!a)return;setTimeout(()=>{const t=$(a.dataset.goto);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},120)});
 const lvOf=v=>(LV.filter(l=>l[0]<=v).pop()||LV[0])[1];
 
 {const s=$("spec");[0,200,400,600,800].forEach(v=>{const t=document.createElement("span");t.className="tick";t.style.left=pct(v)+"%";t.textContent=v;if(v===0)t.style.transform="none";if(v===800)t.style.transform="translateX(-100%)";s.appendChild(t)});$("avg").style.left=pct(AVG)+"%"}
@@ -785,7 +825,7 @@ function calc(){
  const it=[...picked.values()],r=score(it);cur=r;
  const band=$("band"),pin=$("pin"),you=$("you");
  $("saveBtn").disabled=!r;$("cta").hidden=!r;$("cta").classList.remove("done");$("ctaT").textContent="Son adım: ölçümün henüz kaydedilmedi";rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet →";$("saveHer").textContent="Ölçümümü topluluğa ekle";
- if(!r){$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
+ if(!r){meanUI(null);guideUI();$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
  countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);
  $("rng").textContent=`Tahmini aralık ${r.lo}–${r.hi} · ${it.length} duygunun yoğunluğa göre ortalaması`;
@@ -796,7 +836,7 @@ function calc(){
  band.style.opacity=pin.style.opacity=you.style.opacity=1;
  band.style.left=pct(r.lo)+"%";band.style.width=Math.max(1.5,pct(r.hi)-pct(r.lo))+"%";
  pin.style.left=you.style.left=pct(r.mid)+"%";
- ladder(r.mid);recs(r);auraUI();letterCheck();if(typeof sndUI==="function"){sndUI();drawHerkes()}
+ ladder(r.mid);recs(r);meanUI(r);guideUI();auraUI();letterCheck();if(typeof sndUI==="function"){sndUI();drawHerkes()}
 }
 function ladder(v){
  const me=v==null?null:lvOf(v),av=lvOf(AVG);

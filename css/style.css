@@ -429,4 +429,4 @@ footer{padding:44px 0!important}
 body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
 
 /* listeyle Keşfet arasındaki boşluk biraz daha az */
-.input{padding-bottom:40px}
+.input{padding-bottom:24px}

@@ -24,7 +24,8 @@ $("mList").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if
 function letterCheck(){
  const box=$("letter"),nudge=$("nudge");
  nudge.hidden=!(cur&&cur.mid>=300);
- if(!cur||cur.mid>=AVG||!letters.length){if(!cur)box.hidden=true;return}
+ // mektup yalnızca ortalamanın altındaki bir ölçümde görünür; yeni ölçüm yüksekse açık kalan mektup kapanır
+ if(!cur||cur.mid>=AVG||!letters.length){box.hidden=true;shownFor=null;return}
  const key=[...picked.keys()].join("|");if(shownFor===key)return;shownFor=key;
  const pool=letters.filter(l=>!l.opened);const l=(pool.length?pool:letters)[Math.floor(Math.random()*(pool.length?pool:letters).length)];
  box.hidden=false;

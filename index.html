@@ -154,7 +154,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
     <div class="lvl" id="lvl">Henüz ölçüm yok</div>
     <div class="rng" id="rng">Aşağıya nasıl hissettiğini yaz</div>
     <div class="cmp" id="cmp" hidden></div>
-    <div class="snd"><button id="sndBtn" aria-pressed="false" disabled>♪ Frekansını dinle</button><span id="sndTxt">Ölçümünün sese çevrilmiş hali. Kulaklıkla daha iyi.</span></div>
+    <div class="snd"><button class="go" id="saveTop" hidden>Ölçümümü kaydet</button><button id="sndBtn" aria-pressed="false" disabled>♪ Frekansını dinle</button><span id="sndTxt">Ölçümünün sese çevrilmiş hali. Kulaklıkla daha iyi.</span></div>
    </div>
    <div class="spec" id="spec" aria-hidden="true">
     <div class="bar"></div>
@@ -289,6 +289,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <p class="lead">Hawkins'in teorik ortalaması yerine gerçek insanlarla kıyasla: son 24 saatte ölçüm kaydeden herkesin anonim ortalaması.</p>
    <div style="margin-top:26px"><div class="hbig" id="hNum">–</div><div class="hsub" id="hSub">Topluluk verisi yükleniyor…</div></div>
    <div class="hvs" id="hVs"></div>
+   <div class="acts" style="margin-top:18px"><button class="go" id="saveHer" disabled>Ölçümümü topluluğa ekle</button></div>
    <p class="hnote">Paylaşılan tek şey ölçüm sonucu (sayı), saati ve ülke bilgisi. Yazdığın metin, hislerinin adları ve mektupların asla paylaşılmaz. Katılmak istemezsen Günlük bölümündeki kutucuğu kaldırman yeterli.</p>
   </div>
   <div>
@@ -662,7 +663,7 @@ function render(){
 function calc(){
  const it=[...picked.values()],r=score(it);cur=r;
  const band=$("band"),pin=$("pin"),you=$("you");
- $("saveBtn").disabled=!r;
+ $("saveBtn").disabled=!r;$("saveTop").hidden=!r;$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet";$("saveHer").textContent="Ölçümümü topluluğa ekle";
  if(!r){$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
  countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);
@@ -797,6 +798,7 @@ $("saveBtn").addEventListener("click",()=>{
  logs.push({t:Date.now(),mid:cur.mid,lo:cur.lo,hi:cur.hi,items:[...picked.keys()]});store(KL,logs);drawLog();pushPulse(cur);
  $("saveBtn").textContent="Kaydedildi ✓";setTimeout(()=>$("saveBtn").textContent="Şu anki ölçümü kaydet",4500);
 });
+["saveTop","saveHer"].forEach(id=>$(id).addEventListener("click",()=>{if($("saveBtn").disabled)return;$("shareCk").checked=true;$("saveBtn").click();$(id).textContent="Kaydedildi ✓";}));
 $("log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){logs=logs.filter(x=>x.t!==+b.dataset.del);store(KL,logs);drawLog()}});
 $("exp").addEventListener("click",async()=>{
  const t=JSON.stringify(logs);$("ioTxt").value=t;
@@ -1109,13 +1111,14 @@ function drawHerkes(){
  $("hours").innerHTML=hrs.map((x,i)=>`<i class="${i===hn?"on":""}" style="height:${x.n?Math.max(4,(+x.m)/700*100):2}%" title="${String(i).padStart(2,"0")}:00 · ${x.n?(+x.m)+" ("+(+x.n)+" ölçüm)":"veri yok"}"></i>`).join("");
 }
 async function loadPulse(){try{const r=await fetch("/api/pulse",{cache:"no-store"});if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}}
+const setSave=t=>["saveBtn","saveTop","saveHer"].forEach(id=>{const b=$(id);if(b)b.textContent=t});
 async function pushPulse(c){
  if(!$("shareCk").checked)return;
  const msg=t=>{$("hSub").textContent=t};
  try{const r=await fetch("/api/pulse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:anonId,mid:c.mid})});
-  if(r.ok){PS=await r.json();drawHerkes();$("saveBtn").textContent="Kaydedildi ✓ · topluluğa eklendi"}
-  else{let j={};try{j=await r.json()}catch(x){}$("saveBtn").textContent="Kaydedildi ✓ · topluluğa eklenemedi ("+r.status+")";console.warn("pulse",r.status,j)}
- }catch(e){$("saveBtn").textContent="Kaydedildi ✓ · topluluğa bağlanılamadı";console.warn(e)}
+  if(r.ok){PS=await r.json();drawHerkes();setSave("Kaydedildi ✓ · topluluğa eklendi")}
+  else{let j={};try{j=await r.json()}catch(x){}setSave("Kaydedildi ✓ · topluluğa eklenemedi ("+r.status+")");console.warn("pulse",r.status,j)}
+ }catch(e){setSave("Kaydedildi ✓ · topluluğa bağlanılamadı");console.warn(e)}
 }
 try{const v=localStorage.getItem("frekans-share");if(v==="0")$("shareCk").checked=false}catch(e){}
 $("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-share",$("shareCk").checked?"1":"0")}catch(e){}});

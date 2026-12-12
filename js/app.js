@@ -61,6 +61,7 @@ function calc(){
  const it=[...picked.values()],r=score(it);cur=r;
  const band=$("band"),pin=$("pin"),you=$("you");
  $("saveBtn").disabled=!r;$("cta").hidden=!r;$("cta").classList.remove("done");$("ctaT").textContent="Henüz kaydedilmedi";rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet →";$("saveHer").textContent="Ölçümümü topluluğa ekle";
+ $("olc").classList.toggle("fresh",!r);
  if(!r){meanUI(null);guideUI();$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
  countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);
@@ -230,3 +231,6 @@ function bStep(){
 function bStop(msg){clearTimeout(bTimer);bTimer=null;$("orbI").style.transitionDuration="1s";$("orbI").style.transform="scale(.55)";$("orbT").innerHTML=`${msg||"Başlamaya hazır"}<small>5:00</small>`;$("bStart").disabled=false;$("bStop").disabled=true}
 $("bStart").addEventListener("click",()=>{bEnd=Date.now()+300000;bi=0;$("bStart").disabled=true;$("bStop").disabled=false;bStep()});
 $("bStop").addEventListener("click",()=>bStop());
+
+// "Bugün nasıl hissediyorsun?" kutusu: dokununca yazı alanına götür ve klavyeyi aç (iOS'ta odak, dokunuşun içinde verilmeli)
+$("start").addEventListener("click",()=>{const t=$("txt");t.focus({preventScroll:true});requestAnimationFrame(()=>t.closest(".tw").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"}))});

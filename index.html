@@ -108,8 +108,10 @@ nav a:hover{background:#ffffff1a;color:#fff}
 nav a.on{background:#ffffff22;color:#fff}
 .mnu{display:none;flex:none;min-height:44px;padding:0 14px;background:#ffffff17;color:#fff;margin-left:auto;font-weight:700;gap:8px;align-items:center}
 @media(max-width:900px){nav .wrap{flex-wrap:wrap;gap:6px;padding-block:8px}.mnu{display:inline-flex}.thm{position:static;margin-left:0}
- nav .scroll{display:none;width:100%;margin:4px 0 6px;flex-wrap:wrap;gap:6px;order:3}nav.open .scroll{display:flex}
- nav .scroll a{background:#ffffff10;flex:1 1 calc(50% - 6px);text-align:center;padding:10px 12px}}
+ nav .scroll{display:none;width:100%;margin:6px 0 8px;flex-direction:column;gap:0;order:3;border-top:1px solid #ffffff1f}nav.open .scroll{display:flex}
+ nav .scroll a{border-radius:0;padding:14px 6px;font-size:17px;border-bottom:1px solid #ffffff14;display:flex;justify-content:space-between;align-items:center}
+ nav .scroll a::after{content:"›";color:#ffffff66;font-size:20px}
+ nav .scroll a.on{background:none;color:var(--pink)}nav .scroll a.on::after{color:var(--pink)}}
 </style>
 <nav>
  <div class="wrap">

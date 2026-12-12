@@ -7,3 +7,5 @@ function rbUpdate(r){const bar=$("rbar");
 // Çubuk, büyük sonuç ve "Ölçümümü kaydet" düğmesi ekranda tam görünmüyorsa çıkar
 {const io=new IntersectionObserver(es=>{const e=es[0];heroVis=e.isIntersecting&&e.intersectionRatio>=.99&&!$("olc").classList.contains("vh");$("rbar").classList.toggle("show",!heroVis&&!!cur)},{threshold:[0,.99,1],rootMargin:"-64px 0px 0px 0px"});
  io.observe($("cta"));}
+// çubuk açıkken sayfanın altına boşluk bırak (alt bilgiyi örtmesin)
+new MutationObserver(()=>document.body.classList.toggle("rbon",$("rbar").classList.contains("show"))).observe($("rbar"),{attributes:true,attributeFilter:["class"]});

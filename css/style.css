@@ -423,3 +423,7 @@ footer p{margin:8px 0 0}
  .hero.nores .dial{margin-top:22px}
  .hero.nores .big{display:none}
 }
+
+/* alt bilgi dikeyde ortalı; alttaki büyük boşluk yalnızca sonuç çubuğu açıkken (çubuk yazıyı örtmesin diye) */
+footer{padding:44px 0!important}
+body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}

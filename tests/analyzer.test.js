@@ -15,6 +15,7 @@ for (const [group, cases] of Object.entries(groups)) {
         if (c.crisis) return assert.ok(r.crisis, `kriz mesajı çıkmalıydı, çıkan: ${show}`);
         assert.ok(!r.crisis, `kriz olarak algılanmamalıydı`);
         if (c.empty) return assert.deepEqual(r.items, [], `duygu çıkmamalıydı, çıkan: ${show}`);
+        if (c.only) return assert.deepEqual(r.items, c.only, `yalnızca ${c.only.join(", ")} çıkmalıydı, çıkan: ${show}`);
         for (const n of c.has || []) assert.ok(r.items.includes(n), `"${n}" bulunmalıydı, çıkan: ${show}`);
         for (const n of c.not || []) assert.ok(!r.items.includes(n), `"${n}" bulunmamalıydı, çıkan: ${show}`);
         if (c.range) assert.ok(r.mid >= c.range[0] && r.mid <= c.range[1], `indeks ${c.range[0]}–${c.range[1]} arasında olmalıydı, çıkan: ${show}`);

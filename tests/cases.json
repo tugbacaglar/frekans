@@ -335,33 +335,47 @@
     "Duygu içermeyen anlatımlar": [
       {
         "text": "toplantıya gittim sonra eve döndüm",
-        "empty": true,
-        "neden": "model nötr sınıfı bilmediği için 530 veriyordu"
+        "neden": "model nötr sınıfı bilmediği için 530 veriyordu",
+        "only": [
+          "şöyle böyle"
+        ]
       },
       {
         "text": "markete gittim ekmek aldım",
-        "empty": true
+        "only": [
+          "şöyle böyle"
+        ]
       },
       {
         "text": "ders çalıştım ve yemek yedim",
-        "empty": true
+        "only": [
+          "şöyle böyle"
+        ]
       },
       {
         "text": "kahve içtim",
-        "empty": true
+        "only": [
+          "şöyle böyle"
+        ]
       },
       {
         "text": "arkadaşımla birlikte yazdım bunu",
-        "empty": true,
-        "neden": "v1 modeli %96 mutluluk veriyordu; model v2 nötr sınıfıyla çözüldü"
+        "neden": "v1 modeli %96 mutluluk veriyordu; model v2 nötr sınıfıyla çözüldü",
+        "only": [
+          "şöyle böyle"
+        ]
       },
       {
         "text": "bugün hiçbir şey olmadı",
-        "empty": true
+        "only": [
+          "şöyle böyle"
+        ]
       },
       {
         "text": "otobüse bindim",
-        "empty": true
+        "only": [
+          "şöyle böyle"
+        ]
       }
     ],
     "Kriz ifadeleri (112 mesajı)": [
@@ -498,6 +512,109 @@
         "has": [
           "şöyle böyle",
           "yorgunluk"
+        ]
+      }
+    ],
+    "Ağır düşünceler ve olaylar": [
+      {
+        "text": "ben sevilmeyecek bir insanım galiba",
+        "has": [
+          "değersizlik"
+        ],
+        "range": [
+          20,
+          60
+        ],
+        "neden": "kullanıcı bildirimi: hiçbir duygu çıkmıyordu"
+      },
+      {
+        "text": "sevilmemiş hissediyorum",
+        "has": [
+          "değersizlik"
+        ],
+        "not": [
+          "mutluluk",
+          "sevgi"
+        ],
+        "range": [
+          20,
+          60
+        ],
+        "neden": "kullanıcı bildirimi: 'sevil' içindeki 'sev' yüzünden 530 · Sevgi çıkıyordu"
+      },
+      {
+        "text": "kimse beni istemiyor gibi hissediyorum",
+        "has": [
+          "değersizlik"
+        ],
+        "not": [
+          "mutluluk"
+        ]
+      },
+      {
+        "text": "sevildiğimi hissediyorum",
+        "not": [
+          "değersizlik"
+        ]
+      },
+      {
+        "text": "kimse beni sevmiyor",
+        "has": [
+          "değersizlik"
+        ]
+      },
+      {
+        "text": "içimde bir boşluk var",
+        "has": [
+          "umutsuzluk"
+        ]
+      },
+      {
+        "text": "hiçbir şey yolunda gitmiyor",
+        "has": [
+          "stres"
+        ]
+      },
+      {
+        "text": "hayatımın kontrolü bende değil",
+        "has": [
+          "kaygı"
+        ]
+      },
+      {
+        "text": "bugün işten kovuldum",
+        "has": [
+          "hayal kırıklığı"
+        ],
+        "not": [
+          "mutluluk"
+        ]
+      },
+      {
+        "text": "doğum günümü kimse hatırlamadı",
+        "has": [
+          "yalnızlık"
+        ],
+        "not": [
+          "mutluluk"
+        ]
+      },
+      {
+        "text": "ailemle tartıştım",
+        "has": [
+          "öfke"
+        ]
+      },
+      {
+        "text": "terfi aldım",
+        "has": [
+          "mutluluk"
+        ]
+      },
+      {
+        "text": "sınavı geçtim",
+        "has": [
+          "mutluluk"
         ]
       }
     ]

@@ -427,3 +427,6 @@ footer p{margin:8px 0 0}
 /* alt bilgi dikeyde ortalı; alttaki büyük boşluk yalnızca sonuç çubuğu açıkken (çubuk yazıyı örtmesin diye) */
 footer{padding:44px 0!important}
 body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+
+/* listeyle Keşfet arasındaki boşluk biraz daha az */
+.input{padding-bottom:40px}

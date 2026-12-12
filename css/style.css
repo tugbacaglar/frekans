@@ -391,18 +391,3 @@ footer p{margin:8px 0 0}
 .fbf textarea{min-height:120px;resize:vertical}
 .fbf small{color:var(--mute);font-weight:400}
 .fbmsg{min-height:1.4em;margin:0;font-size:15px}
-
-/* ilk giriş: henüz ölçüm yokken boş sonuç yerine "buraya yaz" kutusu */
-.lead .sm{display:none}
-.hero.fresh .dial{display:none}
-.hero:not(.fresh) .start{display:none}
-.start{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;width:100%;max-width:640px;margin:30px 0 8px;padding:22px 22px 22px 24px;text-align:left;
- background:#fff;color:#2a1022;border:2px solid #e8457f;border-radius:22px;cursor:text;font:inherit;
- box-shadow:0 16px 40px -18px #e8457fb3,0 0 0 6px #e8457f1f;animation:startGlow 2.6s ease-in-out infinite}
-.start .sq{grid-column:1;font-size:21px;font-weight:700;letter-spacing:-.01em}
-.start .sp{grid-column:1;font-size:15px;color:#8a6a7e}
-.start .sa{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pink);color:#fff}
-.start:hover{transform:translateY(-1px)}.start:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@keyframes startGlow{0%,100%{box-shadow:0 16px 40px -18px #e8457fb3,0 0 0 6px #e8457f1f}50%{box-shadow:0 16px 40px -18px #e8457fb3,0 0 0 10px #e8457f33}}
-@media(prefers-reduced-motion:reduce){.start{animation:none}}
-@media(max-width:600px){.lead .lg{display:none}.lead .sm{display:inline}.start{margin-top:22px;padding:18px 16px 18px 18px}.start .sq{font-size:19px}}

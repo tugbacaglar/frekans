@@ -16,22 +16,83 @@ button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:va
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--alt)}
 .mute{color:var(--mute)}.stats{display:flex;gap:24px;flex-wrap:wrap}.stats b{display:block;font-size:28px;color:var(--pink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 6px}
+.kpi{background:var(--alt);border-radius:14px;padding:14px 16px}.kpi b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:13px}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{margin:0 0 2px;font-size:16px}.card p{margin:0 0 10px;color:var(--mute);font-size:13px}
+.card svg{display:block;width:100%;height:auto;overflow:visible}.card svg text{fill:var(--mute);font-size:11px}
+.card svg .bar{fill:var(--pink)}.card svg .bar:hover,.card svg .hit:hover+.bar{opacity:.75}.card svg .grid{stroke:var(--line);stroke-width:1}
+.card svg .line{fill:none;stroke:var(--pink);stroke-width:2}.card svg .ref{stroke:var(--mute);stroke-dasharray:4 4;stroke-width:1}
+.card svg .lbl{fill:var(--ink);font-size:12px}.card svg .val{fill:var(--ink);font-size:11px;font-variant-numeric:tabular-nums}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:8px;display:none;z-index:9;white-space:nowrap}
+.empty{color:var(--mute);font-size:14px;padding:24px 0;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
  <h1>frekans. · yönetim</h1>
- <p class="mute">Gelen mesajlar ve “sonuç yanlış” bildirimleri. Anahtar, Vercel'deki ADMIN_KEY değeridir.</p>
- <form id="f"><input id="k" type="password" placeholder="Yönetim anahtarı" autocomplete="current-password" required><button>Göster</button><button type="button" id="csv" hidden>Bildirimleri CSV olarak kopyala</button></form>
+ <p class="mute">Topluluk istatistikleri, gelen mesajlar ve “sonuç yanlış” bildirimleri. Anahtar, Vercel'deki ADMIN_KEY değeridir.</p>
+ <form id="f"><input id="k" type="password" placeholder="Yönetim anahtarı" autocomplete="current-password" required><button>Göster</button><button type="button" id="csv" hidden>Bildirimleri indir (.csv)</button></form>
  <p id="msg" class="mute"></p>
  <div id="out"></div>
 </div>
+<div id="tip" role="tooltip"></div>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=t=>new Date(t).toLocaleString("tr-TR",{dateStyle:"medium",timeStyle:"short"});
 let data=null;
+/* ===== grafikler: tek renk, tek eksen, üzerine gelince değer ===== */
+const tip=$("tip");
+document.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.tip;tip.style.display="block";tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12)+"px";tip.style.top=(e.clientY-36)+"px"});
+const nice=m=>{if(m<=0)return 1;const p=10**Math.floor(Math.log10(m)),f=m/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p};
+// dikey çubuklar: items [{label, value, tip}], her n etikette bir x etiketi
+function vbars(items,{h=180,every=1,ref=null,refLabel=""}={}){
+ const W=600,P={l:34,r:6,t:10,b:22},iw=W-P.l-P.r,ih=h-P.t-P.b,max=nice(Math.max(1,...items.map(x=>x.value||0),ref||0));
+ const bw=iw/items.length,y=v=>P.t+ih-(v/max)*ih;
+ let g=[0,.5,1].map(f=>`<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${y(max*f)}" y2="${y(max*f)}"/><text x="${P.l-6}" y="${y(max*f)+4}" text-anchor="end">${Math.round(max*f)}</text>`).join("");
+ if(ref!=null)g+=`<line class="ref" x1="${P.l}" x2="${W-P.r}" y1="${y(ref)}" y2="${y(ref)}"/><text x="${W-P.r}" y="${y(ref)-4}" text-anchor="end">${refLabel}</text>`;
+ items.forEach((x,i)=>{const X=P.l+i*bw,v=x.value||0,top=y(v),w=Math.max(2,bw-2);
+  if(v>0)g+=`<path class="bar" d="M${X+1},${y(0)}V${top+Math.min(4,(y(0)-top))}q0,-4 4,-4h${Math.max(0,w-8)}q4,0 4,4V${y(0)}Z"/>`;
+  g+=`<rect class="hit" x="${X}" y="${P.t}" width="${bw}" height="${ih}" fill="transparent" data-tip="${esc(x.tip)}"/>`;
+  if(i%every===0)g+=`<text x="${X+bw/2}" y="${h-6}" text-anchor="middle">${esc(x.label)}</text>`});
+ return`<svg viewBox="0 0 ${W} ${h}" role="img">${g}</svg>`}
+// yatay çubuklar
+function hbars(items){
+ const W=600,rh=22,P={l:Math.min(240,Math.max(60,Math.max(...items.map(x=>String(x.label).length))*7+16)),r:44},h=items.length*rh+4,max=Math.max(1,...items.map(x=>x.value)),x=v=>P.l+(v/max)*(W-P.l-P.r);
+ return`<svg viewBox="0 0 ${W} ${h}" role="img">${items.map((it,i)=>{const Y=i*rh+2,w=x(it.value)-P.l;return`<text class="lbl" x="${P.l-8}" y="${Y+15}" text-anchor="end">${esc(it.label)}</text>${it.value?`<path class="bar" d="M${P.l},${Y+3}h${Math.max(0,w-4)}q4,0 4,4v8q0,4 -4,4h-${Math.max(0,w-4)}Z"/>`:""}<text class="val" x="${P.l+w+6}" y="${Y+15}">${it.value}</text><rect x="0" y="${Y}" width="${W}" height="${rh}" fill="transparent" data-tip="${esc(it.tip||it.label+": "+it.value)}"/>`}).join("")}</svg>`}
+// çizgi (boş günlerde kopuk)
+function line(items,{h=180,lo=0,hi=800,ref=null,refLabel=""}={}){
+ const W=600,P={l:34,r:6,t:10,b:22},iw=W-P.l-P.r,ih=h-P.t-P.b,X=i=>P.l+(i+.5)*iw/items.length,Y=v=>P.t+ih-((v-lo)/(hi-lo))*ih;
+ let g=[lo,(lo+hi)/2,hi].map(v=>`<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("");
+ if(ref!=null)g+=`<line class="ref" x1="${P.l}" x2="${W-P.r}" y1="${Y(ref)}" y2="${Y(ref)}"/><text x="${W-P.r}" y="${Y(ref)-4}" text-anchor="end">${refLabel}</text>`;
+ let d="",pen=false;items.forEach((it,i)=>{if(it.value==null){pen=false;return}d+=(pen?"L":"M")+X(i)+","+Y(it.value);pen=true});
+ g+=`<path class="line" d="${d}"/>`;
+ items.forEach((it,i)=>{if(it.value!=null)g+=`<circle cx="${X(i)}" cy="${Y(it.value)}" r="4" fill="var(--pink)" stroke="var(--bg)" stroke-width="2"/>`;
+  g+=`<rect x="${X(i)-iw/items.length/2}" y="${P.t}" width="${iw/items.length}" height="${ih}" fill="transparent" data-tip="${esc(it.tip)}"/>`;
+  if(i%5===0)g+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${esc(it.label)}</text>`});
+ return`<svg viewBox="0 0 ${W} ${h}" role="img">${g}</svg>`}
+const dd=d=>{const[,m,g]=d.split("-");return+g+"."+m};
+function statsHTML(S,RS){
+ const k=(v,l)=>`<div class="kpi"><b>${v??"—"}</b><span>${l}</span></div>`;
+ const none='<div class="empty">Henüz veri yok.</div>';
+ const daily=S.daily.map(x=>({label:dd(x.d),value:x.avg,tip:`${dd(x.d)}: ${x.n?`ortalama ${x.avg} · ${x.n} ölçüm`:"ölçüm yok"}`}));
+ const dailyN=S.daily.map(x=>({label:dd(x.d),value:x.n,tip:`${dd(x.d)}: ${x.n} ölçüm`}));
+ const hours=S.hours.map(x=>({label:String(x.h).padStart(2,"0"),value:x.n,tip:`${String(x.h).padStart(2,"0")}:00–${String(x.h).padStart(2,"0")}:59 · ${x.n} ölçüm${x.n?` · ortalama ${x.avg}`:""}`}));
+ const lv=[...S.levels].reverse().map(x=>({label:x.n,value:x.count,tip:`${x.n} (${x.v}+): ${x.count} ölçüm`}));
+ return`<h2>Topluluk</h2>
+ <div class="kpis">${k(S.total,"toplam ölçüm")}${k(S.n24,"son 24 saat")}${k(S.n7,"son 7 gün")}${k(S.avgAll,"genel ortalama")}${k(S.avgTR,"Türkiye ortalaması")}${k(S.belowAvgShare==null?null:"%"+S.belowAvgShare,"204'ün altında")}</div>
+ <p class="mute" style="font-size:13px">Son 10.000 ölçüm üzerinden${S.first?`, ilk kayıt ${esc(fmt(S.first))}`:""}. Saatler Türkiye saatidir.</p>
+ <div class="grid">
+  <div class="card"><h3>Günlük ortalama frekans</h3><p>Son 30 gün · kesik çizgi: ortalama insan (204)</p>${S.total?line(daily,{ref:204,refLabel:"204"}):none}</div>
+  <div class="card"><h3>Günlük ölçüm sayısı</h3><p>Son 30 gün</p>${S.total?vbars(dailyN,{every:5}):none}</div>
+  <div class="card"><h3>Seviyelere göre dağılım</h3><p>Hangi seviyede kaç ölçüm var</p>${S.total?hbars(lv):none}</div>
+  <div class="card"><h3>Günün saatlerine göre</h3><p>Ölçüm sayısı · ortalama için çubuğun üzerine gel</p>${S.total?vbars(hours,{every:3}):none}</div>
+  <div class="card"><h3>Ülkeler</h3><p>En çok ölçüm gelen ülkeler</p>${S.countries.length?hbars(S.countries.map(x=>({label:x.c==="?"?"bilinmiyor":x.c,value:x.n}))):none}</div>
+  <div class="card"><h3>Model en çok neyi karıştırıyor?</h3><p>“Sonuç yanlış” bildirimleri: model ne dedi → kullanıcıya göre doğrusu</p>${RS&&RS.confusions.length?hbars(RS.confusions.map(x=>({label:x.pair,value:x.n,tip:x.pair+": "+x.n}))):none}</div>
+ </div>`}
+
 try{$("k").value=sessionStorage.getItem("fk")||""}catch(e){}
 $("f").addEventListener("submit",async e=>{
  e.preventDefault();$("msg").textContent="Yükleniyor…";
@@ -39,15 +100,17 @@ $("f").addEventListener("submit",async e=>{
  if(!r.ok){$("msg").textContent=r.status===401?"Anahtar yanlış ya da ADMIN_KEY tanımlı değil.":"Veri alınamadı ("+r.status+").";return}
  try{sessionStorage.setItem("fk",$("k").value)}catch(e){}
  data=await r.json();$("msg").textContent="";$("csv").hidden=!data.reports.length;
- const by={};data.reports.forEach(x=>by[x.correct]=(by[x.correct]||0)+1);
- $("out").innerHTML=`<div class="stats"><div><b>${data.messages.length}</b>mesaj</div><div><b>${data.reports.length}</b>bildirim</div>${Object.entries(by).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join("")}</div>
- <h2>Mesajlar</h2><div class="scroll"><table><tr><th>Tarih</th><th>Mesaj</th><th>Ad</th><th>İletişim</th><th>Ülke</th></tr>${data.messages.map(m=>`<tr><td>${esc(fmt(m.t))}</td><td>${esc(m.message)}</td><td>${esc(m.name)}</td><td>${esc(m.contact)}</td><td>${esc(m.c)}</td></tr>`).join("")||'<tr><td colspan="5" class="mute">Henüz mesaj yok.</td></tr>'}</table></div>
- <h2>Yanlış sonuç bildirimleri</h2><div class="scroll"><table><tr><th>Tarih</th><th>Cümle</th><th>Model ne dedi</th><th>Doğrusu</th></tr>${data.reports.map(x=>`<tr><td>${esc(fmt(x.t))}</td><td>${esc(x.text)}</td><td>${esc((x.predicted||[]).join(", "))}</td><td><b>${esc(x.correct)}</b></td></tr>`).join("")||'<tr><td colspan="4" class="mute">Henüz bildirim yok.</td></tr>'}</table></div>`;
+ const S=data.stats,RS=data.reportStats;
+ $("out").innerHTML=(S?statsHTML(S,RS):"")+`<h2>Mesajlar (${data.messages.length})</h2><div class="scroll"><table><tr><th>Tarih</th><th>Mesaj</th><th>Ad</th><th>İletişim</th><th>Ülke</th></tr>${data.messages.map(m=>`<tr><td>${esc(fmt(m.t))}</td><td>${esc(m.message)}</td><td>${esc(m.name)}</td><td>${esc(m.contact)}</td><td>${esc(m.c)}</td></tr>`).join("")||'<tr><td colspan="5" class="mute">Henüz mesaj yok.</td></tr>'}</table></div>
+ <h2>Yanlış sonuç bildirimleri (${data.reports.length})</h2><div class="scroll"><table><tr><th>Tarih</th><th>Cümle</th><th>Model ne dedi</th><th>Doğrusu</th></tr>${data.reports.map(x=>`<tr><td>${esc(fmt(x.t))}</td><td>${esc(x.text)}</td><td>${esc((x.predicted||[]).join(", "))}</td><td><b>${esc(x.correct)}</b></td></tr>`).join("")||'<tr><td colspan="4" class="mute">Henüz bildirim yok.</td></tr>'}</table></div>`;
 });
-$("csv").addEventListener("click",async()=>{
+$("csv").addEventListener("click",()=>{
+ // Colab not defterindeki "geri bildirimle yeniden eğitim" bölümü bu dosyayı okur
  const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
- const csv="text,label,predicted,date\n"+data.reports.map(x=>[q(x.text),q(x.correct),q((x.predicted||[]).join("|")),q(new Date(x.t).toISOString())].join(",")).join("\n");
- try{await navigator.clipboard.writeText(csv);$("msg").textContent="CSV panoya kopyalandı. Not defterine yapıştırıp yeni eğitim verisi olarak kullanabilirsin."}catch(e){$("msg").textContent="Kopyalanamadı."}
+ const csv="\ufefftext,label,predicted,date\n"+data.reports.map(x=>[q(x.text),q(x.correct),q((x.predicted||[]).join("|")),q(new Date(x.t).toISOString())].join(",")).join("\n");
+ const u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");
+ a.href=u;a.download="frekans_bildirimler.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+ $("msg").textContent=data.reports.length+" bildirim indirildi: frekans_bildirimler.csv";
 });
 }
 </script>

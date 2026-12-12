@@ -80,7 +80,13 @@ Test kümesi: eğitimde hiç kullanılmayan 2.354 cümle. BERTurk daha doğru, a
 Seçilen model BERTurk'ün doğruluğunun %95'ini korurken yaklaşık 230 kat küçük (1,9 MB; sıkıştırılmış ~640 KB) ve cümle başına ~0,1 ms'de çalışıyor.
 
 **Bilinen sınır:** TREMO'da “nötr” sınıfı yok; model “arkadaşımla birlikte yazdım bunu” gibi olay anlatımlarına yüksek mutluluk verebilir.
-Kural katmanı bunun çoğunu engelliyor; kalanı testlerde `todo` olarak belgelendi. Sıradaki adım, sitedeki “Sonuç yanlış mı?” bildirimleriyle nötr örnekler toplayıp modeli yeniden eğitmek.
+Kural katmanı bunun çoğunu engelliyor; kalanı testlerde `todo` olarak belgelendi.
+
+**Model v2 (nötr sınıfı + kullanıcı geri bildirimi):** [`notebooks/frekans_model_v2_notr.ipynb`](notebooks/frekans_model_v2_notr.ipynb)
+TREMO'yu v1 ile birebir aynı şekilde böler (aynı test kümesi), [`data/notr_cumleler.txt`](data/notr_cumleler.txt) içindeki 414 nötr cümleyi 7. sınıf olarak ve
+yönetim sayfasından indirilen “Sonuç yanlış mı?” bildirimlerini eğitime katar, v1 ile v2'yi aynı testlerde karşılaştırır ve
+önceden belirlenmiş bir kurala göre (TREMO doğruluğu en fazla 1 puan düşebilir, nötr cümlelerin en az %70'i tanınmalı) siteye konup konmayacağına karar verir.
+Sitedeki çekirdek kod 7 sınıflı modele şimdiden hazırdır: model “nötr” derse duygu uydurulmaz.
 
 ## Testler
 
@@ -123,9 +129,11 @@ js/ui/                     Özellik başına bir dosya:
 js/main.js                 Başlangıç
 model/frekans_model.json   Duygu modeli
 api/pulse.js, api/feedback.js, lib/redis.js   Vercel sunucusuz fonksiyonları
-admin.html                 Yönetim sayfası
+lib/stats.js               Yönetim paneli istatistikleri (saf fonksiyonlar, testli)
+admin.html                 Yönetim sayfası: topluluk grafikleri, mesajlar, bildirimler
+data/notr_cumleler.txt     Model v2 için nötr cümle seti
 tests/                     Test seti ve çalıştırıcı
-notebooks/                 Model eğitimi (Colab)
+notebooks/                 Model eğitimi (Colab): v1 ve v2 (nötr sınıfı)
 docs/                      Ekran görüntüleri, demo ve kurulum rehberi
 ```
 

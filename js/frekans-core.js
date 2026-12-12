@@ -200,6 +200,8 @@ function makeAnalyzer(predict) {
     const globalUp = toks.some((t) => UP.test(t)) ? 1 : 0, globalDown = toks.some((t) => DOWN.test(t)) ? 1 : 0;
     ranked.slice(0, 2).forEach(([cls, p], rank) => {
       const fam = cls === "tiksinme" || cls === "şaşırma" ? cls : cls;
+      if (cls === "nötr" || !CLASS_ITEM[cls]) return; // model v2: nötr bir duygu değildir, listeye eklenmez
+      if ((probs["nötr"] || 0) >= 0.5 && !emoFound && !hasCue) return; // model metni nötr buluyorsa duygu uydurma
       if (negated.has(cls)) return; // olumsuzlanan sınıf, normalizasyondan sonra bile önerilmez ("korkmuyorum")
       if (famPresent.has(fam)) return; // daha özel bir madde zaten var (ör. özlem > üzüntü)
       const emoCount = [...found.values()].filter((x) => !["fiziksel", "etkinlik"].includes(x.fam) && !x.model).length;

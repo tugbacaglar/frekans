@@ -1,8 +1,9 @@
 import { hasRedis, pipeline, limited, clientIp } from "../lib/redis.js";
+import { communityStats, reportStats } from "../lib/stats.js";
 
 // İletişim mesajları ve "sonuç yanlış" bildirimleri.
 // POST {type:"message", message, name?, contact?}  |  POST {type:"report", text, predicted[], correct, note?}
-// GET  /api/feedback?key=ADMIN_KEY  -> son kayıtlar (yalnızca site sahibi)
+// GET  /api/feedback?key=ADMIN_KEY  -> son kayıtlar ve topluluk istatistikleri (yalnızca site sahibi)
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const LABELS = ["mutluluk", "üzüntü", "korku", "öfke", "tiksinme", "şaşırma", "nötr", "diğer"];
 
@@ -13,9 +14,10 @@ export default async function handler(req, res) {
     if (req.method === "GET") {
       const key = String(req.query?.key || "");
       if (!process.env.ADMIN_KEY || key !== process.env.ADMIN_KEY) return res.status(401).json({ error: "yetkisiz" });
-      const [m, r] = await pipeline([["LRANGE", "fb:messages", "0", "499"], ["LRANGE", "fb:reports", "0", "1999"]]);
+      const [m, r, log] = await pipeline([["LRANGE", "fb:messages", "0", "499"], ["LRANGE", "fb:reports", "0", "4999"], ["LRANGE", "pulse:log", "0", "9999"]]);
       const parse = (a) => (a || []).map((s) => { try { return JSON.parse(s); } catch { return null; } }).filter(Boolean);
-      return res.status(200).json({ messages: parse(m), reports: parse(r) });
+      const reports = parse(r);
+      return res.status(200).json({ messages: parse(m), reports, stats: communityStats(parse(log)), reportStats: reportStats(reports) });
     }
     if (req.method !== "POST") return res.status(405).json({ error: "POST" });
     if (await limited(`rl:fb:${clientIp(req)}`, 10, 3600)) return res.status(429).json({ error: "çok sık" });

@@ -1,0 +1,416 @@
+# Nötr (duygu içermeyen) Türkçe cümleler. TREMO'da nötr sınıfı olmadığı için model v2 eğitiminde 'nötr' sınıfı olarak kullanılır.
+# Elle yazılmış günlük anlatımlar + şablonla üretilmiş varyasyonlar. tests/cases.json içindeki cümleler bilerek dışarıda bırakıldı.
+akşam ev arkadaşımla telefonda konuştum
+sabah kahvaltıda köfte yedim
+akşam makarna yaptım
+saat üçte bankaya uğradım
+bugün sınıf arkadaşımla yolda yürüdüm
+akşam kahvaltıda tost yedim
+bu hafta hocamla bir şeyler planladık
+iki gündür evdeyim
+otobüse binip okula gittim
+sabah tabloyu yazdırdım
+öğleden sonra öğle yemeğinde börek yedim
+not aldım ve kaydettim
+kan tahlili verdim
+sabah yedide kalktım
+bugün evde misafir vardı
+akşam berbere gittim
+hafta sonu ailemin yanına gideceğim
+akşam faturayı bitirdim
+bugün kuaföre gittim
+iş arkadaşlarımla yemek yedik
+bu sabah erken uyandım
+sabah öğle yemeğinde pilav yedim
+vize başvurusu yaptım
+cumartesi derslerim yok
+bugün spor salonu kapalıydı
+bugün maaş yattı
+bu hafta babamla otobüste karşılaştım
+not defterime birkaç şey yazdım
+akşam markete gittim
+yurt odamı değiştirdim
+babam akşam yemeği yaptı
+kardeşimle birlikte ödev yaptık
+taşınma kutularını hazırladım
+dün iş arkadaşımla yarınki plan hakkında konuştum
+alarmı yedide kurdum
+yarın markete gittim
+akşam işe gittim
+kamera açmadan dinledim
+bugün ev sahibiyle konuştum
+akşam öğle yemeğinde simit yedim
+öğleden sonra müdürümle telefonda konuştum
+akşam yemeğini dışarıda yedik
+excel tablosunu düzenledim
+gece vardiyasında çalıştım
+odamı topladım
+yarın kardeşimle yolda yürüdüm
+dün dedemle hafta sonunu konuştuk
+öğleden sonra bankaya uğradım
+öğleden sonra okula gittim
+kışlıkları çıkardım
+çay demledim
+saat üçte e postayı güncelledim
+dün kütüphaneye gittim
+bu hafta akşam yemeğinde tost yedim
+python ile küçük bir proje yaptım
+dün kahvaltıda makarna yedim
+öğleden sonra işe gittim
+saat üçte berbere gittim
+belediyeye dilekçe verdim
+bugün kampüse gitmedim
+ödevi bitirip yükledim
+bu hafta kardeşimle otobüste karşılaştım
+akşam ofise gittim
+telefonumu şarja taktım
+podcast dinledim
+bugün yemekhanede pilav vardı
+sabah postaneye gittim
+bugün erken yattım
+yarın sabah erken çıkmam gerekiyor
+öğleden sonra öğle yemeğinde mercimek çorbası yedim
+bu hafta öğle yemeğinde yoğurt yedim
+saat üçte arkadaşımla otobüste karşılaştım
+eski fotoğraflara baktım
+şu an otobüsteyim
+saat beşte işten çıktım
+annemin doğum günü haftaya
+anket doldurdum
+günde iki litre su içiyorum
+domates biber ve soğan aldım
+hafta sonu annemle yolda yürüdüm
+sınav takvimi açıklandı
+bugün nüfus müdürlüğüne gittim
+bu hafta makaleyi yazdım
+bugün dolmuşla gittim
+sabah kahvaltıda yumurta yedim
+hafta sonu belediyeye gittim
+apartman toplantısı vardı
+dedemi ziyaret ettik
+bugün tabloyu hazırladım
+saat üçte akşam yemeğinde pilav yedim
+arabayı yıkattım
+dün postaneye gittim
+bulaşıkları makineye koydum
+bankaya uğradım
+kira sözleşmesini yeniledik
+müzeyi gezdik
+internet kurulumu yapıldı
+kahvaltı hazırladım
+bugün iş görüşmesine gittim
+proje grubuna yeni biri katıldı
+yarın akşam yemeğinde balık yedim
+bugün işe arabayla gittim
+kütüphaneye kitap iade ettim
+dün kardeşimle hafta sonunu konuştuk
+saat üçte dilekçeyi okudum
+akşam iş arkadaşımla telefonda konuştum
+sabah akşam yemeğinde kuru fasulye yedim
+çöpleri attım
+yarın makaleyi bitirdim
+yarın kodu yazdım
+yarın öğle yemeğinde menemen yedim
+sabah ödevi kaydettim
+sabah öğle yemeğinde makarna yedim
+bugün okula gittim
+şemsiyeyi yanıma aldım
+pizza söyledik
+mobilyaları yerleştirdik
+yarın tatil
+teklifi hazırladım
+saat üçte iş arkadaşımla bir şeyler planladık
+sabah işe gittim
+sabah annemle hafta sonunu konuştuk
+perdeleri yıkadım
+akşam dizinin yeni bölümünü izledim
+uygulamayı güncelledim
+akşam notları kaydettim
+bugün çamaşırları yıkadım
+oda arkadaşım akşam geldi
+bugün eczaneye uğradım
+fatura ödemesini yaptım
+bunu sonra konuşuruz
+bugün otoparkta yer bulamadım
+dün planı kontrol ettim
+bugün seçim haberleri vardı
+dişçiye gittim kontrol oldu
+grup çalışması için buluştuk
+yüksek lisans başvurularına bakıyorum
+karşıya geçtim
+yeni bir klavye aldım
+bugün su içmeyi unutmadım
+akşam terziye gittim
+vapura bindim
+yarın e postayı teslim ettim
+yemekten sonra yazacağım
+sabah dilekçeyi teslim ettim
+bu hafta bankaya uğradım
+derse yoklama alındı
+eve yeni geldim
+kardeşim okuldan geldi
+saat üçte akşam yemeğinde köfte yedim
+bitkilerin saksısını değiştirdim
+akşam iş arkadaşımla yolda yürüdüm
+geri dönüşüm kutusuna şişeleri koydum
+ilaçlarımı saatinde aldım
+köpeği yürüyüşe çıkardım
+yarın ödevi okudum
+öğleden sonra çarşıya indim
+su faturası geldi
+öğle yemeğini masamda yedim
+bu hafta kardeşimle ders çalıştım
+geçen hafta akşam yemeğinde börek yedim
+sınıf arkadaşımla notları paylaştık
+sabah formu kontrol ettim
+pazardan sebze aldım
+bölüm değiştirmeyi düşünüyorum
+bugün gönüllü olarak çalıştım
+bugün pazar günü
+dün faturayı bitirdim
+pasaport randevusu aldım
+bugün kütüphanede çalıştım
+balkonu süpürdüm
+ekip olarak sunumu birlikte hazırladık
+rapor için veri topladım
+yarın kardeşimle otobüste karşılaştım
+maçı televizyondan izledim
+staj başvurusu yaptım
+arkadaşım bana bir mesaj attı
+akşam okula gittim
+öğle yemeğinde mercimek çorbası içtik
+metroyla eve geldim
+saat üçte sınıf arkadaşımla yemek yedim
+bugün maç vardı
+paketi postaya verdim
+geçen hafta kahvaltıda salata yedim
+akşam şehirde biraz dolaştım
+yarın kahvaltıda menemen yedim
+kargom geldi
+bu hafta faturayı gönderdim
+eczaneden ilaç aldım
+akşam saat sekizde ders çalışma grubumuz var
+e postalarımı kontrol ettim
+yarın belgeleri inceledim
+öğleden sonra kodu test ettim
+yarın faturayı okudum
+bugün e postayı güncelledim
+bir makale okudum
+bugün nöbetteydim
+sabah ödevi bitirdim
+geçen hafta akşam yemeğinde kuru fasulye yedim
+servis geç geldi
+bugün evden çalıştım
+github a kod yükledim
+bu hafta ödevi yazdırdım
+burs başvurusu yaptım
+sıra numarası aldım ve bekledim
+bugün hastaneye refakatçi olarak gittim
+bu hafta kodu teslim ettim
+saat üçte belediyeye gittim
+selamlaştık ve yoluma devam ettim
+yeni bir telefon kılıfı aldım
+lastikleri değiştirdim
+sabah tabloyu güncelledim
+hafta sonu faturayı okudum
+kimlik kartımı yeniledim
+toplantı iki saat sürdü
+bugün üç saat ders vardı
+bu hafta öğle yemeğinde tost yedim
+akşam komşumla toplantıda görüştüm
+bir film izledim
+hocaya bir soru sordum
+yürüyerek eve döndüm
+modem değiştirildi
+tatlı olarak sütlaç yedim
+akşam teyzemlere gittik
+yeni bir müşteriyle görüştük
+yemek siparişi verdim
+dönem ocakta bitiyor
+şifremi değiştirdim
+uzaktan derse katıldım
+öğleden sonra ofise gittim
+bayram için memlekete gideceğiz
+yarın belgeleri bitirdim
+kan bağışı yaptım
+bugün uçakla ankaraya gittim
+sabah komşumla ödev hakkında yazıştım
+öğleden sonra babamla otobüste karşılaştım
+hafta sonu iş arkadaşımla alışverişe gittim
+öğleden sonra öğle yemeğinde yoğurt yedim
+bugün kuzenimle bir şeyler planladık
+cv mi güncelledim
+hafta sonu sunumu kontrol ettim
+dün işe gittim
+dün ofise gittim
+hafta içi her gün çalışıyorum
+köprüde trafik vardı
+sonuçları yarın çıkacak
+yağmur yağdı sonra durdu
+otobüs on dakika gecikti
+alışveriş listesi yaptım
+anahtarımı unuttum ve geri döndüm
+derste sunum yaptık
+ofiste toplantı odası doluydu
+otobüs kartıma para yükledim
+babamla birlikte arabayı tamir ettik
+telefonun ekranı çizildi
+sabah berbere gittim
+bu akşam ders çalışacağım
+koşu bandında yürüdüm
+bugün annemle hafta sonunu konuştuk
+bir kitap hediye aldım
+saat üçte akşam yemeğinde yoğurt yedim
+yarın annemle yemek yedim
+yeni bir programlama dili öğreniyorum
+saat on ikide uyudum
+yüzmeye gittim
+saat üçte akşam yemeğinde tost yedim
+dün kahvaltıda mercimek çorbası yedim
+dün kuaföre gittim
+yolculuk iki saat sürdü
+kulaklığımı unuttum
+bugün notları gönderdim
+yarın sana haber veririm
+annemle telefonda konuştuk
+sabah kütüphaneye gittim
+dün kahvaltıda simit yedim
+akşam iş arkadaşımla yemek yedim
+geçen hafta kahvaltıda yoğurt yedim
+sabah kardeşimle yarınki plan hakkında konuştum
+dün eczaneye uğradım
+dün arkadaşımla yolda yürüdüm
+sabah müdürümle yemek yedim
+bugün kuzenimle toplantıda görüştüm
+mülakat yarın saat onda
+haberleri okudum
+bugün oy kullanmaya gittim
+saat üçte müdürümle bir şeyler planladık
+dün terziye gittim
+arkadaşlarla kütüphanede ders çalıştık
+bugün müdürümle ders çalıştım
+öğleden sonra planı düzenledim
+bugün pazartesi
+akşam dedemle ders çalıştım
+dün raporu kaydettim
+sabah duş aldım
+yeni bir kitaba başladım
+evrakları teslim ettim
+yarın ofise gittim
+kuzenim bize geldi
+bugün montumu giydim
+hafta sonu müdürümle otobüste karşılaştım
+bu hafta üç sınavım var
+yarın ev arkadaşımla yemek yedim
+sabah hocamla kahve içtim
+bu hafta notları bitirdim
+benzin aldım
+annemle birlikte alışverişe gittik
+saat üçte ev arkadaşımla telefonda konuştum
+bugün kartpostal yazdım
+bugün ev arkadaşımla otobüste karşılaştım
+almanca kursuna gittim
+bugün evde elektrik kesildi
+dün sözleşmeyi düzenledim
+saat üçte ev arkadaşımla alışverişe gittim
+konuşmacıyla yazıştık
+evde oturdum
+notlar sisteme girildi
+ingilizce kelime çalıştım
+otele yerleştim
+saçımı kestirdim
+öğleden sonra ödevi güncelledim
+yarın okula gittim
+dolabı düzenledim
+yarın sabah toplantı var
+geçen hafta kütüphaneye gittim
+hafta sonu akşam yemeğinde menemen yedim
+masamı yeniden düzenledim
+sabah eve gelip uyudum
+kediyi besledim
+bilet aldım
+geçen hafta sözleşmeyi gönderdim
+hediye bakmak için çarşıya gittim
+bugün arkadaşımla yarınki plan hakkında konuştum
+geçen hafta belediyeye gittim
+öğleden sonra akşam yemeğinde pilav yedim
+bugün pek bir şey yapmadım
+kitap okuyarak çay içtim
+bugün ekim ayının son günü
+yolda bir arkadaşla karşılaştım
+proje raporunu teslim ettim
+dün okula gittim
+belgesel izledim
+sonuç berabere bitti
+yarın sınavım var
+komşu kapıyı çaldı
+hafta sonu sınıf arkadaşımla alışverişe gittim
+öğleden sonra derse gireceğim
+öğleden sonra markete gittim
+ödev teslim tarihi cuma
+kargoyu teslim aldım
+takvimime yarınki toplantıyı ekledim
+öğleden sonra kahvaltıda balık yedim
+sabah akşam yemeğinde makarna yedim
+hafta sonu ödevi düzenledim
+geçen hafta akşam yemeğinde pilav yedim
+arkadaşımla birlikte proje raporunu yazdık
+yarın makaleyi yazdım
+bugün faturayı yazdım
+dün kahvaltıda salata yedim
+hafta sonu için plan yapmadım
+bugün sebze yemeği yedim
+akşam bankaya uğradım
+trafik normaldi
+salon rezervasyonu yaptık
+gazeteyi okudum
+saatimi pilini değiştirdim
+bugün bisiklete bindim
+bugün yazdığım kodu gözden geçirdim
+kafede biraz oturdum
+grup arkadaşlarımla görev dağılımı yaptık
+form gönderdim
+mutfağı temizledim
+öğleden sonra ödevi bitirdim
+geçen hafta e postayı yazdırdım
+sabah kahvaltıda yoğurt yedim
+çiçekleri suladım
+yaz okuluna kaydoldum
+anket sonuçlarını inceledim
+yarın sınıf arkadaşımla ders çalıştım
+bugün mesai uzun sürdü
+yarın doktor randevum var
+bugün raporu kontrol ettim
+öğleden sonra sözleşmeyi bitirdim
+saatler bir saat geri alındı
+akşam öğle yemeğinde mercimek çorbası yedim
+bugün yirmi dakika yürüdüm
+saat üçte belgeleri güncelledim
+tren saat dokuzda kalkıyor
+sunumu bitirdim
+ders arasında kantine indik
+kodda bir hata buldum ve düzelttim
+dün ödevi inceledim
+noter işlemi yapıldı
+görüşme yarım saat sürdü
+bugün tabloyu teslim ettim
+bu hafta ödevi kaydettim
+bilgisayarımı güncelledim
+bugün kulüp toplantısı vardı
+yarın kodu hazırladım
+etkinlik için afiş hazırladık
+sabah kahvaltıda tost yedim
+kahveyi şekersiz içiyorum
+bu hafta müdürümle hafta sonunu konuştuk
+saat üçte dedemle toplantıda görüştüm
+öğleden sonra ev arkadaşımla yarınki plan hakkında konuştum
+yarın kuzenimle kahve içtim
+öğlene kadar uyudum
+yarın öğle yemeğinde yoğurt yedim
+antrenman yaptım
+öğle arasında dışarı çıktım
+bugün hava bulutluydu
+saat üçte tabloyu teslim ettim
+valizimi hazırladım
+akşam ev arkadaşımla yemek yedim
+geçen hafta kampüse gittim

@@ -118,7 +118,7 @@ nav a.on{background:#ffffff22;color:#fff}
   <a class="logo" href="/" id="logo" aria-label="Ana sayfa"><b>frekans<span>.</span></b></a>
   <button class="mnu" id="mnu" aria-expanded="false" aria-controls="navlinks">☰ Menü</button>
   <div class="scroll" id="navlinks">
-   <a href="#olc">Ölç</a><a href="#aura">Aura</a><a href="#kiyas">Kıyasla</a><a href="#herkes">Herkes</a><a href="#yukselt">Yükselt</a><a href="#bilim">Bilim</a><a href="#gunluk">Günlük</a><a href="#mektup">Mektup</a><a href="#program">21 gün</a><a href="#nefes">Nefes</a><a href="#yontem">Yöntem</a><a href="#kaynak">Kaynakça</a>
+   <a href="#olc">Ölç</a><a href="#aura">Aura</a><a href="#kiyas">Kıyasla</a><a href="#herkes">Herkes</a><a href="#yukselt">Yükselt</a><a href="#bilim">Bilim</a><a href="#gunluk">Günlük</a><a href="#mektup">Mektup</a><a href="#program">21 gün</a><a href="#nefes">Nefes</a><a href="#yontem">Yöntem</a><a href="#kaynak">Kaynakça</a><a href="#hakkinda">Hakkında</a>
   </div>
   <button class="thm" id="thm" aria-label="Koyu / açık tema"><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
  </div>
@@ -200,6 +200,9 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .em label{font-size:13px;color:var(--mute);display:block}
 .em input{width:100%;accent-color:var(--pink);height:28px}
 .em button{min-height:40px;width:40px;padding:0;background:var(--soft);color:var(--ink)}
+.rep{margin-top:10px}.replink{background:none;color:var(--mute);padding:0;min-height:36px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.repbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:6px}
+.repopts{display:flex;flex-wrap:wrap;gap:8px}.repopts button{background:var(--soft);color:var(--ink);font-weight:500;min-height:40px}.repopts button.on{background:var(--pink);color:#fff}
 .pick{margin-top:14px}
 .plab{font-weight:700;color:var(--pink);margin:18px 0 0}
 .pick .cats{margin-top:8px}
@@ -218,6 +221,16 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
   <div class="pick" id="pick"><p class="plab">Ya da duygularını listeden seç:</p><div class="cats" id="cats2"></div></div>
   <div class="found" id="found"></div>
+  <div class="rep" id="rep" hidden>
+   <button class="replink" id="repOpen" type="button">Sonuç yanlış mı? Bize bildir</button>
+   <div class="repbox" id="repBox" hidden>
+    <p style="margin:0 0 8px">Asıl hissettiğin hangisiydi?</p>
+    <div class="repopts" id="repOpts"></div>
+    <label class="share" style="margin-top:6px"><input type="checkbox" id="repOk"> Yazdığım cümleyi, modeli geliştirmek için anonim olarak gönder</label>
+    <div class="acts"><button class="go" id="repSend" type="button" disabled>Gönder</button><button class="ghost" id="repCancel" type="button">Vazgeç</button></div>
+    <p class="hint" id="repMsg" style="margin:6px 0 0"></p>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -234,7 +247,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 <section class="kesfet" data-view="olc">
  <div class="wrap">
   <h2>Keşfet</h2>
-  <div class="tiles"><a class="tile" href="#aura"><b>Aura kartın</b><span>Ruh halinin manzarası; indir, paylaş.</span></a><a class="tile" href="#kiyas"><b>Kıyasla</b><span>Ortalama bir insana göre neredesin?</span></a><a class="tile" href="#herkes"><b>Herkes</b><span>Topluluğun ve Türkiye'nin frekansı.</span></a><a class="tile" href="#yukselt"><b>Yükselt</b><span>Kanıta dayalı, sana göre sıralı öneriler.</span></a><a class="tile" href="#bilim"><b>Bilim</b><span>Nöroplastisite ve genişlet-inşa et.</span></a><a class="tile" href="#gunluk"><b>Günlük</b><span>Grafiğin, duygu takvimin, örüntülerin.</span></a><a class="tile" href="#mektup"><b>Mektup</b><span>Zor bir gün için kendine yaz.</span></a><a class="tile" href="#program"><b>21 gün</b><span>Günde tek adımlık program.</span></a><a class="tile" href="#nefes"><b>Nefes</b><span>5 dakikalık döngüsel iç çekiş.</span></a><a class="tile" href="#yontem"><b>Yöntem</b><span>Model, hesaplama ve gizlilik.</span></a></div>
+  <div class="tiles"><a class="tile" href="#aura"><b>Aura kartın</b><span>Ruh halinin manzarası; indir, paylaş.</span></a><a class="tile" href="#kiyas"><b>Kıyasla</b><span>Ortalama bir insana göre neredesin?</span></a><a class="tile" href="#herkes"><b>Herkes</b><span>Topluluğun ve Türkiye'nin frekansı.</span></a><a class="tile" href="#yukselt"><b>Yükselt</b><span>Kanıta dayalı, sana göre sıralı öneriler.</span></a><a class="tile" href="#bilim"><b>Bilim</b><span>Nöroplastisite ve genişlet-inşa et.</span></a><a class="tile" href="#gunluk"><b>Günlük</b><span>Grafiğin, duygu takvimin, örüntülerin.</span></a><a class="tile" href="#mektup"><b>Mektup</b><span>Zor bir gün için kendine yaz.</span></a><a class="tile" href="#program"><b>21 gün</b><span>Günde tek adımlık program.</span></a><a class="tile" href="#nefes"><b>Nefes</b><span>5 dakikalık döngüsel iç çekiş.</span></a><a class="tile" href="#yontem"><b>Yöntem</b><span>Model, hesaplama ve gizlilik.</span></a><a class="tile" href="#hakkinda"><b>Hakkında</b><span>Kim yaptı, geri bildirim gönder.</span></a></div>
  </div>
 </section>
 
@@ -581,7 +594,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <div class="m"><h3>Modelin başarısı</h3><p>Hiç görmediği 2.354 test cümlesinde ölçüldü. Siteye boyutu ve hızı nedeniyle karakter TF-IDF modeli kondu.</p><div class="mbars" id="mbars"></div><p class="hint">Makro F1, her duyguya eşit ağırlık veren başarı ölçüsüdür. BERTurk daha isabetli ama ~160 kat büyük olduğu için tarayıcıya uygun değil.</p></div>
    <div class="m"><h3>2. İndeksin hesaplanması</h3><p>Her duygunun skalada bir aralığı vardır. Sonuç, yoğunluğa göre ağırlıklandırılmış ortalamadır:</p><div class="formula">alt = Σ(yᵢ · minᵢ) / Σ yᵢ</div><div class="formula">üst = Σ(yᵢ · maxᵢ) / Σ yᵢ</div><p>Gösterilen sayı bu iki değerin ortasıdır. Öneri kartları, ilgili davranışı orta yoğunlukla eklediğinde bu ortalamanın nasıl değişeceğini gösterir.</p></div>
    <div class="m"><h3>3. Skalanın kaynağı ve sınırları</h3><p>Seviye adları ve sınırları David R. Hawkins'in <i>Power vs. Force</i> kitabındaki bilinç haritasından alınmıştır.<sup><a href="#r10">10</a></sup> Hawkins bu değerleri kas testi (uygulamalı kinesiyoloji) ile belirlediğini söyler; bu yöntem bilimsel olarak doğrulanmamıştır ve sayılar fiziksel bir frekansı (Hz) ölçmez.</p><p>Bu yüzden indeksi sıralı bir duygu haritası olarak kullanıyoruz: korkunun kabulden, kabulün huzurdan “aşağıda” olduğunu söyleyen sezgisel bir sıra. Önerilerin etkileri ise skala değil, aşağıdaki hakemli çalışmalar tarafından destekleniyor.</p></div>
-   <div class="m"><h3>4. Bu site ne değildir?</h3><p>Bir tanı aracı değildir ve psikolojik ya da tıbbi bir değerlendirmenin yerini tutmaz. Uzun süredir kendini kötü hissediyorsan bir uzmana danışmak en etkili adımdır. Acil bir durumda 112'yi ara.</p><p>Gizlilik: Kayıtların ve mektupların sadece senin tarayıcında tutulur. Yazdığın metin de tarayıcında analiz edilir; hiçbir sunucuya gönderilmez ve hiçbir yerde saklanmaz. Topluluk ortalamasına katılırsan yalnızca sonuç sayısı, saati ve ülke bilgisi anonim olarak kaydedilir.</p></div>
+   <div class="m"><h3>4. Bu site ne değildir?</h3><p>Bir tanı aracı değildir ve psikolojik ya da tıbbi bir değerlendirmenin yerini tutmaz. Uzun süredir kendini kötü hissediyorsan bir uzmana danışmak en etkili adımdır. Acil bir durumda 112'yi ara.</p><p>Gizlilik: Kayıtların ve mektupların sadece senin tarayıcında tutulur. Yazdığın metin de tarayıcında analiz edilir ve saklanmaz. Tek istisna: “Sonuç yanlış mı?” bölümünden kendi isteğinle gönderdiğin cümle, modeli geliştirmek için anonim olarak kaydedilir. Topluluk ortalamasına katılırsan yalnızca sonuç sayısı, saati ve ülke bilgisi anonim olarak kaydedilir.</p></div>
   </div>
   <details class="lib">
    <summary>Duygu kütüphanesi ve değer aralıkları</summary>
@@ -639,6 +652,40 @@ footer p{margin:8px 0 0}
 <div class="rbar" id="rbar" hidden>
  <div class="wrap"><div class="rb"><span class="rbn" id="rbN">–</span><span class="rbl"><b id="rbL"></b><small id="rbS"></small></span><a class="rbg" href="#olc">Sonucu gör</a><button class="go" id="saveBar">Kaydet</button></div></div>
 </div>
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:820px){.ab{grid-template-columns:1fr;gap:28px}}
+.ab .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ab .links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--plum);color:#fff;text-decoration:none;font-weight:700}
+.fbf{display:grid;gap:12px;background:var(--alt);border-radius:22px;padding:22px}
+.fbf label{font-size:14px;font-weight:700;display:grid;gap:6px}
+.fbf input,.fbf textarea{width:100%;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px}
+.fbf textarea{min-height:120px;resize:vertical}
+.fbf small{color:var(--mute);font-weight:400}
+.fbmsg{min-height:1.4em;margin:0;font-size:15px}
+</style>
+<section id="hakkinda" data-view="hakkinda">
+ <div class="wrap ab">
+  <div>
+   <h2>Hakkında</h2>
+   <p class="lead">“Şu an frekansım kaç?”, Haliç Üniversitesi Yazılım Mühendisliği öğrencisi Tuğba'nın kişisel projesidir.</p>
+   <p>Sitedeki duygu analizi, TREMO veri setiyle eğitilmiş kendi Türkçe duygu modeliyle ve Türkçe bir kural katmanıyla tamamen tarayıcıda yapılır. Kaynak kodu ve modelin eğitim not defteri GitHub'da açık.</p>
+   <div class="links"><a href="https://github.com/tugbacaglar/frekans">GitHub · kaynak kodu</a></div>
+   <p class="hint" style="margin-top:18px">Bu site bir öz-farkındalık aracıdır; tanı koymaz. Acil bir durumda 112'yi ara.</p>
+  </div>
+  <form class="fbf" id="fbf">
+   <h3 style="font-size:22px;margin:0">Bize yaz</h3>
+   <p class="hint" style="margin:0">Öneri, hata, teşekkür… Her mesajı okuyorum.</p>
+   <label>Mesajın<textarea id="fbm" maxlength="2000" required></textarea></label>
+   <label>Adın <small>(isteğe bağlı)</small><input id="fbn" maxlength="80" autocomplete="name"></label>
+   <label>Sana nasıl dönelim? <small>(isteğe bağlı: e-posta ya da Instagram)</small><input id="fbc" maxlength="120"></label>
+   <button class="go" id="fbs">Gönder</button>
+   <p class="fbmsg" id="fbr" aria-live="polite"></p>
+   <p class="hint" style="margin:0">Mesajın ve yazdıysan iletişim bilgin yalnızca site sahibinin görebileceği şekilde saklanır.</p>
+  </form>
+ </div>
+</section>
+
 <footer>
  <div class="wrap">
   <b>frekans.</b>
@@ -957,13 +1004,13 @@ function loadModel(){if(!modelP)modelP=fetch("/model/frekans_model.json").then(r
 async function analyze(t){
  busy=true;$("go").disabled=true;$("go").textContent=analyzer?"Analiz ediliyor…":"Model yükleniyor…";say("");
  try{
-  const A=await loadModel(),r=A(t);
+  const A=await loadModel(),r=A(t);lastText=t;repChoice=null;$("rep").hidden=true;$("repBox").hidden=true;$("repOpen").hidden=false;$("repOk").checked=false;[...$("repOpts").children].forEach(x=>x.classList.remove("on"));
   picked.clear();order=null;
   if(r.crisis){auraLine=null;render();say("Yazdıkların çok ağır bir yükü anlatıyor gibi. Bunu tek başına taşımak zorunda değilsin: şimdi güvendiğin biriyle konuş, acil bir durumdaysan 112'yi ara.",true);return}
   r.items.forEach(it=>{const ex=find(it.n);if(ex)picked.set(it.n,{n:it.n,a:ex.a,b:ex.b,w:it.w,why:it.model?it.why:"“"+it.why+"”"})});
   auraLine=r.line;
-  if(!picked.size){render();say("Yazdıklarından bir duygu çıkaramadım. Biraz daha anlatır mısın ya da aşağıdaki listeden seçer misin?");return}
-  render();say(r.comment||"");
+  if(!picked.size){$("rep").hidden=false;render();say("Yazdıklarından bir duygu çıkaramadım. Biraz daha anlatır mısın ya da aşağıdaki listeden seçer misin?");return}
+  render();say(r.comment||"");$("rep").hidden=false;
   if(curView!=="olc")location.hash="#olc";document.getElementById("olc").scrollIntoView();
  }catch(e){
   say("Model şu an yüklenemedi. Metin kutusunun altındaki listeden seçebilirsin.");console.warn(e);
@@ -1342,6 +1389,30 @@ async function pushPulse(c){
 }
 try{const v=localStorage.getItem("frekans-share");if(v==="0")$("shareCk").checked=false}catch(e){}
 $("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-share",$("shareCk").checked?"1":"0")}catch(e){}});
+/* ===== iletişim ve yanlış sonuç bildirimi ===== */
+$("fbf").addEventListener("submit",async e=>{
+ e.preventDefault();const m=$("fbm").value.trim();if(m.length<3){$("fbr").textContent="Biraz daha yazar mısın?";return}
+ $("fbs").disabled=true;$("fbr").textContent="Gönderiliyor…";
+ try{const r=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"message",message:m,name:$("fbn").value,contact:$("fbc").value})});
+  if(r.ok){$("fbf").reset();$("fbr").textContent="Teşekkürler, mesajın ulaştı ✓"}else $("fbr").textContent=r.status===429?"Çok sık gönderildi, biraz sonra tekrar dene.":"Şu an gönderilemedi, birazdan tekrar dene."}
+ catch(x){$("fbr").textContent="Bağlantı kurulamadı, birazdan tekrar dene."}
+ $("fbs").disabled=false;
+});
+let lastText="",repChoice=null;
+const REP_OPTS=["mutluluk","üzüntü","korku","öfke","tiksinme","şaşırma","nötr","diğer"];
+$("repOpts").innerHTML=REP_OPTS.map(o=>`<button type="button" data-o="${o}">${o}</button>`).join("");
+const repReady=()=>{$("repSend").disabled=!(repChoice&&$("repOk").checked)};
+$("repOpts").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;repChoice=b.dataset.o;[...$("repOpts").children].forEach(x=>x.classList.toggle("on",x===b));repReady()});
+$("repOk").addEventListener("change",repReady);
+$("repOpen").addEventListener("click",()=>{$("repBox").hidden=false;$("repOpen").hidden=true;$("repMsg").textContent=""});
+$("repCancel").addEventListener("click",()=>{$("repBox").hidden=true;$("repOpen").hidden=false});
+$("repSend").addEventListener("click",async()=>{
+ $("repSend").disabled=true;$("repMsg").textContent="Gönderiliyor…";
+ try{const r=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"report",text:lastText,predicted:[...picked.keys()],correct:repChoice})});
+  if(r.ok){$("repMsg").textContent="Teşekkürler! Bu, modelin bir sonraki sürümünü eğitmek için kullanılacak.";$("repOk").checked=false;setTimeout(()=>{$("repBox").hidden=true;$("rep").hidden=true},2500)}
+  else{$("repMsg").textContent="Şu an gönderilemedi.";repReady()}}
+ catch(x){$("repMsg").textContent="Bağlantı kurulamadı.";repReady()}
+});
 /* ===== sayfa yönlendirme: menüden seçilen bölüm gösterilir ===== */
 const VIEWS=new Set([...document.querySelectorAll("[data-view]")].map(x=>x.dataset.view));
 let curView=null;
@@ -1382,7 +1453,7 @@ if(!calm){
 render();drawLog();drawLetters();drawDet();drawProg();drawHerkes();
 
 sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);
-$("mode").textContent="Yazdığın metin, kendi eğittiğimiz Türkçe duygu modeliyle tarayıcında analiz edilir; hiçbir yere gönderilmez. Sonra yoğunlukları ayarlayabilir, yanlış olanı × ile kaldırabilirsin.";
+$("mode").textContent="Yazdığın metin, kendi eğittiğimiz Türkçe duygu modeliyle tarayıcında analiz edilir; sen göndermedikçe hiçbir yere gitmez. Sonra yoğunlukları ayarlayabilir, yanlış olanı × ile kaldırabilirsin.";
 setTimeout(loadModel,2500);
 }
 </script>

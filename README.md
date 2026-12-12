@@ -8,6 +8,8 @@ Duygularını yaz, kendi eğittiğimiz Türkçe duygu modeli ruh halini analiz e
 index.html        Sitenin tamamı (HTML + CSS + JS, framework yok)
 model/frekans_model.json  Tarayıcıda çalışan duygu modeli (TF-IDF + lojistik regresyon)
 api/pulse.js      Anonim topluluk ortalaması (Upstash Redis)
+api/feedback.js   İletişim mesajları ve "sonuç yanlış" bildirimleri
+admin.html        Mesajları ve bildirimleri görmek için yönetim sayfası (ADMIN_KEY ile)
 lib/redis.js      Redis istemcisi + hız sınırı
 manifest.webmanifest, icon-*.png  Ana ekrana eklenebilir uygulama (PWA)
 sitemap.xml, robots.txt, og.png   SEO ve paylaşım önizlemesi
@@ -64,7 +66,12 @@ TREMO yalnızca ticari olmayan kullanım içindir.
 
 Redis bağlanmadan da site çalışır; sadece bu bölüm "yakında açılacak" der. Ülke bilgisi Vercel'in `x-vercel-ip-country` başlığından gelir; Türkiye'den en az 3 kişi katılınca başlık "Türkiye şu an nasıl?" olur.
 
-### 4. (İsteğe bağlı) Alan adı
+### 4. Yönetim sayfası
+1. Vercel → proje → **Settings → Environment Variables** → `ADMIN_KEY` adında, kimsenin tahmin edemeyeceği uzun bir değer ekle → **Redeploy**.
+2. `site-adresin/admin.html` sayfasında bu anahtarla gelen mesajları ve yanlış sonuç bildirimlerini görürsün.
+3. Bildirimleri **CSV olarak kopyala** düğmesiyle alıp modelin bir sonraki sürümünü eğitirken kullanabilirsin.
+
+### 5. (İsteğe bağlı) Alan adı
 Vercel → proje → **Settings → Domains** → kendi alan adını ekle.
 
 ## Maliyet ve gizlilik
@@ -72,6 +79,8 @@ Vercel → proje → **Settings → Domains** → kendi alan adını ekle.
 - Site tamamen ücretsiz çalışır: Vercel Hobby + Upstash ücretsiz plan. Yapay zekâ API'si kullanılmaz.
 - Kullanıcının yazdığı metin tarayıcıda analiz edilir, hiçbir yere gönderilmez ve saklanmaz. Günlük, mektuplar ve 21 günlük program kullanıcının tarayıcısında (localStorage) durur.
 - Topluluk için saklananlar: anonim cihaz kimliği, sonuç sayısı, zaman ve ülke kodu. Kişi başı saatte 20 kayıt sınırı vardır.
+- "Sonuç yanlış mı?" bildirimi yalnızca kullanıcı onay kutusunu işaretleyip gönderirse kaydedilir: cümle, modelin tahmini ve kullanıcının seçtiği doğru duygu.
+- İletişim formundaki mesajlar ve isteğe bağlı iletişim bilgisi yalnızca `ADMIN_KEY` ile görülebilir.
 
 ## Kaynak ve sorumluluk notu
 

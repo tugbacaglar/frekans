@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>frekans. · yönetim</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c15);--ink:light-dark(#22101d,#f8e9f0);--mute:light-dark(#6e4c64,#c7a6bb);--line:light-dark(#efd3df,#4a2742);--pink:#e8457f;--alt:light-dark(#fbf1f5,#211320)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px}
+h1{margin:0 0 4px}h2{margin:28px 0 8px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+input{min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;font-size:16px;background:var(--bg);color:var(--ink);min-width:240px}
+button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;cursor:pointer}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--alt)}
+.mute{color:var(--mute)}.stats{display:flex;gap:24px;flex-wrap:wrap}.stats b{display:block;font-size:28px;color:var(--pink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>frekans. · yönetim</h1>
+ <p class="mute">Gelen mesajlar ve “sonuç yanlış” bildirimleri. Anahtar, Vercel'deki ADMIN_KEY değeridir.</p>
+ <form id="f"><input id="k" type="password" placeholder="Yönetim anahtarı" autocomplete="current-password" required><button>Göster</button><button type="button" id="csv" hidden>Bildirimleri CSV olarak kopyala</button></form>
+ <p id="msg" class="mute"></p>
+ <div id="out"></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>new Date(t).toLocaleString("tr-TR",{dateStyle:"medium",timeStyle:"short"});
+let data=null;
+try{$("k").value=sessionStorage.getItem("fk")||""}catch(e){}
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();$("msg").textContent="Yükleniyor…";
+ const r=await fetch("/api/feedback?key="+encodeURIComponent($("k").value),{cache:"no-store"});
+ if(!r.ok){$("msg").textContent=r.status===401?"Anahtar yanlış ya da ADMIN_KEY tanımlı değil.":"Veri alınamadı ("+r.status+").";return}
+ try{sessionStorage.setItem("fk",$("k").value)}catch(e){}
+ data=await r.json();$("msg").textContent="";$("csv").hidden=!data.reports.length;
+ const by={};data.reports.forEach(x=>by[x.correct]=(by[x.correct]||0)+1);
+ $("out").innerHTML=`<div class="stats"><div><b>${data.messages.length}</b>mesaj</div><div><b>${data.reports.length}</b>bildirim</div>${Object.entries(by).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join("")}</div>
+ <h2>Mesajlar</h2><div class="scroll"><table><tr><th>Tarih</th><th>Mesaj</th><th>Ad</th><th>İletişim</th><th>Ülke</th></tr>${data.messages.map(m=>`<tr><td>${esc(fmt(m.t))}</td><td>${esc(m.message)}</td><td>${esc(m.name)}</td><td>${esc(m.contact)}</td><td>${esc(m.c)}</td></tr>`).join("")||'<tr><td colspan="5" class="mute">Henüz mesaj yok.</td></tr>'}</table></div>
+ <h2>Yanlış sonuç bildirimleri</h2><div class="scroll"><table><tr><th>Tarih</th><th>Cümle</th><th>Model ne dedi</th><th>Doğrusu</th></tr>${data.reports.map(x=>`<tr><td>${esc(fmt(x.t))}</td><td>${esc(x.text)}</td><td>${esc((x.predicted||[]).join(", "))}</td><td><b>${esc(x.correct)}</b></td></tr>`).join("")||'<tr><td colspan="4" class="mute">Henüz bildirim yok.</td></tr>'}</table></div>`;
+});
+$("csv").addEventListener("click",async()=>{
+ const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
+ const csv="text,label,predicted,date\n"+data.reports.map(x=>[q(x.text),q(x.correct),q((x.predicted||[]).join("|")),q(new Date(x.t).toISOString())].join(",")).join("\n");
+ try{await navigator.clipboard.writeText(csv);$("msg").textContent="CSV panoya kopyalandı. Not defterine yapıştırıp yeni eğitim verisi olarak kullanabilirsin."}catch(e){$("msg").textContent="Kopyalanamadı."}
+});
+}
+</script>
+</body>
+</html>

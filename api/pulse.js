@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       await pipeline([["HSET", "pulse:last", id, row], ["LPUSH", "pulse:log", row], ["LTRIM", "pulse:log", "0", "9999"]]);
       return res.status(200).json(await summary());
     }
-    res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
+    res.setHeader("Cache-Control", "no-store");
     return res.status(200).json(await summary());
   } catch (e) {
     console.error(e);

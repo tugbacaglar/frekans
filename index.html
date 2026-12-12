@@ -795,7 +795,7 @@ const ro=new ResizeObserver(drawChart);ro.observe($("chart"));
 $("saveBtn").addEventListener("click",()=>{
  if(!cur)return;
  logs.push({t:Date.now(),mid:cur.mid,lo:cur.lo,hi:cur.hi,items:[...picked.keys()]});store(KL,logs);drawLog();pushPulse(cur);
- $("saveBtn").textContent="Kaydedildi ✓";setTimeout(()=>$("saveBtn").textContent="Şu anki ölçümü kaydet",1800);
+ $("saveBtn").textContent="Kaydedildi ✓";setTimeout(()=>$("saveBtn").textContent="Şu anki ölçümü kaydet",4500);
 });
 $("log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){logs=logs.filter(x=>x.t!==+b.dataset.del);store(KL,logs);drawLog()}});
 $("exp").addEventListener("click",async()=>{
@@ -1108,10 +1108,14 @@ function drawHerkes(){
  const hrs=[...Array(24)].map((_,i)=>S.hours[((i-off)%24+24)%24]||{m:0,n:0});
  $("hours").innerHTML=hrs.map((x,i)=>`<i class="${i===hn?"on":""}" style="height:${x.n?Math.max(4,(+x.m)/700*100):2}%" title="${String(i).padStart(2,"0")}:00 · ${x.n?(+x.m)+" ("+(+x.n)+" ölçüm)":"veri yok"}"></i>`).join("");
 }
-async function loadPulse(){try{const r=await fetch("/api/pulse");if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}}
+async function loadPulse(){try{const r=await fetch("/api/pulse",{cache:"no-store"});if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}}
 async function pushPulse(c){
  if(!$("shareCk").checked)return;
- try{const r=await fetch("/api/pulse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:anonId,mid:c.mid})});if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}
+ const msg=t=>{$("hSub").textContent=t};
+ try{const r=await fetch("/api/pulse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:anonId,mid:c.mid})});
+  if(r.ok){PS=await r.json();drawHerkes();$("saveBtn").textContent="Kaydedildi ✓ · topluluğa eklendi"}
+  else{let j={};try{j=await r.json()}catch(x){}$("saveBtn").textContent="Kaydedildi ✓ · topluluğa eklenemedi ("+r.status+")";console.warn("pulse",r.status,j)}
+ }catch(e){$("saveBtn").textContent="Kaydedildi ✓ · topluluğa bağlanılamadı";console.warn(e)}
 }
 try{const v=localStorage.getItem("frekans-share");if(v==="0")$("shareCk").checked=false}catch(e){}
 $("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-share",$("shareCk").checked?"1":"0")}catch(e){}});

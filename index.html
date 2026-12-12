@@ -534,10 +534,10 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <div id="detBody"></div>
   </div>
   <details class="io">
-   <summary>Kayıtlarımı dışa / içe aktar</summary>
-   <p class="hint">Başka bir cihaza taşımak için: dışa aktarılan metni kopyala, diğer cihazda bu kutuya yapıştırıp içe aktar.</p>
-   <textarea id="ioTxt" aria-label="Kayıt verisi"></textarea>
-   <div class="acts"><button class="ghost" id="exp">Kopyala</button><button class="ghost" id="imp">İçe aktar</button><button class="ghost" id="wipe">Tüm kayıtları sil</button></div>
+   <summary>Kayıtlarını yedekle veya başka cihaza taşı</summary>
+   <p class="hint">Kayıtların yalnızca bu tarayıcıda saklanır. Başka bir cihaza taşımak için yedeği indir, diğer cihazda “Yedekten yükle”yi seçip o dosyayı aç.</p>
+   <input type="file" id="ioFile" accept=".json,application/json" hidden>
+   <div class="acts"><button class="ghost" id="exp">Yedeği indir</button><button class="ghost" id="imp">Yedekten yükle</button><button class="ghost" id="wipe">Tüm kayıtları sil</button></div>
    <p class="hint" id="ioMsg"></p>
   </details>
  </div>
@@ -1182,16 +1182,19 @@ $("saveBtn").addEventListener("click",()=>{
 });
 ["saveTop","saveHer","saveBar"].forEach(id=>$(id).addEventListener("click",()=>{if($("saveBtn").disabled)return;$("shareCk").checked=true;$("saveBtn").click();$(id).textContent="Kaydedildi ✓";}));
 $("log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){logs=logs.filter(x=>x.t!==+b.dataset.del);store(KL,logs);drawLog()}});
-$("exp").addEventListener("click",async()=>{
- const t=JSON.stringify(logs);$("ioTxt").value=t;
- try{await navigator.clipboard.writeText(t);$("ioMsg").textContent="Kopyalandı. Diğer cihazda bu kutuya yapıştır."}catch(e){$("ioMsg").textContent="Otomatik kopyalanamadı; kutudaki metni elle kopyala."}
+$("exp").addEventListener("click",()=>{
+ if(!logs.length){$("ioMsg").textContent="Henüz kayıtlı bir ölçümün yok.";return}
+ const u=URL.createObjectURL(new Blob([JSON.stringify(logs)],{type:"application/json"})),a=document.createElement("a");
+ a.href=u;a.download="frekans-kayitlarim-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+ $("ioMsg").textContent=logs.length+" kayıt indirildi.";
 });
-$("imp").addEventListener("click",()=>{
- try{const v=JSON.parse($("ioTxt").value);if(!Array.isArray(v))throw 0;
+$("imp").addEventListener("click",()=>$("ioFile").click());
+$("ioFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const v=JSON.parse(await f.text());if(!Array.isArray(v))throw 0;
   const have=new Set(logs.map(x=>x.t));let n=0;
   v.forEach(x=>{if(x&&isFinite(+x.t)&&isFinite(+x.mid)&&!have.has(+x.t)){logs.push({t:+x.t,mid:+x.mid,lo:+x.lo||+x.mid,hi:+x.hi||+x.mid,items:Array.isArray(x.items)?x.items.map(String).slice(0,10):[]});n++}});
   store(KL,logs);drawLog();$("ioMsg").textContent=n+" kayıt eklendi.";
- }catch(e){$("ioMsg").textContent="Bu metin geçerli bir kayıt verisi değil."}
+ }catch(e){$("ioMsg").textContent="Bu dosya bir frekans yedeği değil."}
 });
 $("wipe").addEventListener("click",()=>{
  if($("wipe").dataset.sure){logs=[];store(KL,logs);drawLog();$("wipe").textContent="Tüm kayıtları sil";delete $("wipe").dataset.sure;$("ioMsg").textContent="Kayıtlar silindi."}

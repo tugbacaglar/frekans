@@ -207,6 +207,15 @@ nav a.on{background:#ffffff22;color:#fff}
 .snd{margin-top:14px}.snd #sndBtn{min-height:36px;padding:0 14px;font-size:14px;font-weight:600}
 .snd #sndTxt{display:none}
 @media(max-width:560px){.cta{border-radius:20px;padding:12px}}
+.kvkk{padding:56px 0 72px}.kvkk .wrap{max-width:900px}
+.kvkk h3{font-size:20px;margin:30px 0 8px}.kvkk p,.kvkk li{line-height:1.7}.kvkk ul{padding-left:20px;margin:8px 0}
+.kvkk a,.fbok a,#rep .share a{color:var(--pink);font-weight:600}
+.ktab{overflow-x:auto;margin:10px 0 14px;border:1px solid var(--line);border-radius:16px}
+.ktab table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+.ktab th,.ktab td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ktab th{background:var(--alt);font-weight:700}.ktab tr:last-child td{border-bottom:0}
+.flinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px!important}.flinks a{color:#fff;opacity:.85;text-decoration:none}.flinks a:hover{opacity:1;text-decoration:underline}
+.fbf .fbok{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.5;font-weight:500;color:var(--mute);min-height:0}.fbf .fbok input{width:18px!important;height:18px;min-height:0!important;flex:none;margin:2px 0 0;padding:0;accent-color:var(--pink)}
 </style>
 <header class="hero" id="olc" data-view="olc">
  <canvas id="wx" aria-hidden="true"></canvas>
@@ -289,7 +298,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
    <div class="repbox" id="repBox" hidden>
     <p style="margin:0 0 8px">Asıl hissettiğin hangisiydi?</p>
     <div class="repopts" id="repOpts"></div>
-    <label class="share" style="margin-top:6px"><input type="checkbox" id="repOk"> Yazdığım cümleyi, modeli geliştirmek için anonim olarak gönder</label>
+    <label class="share" style="margin-top:6px"><input type="checkbox" id="repOk"> <span>Yazdığım cümleyi, modeli geliştirmek için anonim olarak gönder. <a href="#gizlilik">Ayrıntılar</a></span></label>
     <div class="acts"><button class="go" id="repSend" type="button" disabled>Gönder</button><button class="ghost" id="repCancel" type="button">Vazgeç</button></div>
     <p class="hint" id="repMsg" style="margin:6px 0 0"></p>
    </div>
@@ -743,6 +752,7 @@ footer p{margin:8px 0 0}
    <label>Mesajınız<textarea id="fbm" maxlength="2000" required></textarea></label>
    <label>Adınız <small>(isteğe bağlı)</small><input id="fbn" maxlength="80" autocomplete="name"></label>
    <label>E-posta adresiniz <small>(isteğe bağlı, yanıt almak isterseniz)</small><input id="fbc" type="email" maxlength="120" autocomplete="email"></label>
+   <label class="share fbok"><input type="checkbox" id="fbok" required> <span><a href="#gizlilik">Aydınlatma metnini</a> okudum; mesajımın ve iletişim bilgilerimin yanıtlanmak amacıyla yurt dışındaki sunucularda saklanmasına onay veriyorum.</span></label>
    <button class="go" id="fbs">Gönder</button>
    <p class="fbmsg" id="fbr" aria-live="polite"></p>
    <p class="hint" style="margin:0">Mesajınız ve iletişim bilgileriniz yalnızca site yönetimi tarafından görüntülenir ve üçüncü kişilerle paylaşılmaz.</p>
@@ -750,10 +760,57 @@ footer p{margin:8px 0 0}
  </div>
 </section>
 
+<section id="gizlilik" data-view="gizlilik" class="kvkk">
+ <div class="wrap">
+  <h2>Gizlilik ve KVKK Aydınlatma Metni</h2>
+  <p class="lead">Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca, “Şu an frekansım kaç?” sitesini kullanırken hangi verilerin, hangi amaçla ve nasıl işlendiğini açıklar. Kısaca: duygu analiziniz cihazınızda yapılır; yazdığınız metinler siz açıkça göndermedikçe hiçbir sunucuya ulaşmaz.</p>
+  <p class="hint">Son güncelleme: 12 Aralık 2026</p>
+
+  <h3>1. Veri sorumlusu</h3>
+  <p>Site, kâr amacı gütmeyen bireysel bir proje olarak yönetilmektedir. KVKK kapsamındaki tüm soru ve başvurularınızı <a href="#hakkinda">Hakkında</a> sayfasındaki iletişim formu aracılığıyla iletebilirsiniz.</p>
+
+  <h3>2. Yalnızca cihazınızda kalan veriler</h3>
+  <p>Aşağıdaki veriler tarayıcınızın yerel depolamasında tutulur ve hiçbir sunucuya gönderilmez; site yönetiminin bu verilere erişimi yoktur:</p>
+  <ul>
+   <li>Duygu kutusuna yazdığınız metinler ve bunların analizi,</li>
+   <li>Ölçüm günlüğünüz, kendinize yazdığınız mektuplar ve 21 günlük program ilerlemeniz,</li>
+   <li>Tema tercihiniz ve topluluk ortalaması için rastgele oluşturulan cihaz kimliği.</li>
+  </ul>
+  <p>Bu verileri Günlük sayfasındaki “Tüm kayıtları sil” düğmesiyle ya da tarayıcınızın site verilerini temizleyerek dilediğiniz zaman silebilirsiniz. Mikrofonla yazma özelliği, tarayıcınızın kendi konuşma tanıma hizmetini kullanır; ses kaydınız bu siteye ulaşmaz.</p>
+
+  <h3>3. Sunucuya gönderilen veriler</h3>
+  <div class="ktab"><table>
+   <thead><tr><th>Veri</th><th>Ne zaman gönderilir?</th><th>Amaç</th><th>Hukuki sebep</th><th>Saklama</th></tr></thead>
+   <tbody>
+    <tr><td><b>Topluluk ortalaması</b><br>Ölçüm sonucu (yalnızca sayı), zaman, ülke kodu, rastgele cihaz kimliği. Metniniz ve duygularınız gönderilmez.</td><td>Ölçümünüzü kaydedip topluluk ortalamasına eklediğinizde</td><td>Topluluk ve Türkiye ortalamasını hesaplamak</td><td>Meşru menfaat (KVKK m.5/2-f); veri kimliğinizi belirlemeye elverişli değildir</td><td>En fazla son 10.000 kayıt; eskiler otomatik silinir</td></tr>
+    <tr><td><b>“Sonuç yanlış mı?” bildirimi</b><br>Yazdığınız cümle, modelin tahmini, seçtiğiniz doğru duygu, isteğe bağlı not, ülke kodu.</td><td>Yalnızca onay kutusunu işaretleyip “Gönder”e bastığınızda</td><td>Duygu modelini geliştirmek</td><td>Açık rıza (KVKK m.5/1 ve m.6)</td><td>En fazla son 5.000 bildirim</td></tr>
+    <tr><td><b>İletişim mesajı</b><br>Mesajınız, isteğe bağlı adınız ve e-posta adresiniz, ülke kodu.</td><td>İletişim formunu onaylayıp gönderdiğinizde</td><td>Mesajınızı yanıtlamak, siteyi iyileştirmek</td><td>Açık rıza (KVKK m.5/1)</td><td>En fazla son 1.000 mesaj; talebiniz hâlinde hemen silinir</td></tr>
+   </tbody>
+  </table></div>
+  <p>Duygu durumunuza ilişkin ifadeler özel nitelikli kişisel veri (sağlık verisi) sayılabileceğinden, bildirim metinlerine adınız gibi kimliğinizi ortaya çıkaracak bilgiler yazmamanızı rica ederiz. Bu veriler satılmaz, reklam amacıyla kullanılmaz ve üçüncü kişilerle paylaşılmaz.</p>
+
+  <h3>4. Güvenlik ve IP adresi</h3>
+  <p>IP adresiniz kaydedilmez. Formların kötüye kullanılmasını önlemek için IP adresinizden geri döndürülemez bir özet oluşturulur ve en fazla 1 saat tutulur. Sitenin tüm bağlantıları HTTPS ile şifrelenir; kayıtlara yalnızca şifreyle korunan yönetim paneli üzerinden erişilebilir.</p>
+
+  <h3>5. Yurt dışına aktarım</h3>
+  <p>Site Vercel Inc. altyapısında barındırılır ve sunucuya gönderilen veriler Upstash Inc. veritabanında saklanır; bu hizmet sağlayıcıların sunucuları yurt dışında bulunabilir. Bildirim ve iletişim formlarında verdiğiniz onay, verilerinizin bu amaçla yurt dışındaki sunucularda saklanmasına yönelik açık rızanızı da kapsar (KVKK m.9). Yazı tipleri Google Fonts üzerinden yüklenir; bu sırada tarayıcınız Google sunucularına bağlanır.</p>
+
+  <h3>6. Çerezler</h3>
+  <p>Reklam, analitik ya da takip çerezi kullanılmaz. Site yalnızca yukarıda açıklanan yerel depolamayı kullanır.</p>
+
+  <h3>7. Haklarınız</h3>
+  <p>KVKK’nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini ya da yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz. Onayınızı dilediğiniz zaman geri alabilirsiniz. Başvurularınız en geç 30 gün içinde yanıtlanır.</p>
+
+  <h3>8. Önemli not</h3>
+  <p>Bu site bir öz-farkındalık aracıdır; sağlık hizmeti sunmaz, tanı koymaz ve tedavi önermez. Acil bir durumda 112’yi arayın.</p>
+ </div>
+</section>
+
 <footer>
  <div class="wrap">
   <b>frekans.</b>
   <p>Bir öz-farkındalık aracıdır; tanı koymaz, tedavi önermez. Kendine zarar verme düşüncen varsa ya da acil bir durumdaysan 112'yi ara.</p>
+  <p class="flinks"><a href="#gizlilik">Gizlilik ve KVKK</a><a href="#hakkinda">İletişim</a><a href="#yontem">Yöntem</a></p>
  </div>
 </footer>
 
@@ -978,7 +1035,22 @@ const CRISIS = /intihar|kendimi öldür|ölmek istiyorum|yaşamak istemiyorum|ke
 function trLow(s) { return String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase(); }
 
 function makeAnalyzer(predict) {
+  // Zıtlık bağlaçlarıyla ("ama", "fakat"...) ayrılan parçaları ayrı ayrı analiz edip birleştir:
+  // "güzel bir gün değildi ama akşam mutlu oldum" -> üzüntü + mutluluk
+  const CONTRAST = /\s*(?:[,;]\s*)?\b(?:ama|fakat|ancak|lakin|yine de|buna rağmen|öte yandan)\b\s*/i;
   return function analyze(text) {
+    const parts = String(text).split(CONTRAST).map((x) => x.trim()).filter(Boolean);
+    if (parts.length < 2) return analyzeOne(text);
+    const rs = parts.map((x) => analyzeOne(x, true));
+    if (rs.some((r) => r.crisis)) return { crisis: true, items: [] };
+    const merged = new Map();
+    rs.forEach((r) => r.items.forEach((it) => { const ex = merged.get(it.n); if (!ex || it.w > ex.w) merged.set(it.n, it); }));
+    const items = [...merged.values()].slice(0, 6);
+    const probs = {};
+    rs.forEach((r) => { for (const k in r.probs) probs[k] = (probs[k] || 0) + r.probs[k] / rs.length; });
+    return { crisis: false, items, probs, negNote: rs.some((r) => r.negNote), line: sceneLine(items), comment: commentFor(items) };
+  };
+  function analyzeOne(text, strict) {
     const low = trLow(text);
     const clean = low.replace(/[^a-zçğıöşüâîû0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     const toks = clean.split(" ").filter(Boolean);
@@ -1009,6 +1081,7 @@ function makeAnalyzer(predict) {
       const gre = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
       let m = null, idx = 0;
       for (const mm of clean.matchAll(gre)) {
+        if (mm.index > 0 && clean[mm.index - 1] !== " ") continue; // kelime ortası değil ("umutluyum" içindeki "mutluyum")
         const endPos = mm.index + mm[0].replace(/\s+$/, "").length;
         const ti = tokenIndexAt(Math.max(mm.index, endPos - 1));
         const stemLen = Math.max(0, endPos - (clean.lastIndexOf(" ", endPos - 1) + 1));
@@ -1050,10 +1123,11 @@ function makeAnalyzer(predict) {
       const fam = cls === "tiksinme" || cls === "şaşırma" ? cls : cls;
       if (famPresent.has(fam)) return; // daha özel bir madde zaten var (ör. özlem > üzüntü)
       const emoCount = [...found.values()].filter((x) => !["fiziksel", "etkinlik"].includes(x.fam) && !x.model).length;
-      const need = emoCount >= 2 ? 1.1 : emoFound ? 0.8 : found.size ? 0.55 : rank === 0 ? 0.4 : 0.45;
+      const need = (emoCount >= 2 ? 1.1 : emoFound ? 0.8 : found.size ? 0.55 : rank === 0 ? 0.4 : 0.45) + (strict ? 0.3 : 0); // parçalarda model daha temkinli
       if (p < need) return;
       if (negNote && p < 0.5) return;
       if (r.known < 3) return; // model metinden neredeyse hiçbir şey tanımadı
+      if (strict && !found.size && !toks.some((t) => Object.values(CLASS_STEMS).some((re) => re.test(t)))) return; // duygu sözcüğü olmayan parçada modele tek başına güvenme
       const w = Math.max(1, Math.min(5, (p >= 0.9 ? 4 : p >= 0.65 ? 3 : 2) + globalUp - globalDown));
       found.set(CLASS_ITEM[cls], { n: CLASS_ITEM[cls], w, fam: cls, why: `model: %${Math.round(p * 100)} ${cls}`, model: true });
     });
@@ -1551,7 +1625,7 @@ $("shareCk").addEventListener("change",()=>{try{localStorage.setItem("frekans-sh
  }}
 /* ===== iletişim ve yanlış sonuç bildirimi ===== */
 $("fbf").addEventListener("submit",async e=>{
- e.preventDefault();const m=$("fbm").value.trim();if(m.length<3){$("fbr").textContent="Lütfen mesajınızı yazın.";return}
+ e.preventDefault();const m=$("fbm").value.trim();if(m.length<3){$("fbr").textContent="Lütfen mesajınızı yazın.";return}if(!$("fbok").checked){$("fbr").textContent="Göndermek için aydınlatma metnine onay vermeniz gerekir.";return}
  $("fbs").disabled=true;$("fbr").textContent="Gönderiliyor…";
  try{const r=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"message",message:m,name:$("fbn").value,contact:$("fbc").value})});
   if(r.ok){$("fbf").reset();$("fbr").textContent="Mesajınız iletildi. Teşekkür ederiz."}else $("fbr").textContent=r.status===429?"Çok sayıda mesaj gönderildi. Lütfen daha sonra tekrar deneyin.":"Mesajınız şu anda gönderilemedi. Lütfen daha sonra tekrar deneyin."}

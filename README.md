@@ -39,6 +39,9 @@ Tahmin kodu (`index.html` içinde `makeModel`) scikit-learn çıktısıyla bireb
 Bu yüzden modelin üstüne Türkçe bir kural katmanı eklendi: olumsuzlama ("değil", "-mıyor", "-madım") olasılıkları düzeltir, "çok/biraz" gibi
 kelimeler yoğunluğu ayarlar, model sınıflarında olmayan durumlar (özlem, stres, yorgunluk, grip, spor...) kalıplarla yakalanır.
 Kendine zarar verme ifadeleri ayrıca tespit edilip yardım mesajı gösterilir.
+Olumsuzluk 3 kelimeye kadar uzakta da yakalanır ("güzel bir gün **değildi**"). Zıtlık bağlaçlarıyla ("ama", "fakat", "yine de")
+kurulan karışık cümleler parçalara ayrılıp her parça ayrı analiz edilir ve sonuçlar birleştirilir
+("güzel bir gün değildi **ama** akşam mutlu oldum" → üzüntü + mutluluk). Parçalarda model daha temkinli eşiklerle çalışır.
 
 TREMO yalnızca ticari olmayan kullanım içindir.
 
@@ -81,6 +84,8 @@ Vercel → proje → **Settings → Domains** → kendi alan adını ekle.
 - Topluluk için saklananlar: anonim cihaz kimliği, sonuç sayısı, zaman ve ülke kodu. Kişi başı saatte 20 kayıt sınırı vardır.
 - "Sonuç yanlış mı?" bildirimi yalnızca kullanıcı onay kutusunu işaretleyip gönderirse kaydedilir: cümle, modelin tahmini ve kullanıcının seçtiği doğru duygu.
 - İletişim formundaki mesajlar ve isteğe bağlı iletişim bilgisi yalnızca `ADMIN_KEY` ile görülebilir.
+- IP adresi saklanmaz; hız sınırı için yalnızca SHA-256 özeti en fazla 1 saat tutulur.
+- Sitede KVKK m.10 uyarınca bir aydınlatma metni (`#gizlilik`) bulunur; iletişim formu ve bildirimler açık rıza onay kutusuyla gönderilir.
 
 ## Kaynak ve sorumluluk notu
 

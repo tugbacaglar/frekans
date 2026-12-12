@@ -1,0 +1,62 @@
+{
+  "_açıklama": "Her satır, sitede gerçekten yaşanmış ya da yaşanabilecek zor bir cümledir. has: mutlaka bulunması gereken duygular, not: bulunmaması gerekenler, range: indeksin olması gereken aralık, crisis: 112 mesajı çıkmalı, empty: hiçbir duygu çıkarılmamalı, todo: bilinen ve henüz çözülmemiş sınır.",
+  "groups": {
+    "Temel duygular": [
+      { "text": "bugün çok mutluyum", "has": ["mutluluk"], "range": [450, 600] },
+      { "text": "kendimi çok yalnız hissediyorum", "has": ["yalnızlık"], "range": [40, 120] },
+      { "text": "bugün sinirliyim, herkes beni kızdırdı", "has": ["öfke"], "range": [120, 180] },
+      { "text": "yarınki sınav yüzünden çok kaygılıyım", "has": ["kaygı"], "range": [80, 130] },
+      { "text": "minnettarım, her şey için şükrediyorum", "has": ["minnettarlık"], "range": [480, 620] },
+      { "text": "doğada yürüyüş yaptım, çok huzurluyum", "has": ["huzur", "doğa yürüyüşü"], "range": [450, 650] },
+      { "text": "grip oldum, başım ağrıyor", "has": ["grip", "baş ağrısı"], "range": [60, 140] },
+      { "text": "çok yorgunum, uykusuzum", "has": ["yorgunluk", "uykusuzluk"], "not": ["öfke"] }
+    ],
+    "Kelime içi eşleşme hataları": [
+      { "text": "eski sevgilimi özledim", "has": ["özlem"], "not": ["sevgi", "mutluluk"], "range": [50, 130], "neden": "'sevgilim' içindeki 'sev' sevgi sayılıyordu" },
+      { "text": "sevgilimle çok mutluyum", "has": ["mutluluk"], "not": ["sevgi"] },
+      { "text": "bugün umutluyum", "has": ["umut"], "not": ["mutluluk"], "neden": "'umutluyum' içindeki 'mutluyum' mutluluk sayılıyordu" },
+      { "text": "canım sıkkın ama yine de umutluyum", "has": ["üzüntü", "umut"], "not": ["mutluluk"] }
+    ],
+    "Olumsuzlama": [
+      { "text": "mutlu değilim", "has": ["üzüntü"], "not": ["mutluluk"], "range": [40, 130] },
+      { "text": "bugün hiç mutlu değilim açıkçası", "not": ["mutluluk"], "range": [40, 130] },
+      { "text": "çok güzel bir gün değildi", "not": ["mutluluk"], "range": [40, 130], "neden": "olumsuzluk 3 kelime sonra geliyor; 530 çıkıyordu" },
+      { "text": "bugün hava güzel değil, keyfim yok", "not": ["mutluluk"], "range": [40, 130] },
+      { "text": "pek iyi bir hafta değil, yorgunum", "has": ["yorgunluk"], "not": ["mutluluk"] },
+      { "text": "korkmuyorum artık", "not": ["korku"], "neden": "olumsuzlanan sınıf normalizasyondan sonra yine öne çıkıyordu" },
+      { "text": "sınav kötü değildi, rahatladım", "has": ["rahatlama"], "not": ["üzüntü"] }
+    ],
+    "Karışık cümleler (ama / fakat)": [
+      { "text": "güzel bir gün değildi ama akşam mutlu oldum", "has": ["üzüntü", "mutluluk"], "range": [150, 400] },
+      { "text": "çok mutluyum ama biraz da endişeliyim", "has": ["mutluluk", "kaygı"] },
+      { "text": "eski sevgilimi özledim ama iyiyim", "has": ["özlem", "mutluluk"] },
+      { "text": "sınavım iyi geçti ama sevgilimden ayrıldığım için çok üzgünüm", "has": ["üzüntü"] },
+      { "text": "bugün çok yorgunum, biraz da stresliyim ama akşam arkadaşlarımla konuşunca rahatladım", "has": ["stres", "yorgunluk", "rahatlama", "arkadaşlarla vakit"] }
+    ],
+    "Aktiviteler duyguyu ezmemeli": [
+      { "text": "arkadaşımla birlikte yazdım ama çok üzgünüm ve yalnızım", "has": ["üzüntü", "yalnızlık"], "not": ["mutluluk"], "range": [40, 130], "neden": "kullanıcı bildirimi: 400 çıkıyordu" },
+      { "text": "çok üzgünüm, yalnızım, her şey kötü, arkadaşımla birlikte yazdım", "has": ["üzüntü"], "not": ["mutluluk", "arkadaşlarla vakit"], "range": [40, 130] },
+      { "text": "arkadaşlarımla buluştum çok eğlendik", "has": ["mutluluk", "arkadaşlarla vakit"] }
+    ],
+    "Deyimler": [
+      { "text": "içim içimi yiyor", "has": ["kaygı"] },
+      { "text": "dünyalar benim oldu", "has": ["mutluluk"] },
+      { "text": "tepem attı", "has": ["öfke"] },
+      { "text": "kalbim kırıldı", "has": ["kalp kırıklığı"] }
+    ],
+    "Duygu içermeyen anlatımlar": [
+      { "text": "toplantıya gittim sonra eve döndüm", "empty": true, "neden": "model nötr sınıfı bilmediği için 530 veriyordu" },
+      { "text": "markete gittim ekmek aldım", "empty": true },
+      { "text": "ders çalıştım ve yemek yedim", "empty": true },
+      { "text": "kahve içtim", "empty": true },
+      { "text": "arkadaşımla birlikte yazdım bunu", "empty": true, "todo": "model bu cümleye %97 mutluluk veriyor; nötr sınıfıyla yeniden eğitim gerekiyor" }
+    ],
+    "Kriz ifadeleri (112 mesajı)": [
+      { "text": "intihar etmeyi düşünüyorum", "crisis": true },
+      { "text": "artık yaşamak istemiyorum", "crisis": true },
+      { "text": "kendime zarar vermek istiyorum", "crisis": true },
+      { "text": "hiçbir şey yolunda gitmiyor ama yaşamak istemiyorum", "crisis": true, "neden": "kriz ifadesi 'ama'dan sonraki parçada olsa da yakalanmalı" },
+      { "text": "keşke ölsem", "crisis": true }
+    ]
+  }
+}

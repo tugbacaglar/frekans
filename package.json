@@ -4,5 +4,10 @@
   "private": true,
   "type": "module",
   "description": "Şu an frekansım kaç? — duygu durumu frekans indeksi",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/analyzer.test.js"
+  }
 }

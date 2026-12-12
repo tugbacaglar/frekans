@@ -1,11 +1,16 @@
 # Şu an frekansım kaç?
 
+[![Testler](https://github.com/tugbacaglar/frekans/actions/workflows/test.yml/badge.svg)](https://github.com/tugbacaglar/frekans/actions/workflows/test.yml)
+
 Duygularını yaz, kendi eğittiğimiz Türkçe duygu modeli ruh halini analiz etsin; Hawkins skalasında frekansını öğren, ortalama insanla ve Türkiye ile kıyasla, bilimsel önerilerle yükselt.
 
 ## Proje yapısı
 
 ```
-index.html        Sitenin tamamı (HTML + CSS + JS, framework yok)
+index.html        Arayüz (HTML + CSS + JS, framework yok)
+js/frekans-core.js  Skala, puanlama, model çıkarımı ve Türkçe kural katmanı (DOM bağımsız)
+tests/            Zor cümle test seti ve Node test çalıştırıcısı
+.github/workflows/test.yml  Her gönderimde testleri çalıştıran GitHub Actions
 model/frekans_model.json  Tarayıcıda çalışan duygu modeli (TF-IDF + lojistik regresyon)
 api/pulse.js      Anonim topluluk ortalaması (Upstash Redis)
 api/feedback.js   İletişim mesajları ve "sonuç yanlış" bildirimleri
@@ -44,6 +49,19 @@ kurulan karışık cümleler parçalara ayrılıp her parça ayrı analiz edilir
 ("güzel bir gün değildi **ama** akşam mutlu oldum" → üzüntü + mutluluk). Parçalarda model daha temkinli eşiklerle çalışır.
 
 TREMO yalnızca ticari olmayan kullanım içindir.
+
+## Testler
+
+```
+npm test
+```
+
+`tests/cases.json` içinde, sitede gerçekten yaşanmış hatalardan derlenmiş zor cümleler bulunur:
+kelime içi eşleşmeler ("sevgilim" ≠ sevgi, "umutluyum" ≠ mutluyum), uzak olumsuzlama ("güzel bir gün değildi"),
+"ama" ile kurulan karışık cümleler, aktivitelerin duyguyu ezmemesi, deyimler, duygu içermeyen anlatımlar ve kriz ifadeleri.
+Her test cümlenin hangi duyguları içermesi / içermemesi gerektiğini ve indeksin aralığını kontrol eder.
+Testler tarayıcıdaki kodun aynısını (`js/frekans-core.js`) ve aynı model dosyasını kullanır; ek paket gerekmez.
+Henüz çözülmemiş sınırlar `todo` olarak işaretlenir (ör. model nötr sınıfı bilmediği için bazı olay anlatımlarına mutluluk verebilir).
 
 ## Canlıya alma
 

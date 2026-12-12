@@ -1,0 +1,271 @@
+/* frekans çekirdeği: skala, puanlama, kendi duygu modelimizin çıkarımı ve Türkçe kural katmanı.
+ * DOM'a bağımlı değildir; hem tarayıcıda (index.html) hem Node testlerinde (tests/) kullanılır. */
+const DEF=[
+ {c:"Olumsuz hisler",items:[["utanç",20,30],["suçluluk",30,45],["umutsuzluk",40,60],["üzüntü",60,90],["kalp kırıklığı",55,90],["özlem",70,110],["hayal kırıklığı",70,110],["yalnızlık",60,100],["korku",90,110],["kaygı",90,120],["kırgınlık",80,120],["stres",100,140],["kıskançlık",110,140],["tiksinme",90,130],["öfke",140,160]]},
+ {c:"Fiziksel durum",items:[["hastalık",50,100],["grip",70,110],["uykusuzluk",90,140],["baş ağrısı",90,130],["yorgunluk",100,150],["dinlenmiş",250,320],["enerjik",300,380]]},
+ {c:"Olumlu hisler",items:[["şaşkınlık",200,260],["cesaret",200,230],["merak",260,320],["umut",300,350],["rahatlama",300,360],["kabul",340,380],["heyecan",320,400],["sevgi",480,520],["mutluluk",500,560],["minnettarlık",520,580],["huzur",580,640]]},
+ {c:"Aktiviteler",items:[["sosyal medya",120,200],["duyguyu yazmak",300,380],["spor",300,400],["müzik",350,450],["arkadaşlarla vakit",350,450],["nefes egzersizi",380,480],["doğa yürüyüşü",400,500],["meditasyon",450,600]]}
+];
+const LV=[[20,"Utanç"],[30,"Suçluluk"],[50,"İlgisizlik"],[75,"Keder"],[100,"Korku"],[125,"İstek"],[150,"Öfke"],[175,"Gurur"],[200,"Cesaret"],[250,"Tarafsızlık"],[310,"İsteklilik"],[350,"Kabul"],[400,"Akıl"],[500,"Sevgi"],[540,"Neşe"],[600,"Huzur"],[700,"Aydınlanma"]];
+const AVG=204;
+function score(list){
+ if(!list.length)return null;
+ const tw=list.reduce((s,p)=>s+p.w,0);
+ const lo=Math.round(list.reduce((s,p)=>s+p.a*p.w,0)/tw),hi=Math.round(list.reduce((s,p)=>s+p.b*p.w,0)/tw);
+ return{lo,hi,mid:Math.round((lo+hi)/2)};
+}
+const lvOf=v=>(LV.filter(l=>l[0]<=v).pop()||LV[0])[1];
+
+/* ===== kendi duygu modelimiz (TREMO ile eğitildi) + Türkçe kural katmanı ===== */
+// frekans duygu modeli: sklearn TF-IDF(char_wb) + LogisticRegression çıkarımının birebir JS karşılığı
+function trNormalize(s){
+  s=String(s).replace(/I/g,"ı").replace(/İ/g,"i").toLowerCase();
+  s=s.replace(/https?:\/\/\S+|@\w+/g," ");
+  s=s.replace(/[^a-zçğıöşüâîû0-9\s]/g," ");
+  return s.replace(/\s+/g," ").trim();
+}
+function charWbNgrams(text,minN,maxN){
+  const out=[];
+  for(const word of text.split(" ").filter(Boolean)){
+    const w=" "+word+" ",L=[...w].length,ch=[...w];
+    for(let n=minN;n<=maxN;n++){
+      let off=0;out.push(ch.slice(off,off+n).join(""));
+      while(off+n<L){off++;out.push(ch.slice(off,off+n).join(""))}
+      if(off===0)break;
+    }
+  }
+  return out;
+}
+function makeModel(M){
+  const index=new Map(M.terms.map((t,i)=>[t,i]));
+  return function predict(text){
+    const norm=trNormalize(text),counts=new Map();
+    for(const g of charWbNgrams(norm,M.ngram[0],M.ngram[1])){const i=index.get(g);if(i!==undefined)counts.set(i,(counts.get(i)||0)+1)}
+    const feats=[];let ss=0;
+    for(const [i,c] of counts){const tf=M.sublinear?1+Math.log(c):c,v=tf*M.idf[i];feats.push([i,v]);ss+=v*v}
+    const nrm=Math.sqrt(ss)||1;
+    const z=M.intercept.map((b,k)=>{let s=b;for(const [i,v] of feats)s+=M.coef[k][i]*v/nrm;return s});
+    const mx=Math.max(...z),e=z.map(x=>Math.exp(x-mx)),S=e.reduce((a,b)=>a+b,0);
+    return {classes:M.classes,probs:e.map(x=>x/S),known:feats.length};
+  };
+}
+// frekans. hibrit duygu çözümleyici: TREMO modeli + Türkçe kural katmanı
+// Kullanım: const analyze = makeAnalyzer(predict); analyze("metin") -> {items:[{n,w,why}], crisis, line, note}
+const NEG_SUFFIX = /(m[ıiuü]yor|m[ae]d[ıi]|m[ae]y[ıi]p|m[ae]z|m[ae]m[ıi]|m[ae]yacak|m[ae]s[ıi]n|m[ae]k ist[ae]m)/;
+const NEG_WORD = /^(değil|değilim|değiliz|değildi|değildim|değilsin|değilsiniz|değildik|değilmiş|değildir)$/;
+const UP = /^(çok|aşırı|fazla|fazlasıyla|inanılmaz|acayip|müthiş|son|cidden|gerçekten|resmen|berbat|feci|deli|epey|bayağı|baya)$/;
+const DOWN = /^(biraz|azıcık|birazcık|hafif|hafiften|az|azcık|bi|kısmen)$/;
+
+// [madde adı, kök/kalıp, aile]  aile: üzüntü | korku | öfke | mutluluk | fiziksel | etkinlik
+const LEX = [
+  ["üzüntü", /kötü hissed|kötüyüm|kötü bir gün|berbat|mutsuz|moralim bozuk|moralsiz|keyfim yok|keyifsiz|canım sıkkın|içim sıkıl|ağladım|ağlıyorum|ağlamak istiyorum|üzgün|üzül|hüzün|bunalım|depresif|kalbim ağır|canım sıkılıyor|içim daral|hayat çok zor|ağlayasım/, "üzüntü"],
+  ["öfke", /sinirli|sinirlen|sinirden|öfke|kızgın|kızdım|kızıyorum|delirdim|deliye dön|çıldır|nefret|kavga|tepem att|deliriyorum|beynimden vurulmuşa|çileden çık/, "öfke"],
+  ["korku", /korktum|korkuyorum|korkunç|ödüm|dehşet/, "korku"],
+  ["özlem", /özl[eü]|hasret|burnumda tüt/, "üzüntü"],
+  ["kalp kırıklığı", /kalbim kırıl|kalbimi kır|ayrıldık|ayrıldı|terk ett|beni bıraktı|aldatıl|aldattı/, "üzüntü"],
+  ["hayal kırıklığı", /hayal kırıklığ|beklentim|boşa çıktı|olmadı işte/, "üzüntü"],
+  ["yalnızlık", /yalnız|kimsem yok|tek başıma|kimse (beni )?anlamıyor/, "üzüntü"],
+  ["umutsuzluk", /umutsuz|çaresiz|hiçbir şey düzelme|anlamı yok|her şey boş/, "üzüntü"],
+  ["kırgınlık", /kırıldım|kırgın|alındım|incindim/, "üzüntü"],
+  ["utanç", /utan[dçı]|rezil|mahcup|yerin dibine/, "üzüntü"],
+  ["suçluluk", /suçlu|vicdan|pişman/, "üzüntü"],
+  ["kaygı", /endişe|kaygı|tedirgin|ya .{2,40}(s[ae]m|m[ae]zs[ae]m)\b|panik|içim içimi yiyor|içim rahat değil|kafamı kurcal/, "korku"],
+  ["stres", /stres|gergin|bunal|baskı altında|yetiştiremi|sıkıştım|boğul|bıktım|usandım|üst üste|kafam karışık/, "korku"],
+  ["kıskançlık", /kıskan/, "öfke"],
+  ["yorgunluk", /yorgun|yoruldu|yorul|bitkin|tüken|halsiz|enerjim yok|takatim/, "fiziksel"],
+  ["uykusuzluk", /uykusuz|uyuyamadı|uyuyamıyor|uykum kaçtı|gözüme uyku/, "fiziksel"],
+  ["grip", /grip|nezle|soğuk algın|ateşim|öksür|burnum ak/, "fiziksel"],
+  ["baş ağrısı", /başım ağrı|baş ağrı|başım çatla|migren/, "fiziksel"],
+  ["hastalık", /hastayım|hasta oldum|hastalandım|midem ağrı|karnım ağrı|ağrım var/, "fiziksel"],
+  ["dinlenmiş", /dinlendim|dinlenmiş|iyi uyudum|dinç/, "fiziksel"],
+  ["enerjik", /enerjik|enerji dolu|zinde|enerjim yerinde|enerjim yüksek/, "fiziksel"],
+  ["mutluluk", /mutluyum|mutlu oldum|sevindim|seviniyorum|neşeli|harika|süper|muhteşem|çok güzel|güzel bir gün|keyifliyim|eğlendik|eğlendim|dünyalar benim|havalara uçuyorum|bayıldım|çok sevindim|gülümsü/, "mutluluk"],
+  ["umut", /umut(?!suz)|umarım|düzelecek|güzel olacak/, "mutluluk"],
+  ["heyecan", /heyecan/, "mutluluk"],
+  ["huzur", /huzur|içim rahat|sakinim|sakinleştim|dingin/, "mutluluk"],
+  ["rahatlama", /rahatla|ferahla|oh be|yük kalktı/, "mutluluk"],
+  ["minnettarlık", /minnet|şükür|şükred|teşekkür|iyi ki/, "mutluluk"],
+  ["sevgi", /seviyorum|seviyoruz|sevdiğim|aşığım|aşık|sevgi dolu/, "mutluluk"],
+  ["merak", /merak/, "mutluluk"],
+  ["cesaret", /cesaret|cesur|göze aldım/, "mutluluk"],
+  ["kabul", /kabullen|kabul ettim|olduğu gibi|olan oldu/, "mutluluk"],
+  ["sosyal medya", /sosyal medya|instagram|tiktok|twitter|youtube|telefona gömül|ekrana bak/, "etkinlik"],
+  ["spor", /spor|koştum|koşu|antrenman|egzersiz|yüzdüm|salona gittim|gym|pilates/, "etkinlik"],
+  ["müzik", /müzik dinle|şarkı dinle|müzik yap|şarkı söyle|konsere|gitar çal|piyano çal/, "etkinlik"],
+  ["arkadaşlarla vakit", /(arkadaş\S*|dost\S*|ailemle|annemle|babamla|kardeşimle|sevgilimle)\s+(\S+\s+){0,3}?(konuş|buluş|görüş|sohbet|gez|takıl|eğlen|vakit|zaman geçir|kahve|yemeğ|yemek yedi|çıktı|dışarı|sinema|güldü|dertleş)|sohbet ettim|dertleştim/, "etkinlik"],
+  ["doğa yürüyüşü", /doğada|yürüyüş|yürüdüm|parkta|ormanda|sahilde|deniz kenar/, "etkinlik"],
+  ["meditasyon", /meditasyon|yoga/, "etkinlik"],
+  ["nefes egzersizi", /nefes egzersiz|derin nefes/, "etkinlik"],
+];
+
+// model sınıfı -> sitedeki madde
+const CLASS_ITEM = { mutluluk: "mutluluk", üzüntü: "üzüntü", korku: "korku", öfke: "öfke", tiksinme: "tiksinme", şaşırma: "şaşkınlık" };
+// olumsuzlanınca modeli düzelten kökler
+const CLASS_STEMS = {
+  mutluluk: /^(mutlu|sevin|neşe|keyif|iyiy|iyi|güzel|harika|mükemmel|gül)/,
+  üzüntü: /^(üzgün|üzül|kederli|hüzün)/,
+  korku: /^(kork|endişe|kaygı)/,
+  öfke: /^(kız[gd]|sinir|öfke)/,
+};
+const CRISIS = /intihar|kendimi öldür|ölmek istiyorum|yaşamak istemiyorum|kendime zarar|hayatıma son|canıma kıy|bileklerimi kes|uyuyup uyanmasam|ölsem (de|keşke)|keşke ölsem/;
+
+function trLow(s) { return String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase(); }
+
+function makeAnalyzer(predict) {
+  // Zıtlık bağlaçlarıyla ("ama", "fakat"...) ayrılan parçaları ayrı ayrı analiz edip birleştir:
+  // "güzel bir gün değildi ama akşam mutlu oldum" -> üzüntü + mutluluk
+  const CONTRAST = /\s*(?:[,;]\s*)?\b(?:ama|fakat|ancak|lakin|yine de|buna rağmen|öte yandan)\b\s*/i;
+  return function analyze(text) {
+    const parts = String(text).split(CONTRAST).map((x) => x.trim()).filter(Boolean);
+    if (parts.length < 2) return analyzeOne(text);
+    const rs = parts.map((x) => analyzeOne(x, true));
+    if (rs.some((r) => r.crisis)) return { crisis: true, items: [] };
+    const merged = new Map();
+    rs.forEach((r) => r.items.forEach((it) => { const ex = merged.get(it.n); if (!ex || it.w > ex.w) merged.set(it.n, it); }));
+    const items = [...merged.values()].slice(0, 6);
+    const probs = {};
+    rs.forEach((r) => { for (const k in r.probs) probs[k] = (probs[k] || 0) + r.probs[k] / rs.length; });
+    return { crisis: false, items, probs, negNote: rs.some((r) => r.negNote), line: sceneLine(items), comment: commentFor(items) };
+  };
+  function analyzeOne(text, strict) {
+    const low = trLow(text);
+    const clean = low.replace(/[^a-zçğıöşüâîû0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    const toks = clean.split(" ").filter(Boolean);
+    if (CRISIS.test(clean)) return { crisis: true, items: [] };
+
+    // cümleyi "ama/fakat/ancak" ile parçalara böl; son parça biraz daha ağır sayılır
+    const found = new Map();
+    const intensityAt = (idx) => {
+      let w = 3;
+      for (let j = Math.max(0, idx - 2); j < idx; j++) { if (UP.test(toks[j])) w++; if (DOWN.test(toks[j])) w--; }
+      return Math.max(1, Math.min(5, w));
+    };
+    const negatedAt = (idx, stemLen) => {
+      const t = toks[idx], rest = t.slice(stemLen);
+      if (NEG_SUFFIX.test(rest)) return true;
+      // "güzel bir gün değildi", "pek iyi bir hafta değil": olumsuzluk 3 kelimeye kadar sonra gelebilir (bağlaçta durur)
+      for (let k = idx + 1; k <= Math.min(toks.length - 1, idx + 3); k++) {
+        if (/^(ama|fakat|ancak|ve|çünkü|ki|yine|rağmen)$/.test(toks[k])) break;
+        if (NEG_WORD.test(toks[k])) return true;
+      }
+      return false;
+    };
+    // token konumunu bul: kalıbın eşleştiği karakter konumundan hangi kelimede olduğunu çıkar
+    const tokenIndexAt = (pos) => { let c = 0; for (let i = 0; i < toks.length; i++) { c += toks[i].length + 1; if (pos < c) return i; } return toks.length - 1; };
+
+    for (const [name, re, fam] of LEX) {
+      // tüm eşleşmelere bak; olumsuzlanmamış ilkini al ("güzel değildi ama mutlu oldum")
+      const gre = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
+      let m = null, idx = 0;
+      for (const mm of clean.matchAll(gre)) {
+        if (mm.index > 0 && clean[mm.index - 1] !== " ") continue; // kelime ortası değil ("umutluyum" içindeki "mutluyum")
+        const endPos = mm.index + mm[0].replace(/\s+$/, "").length;
+        const ti = tokenIndexAt(Math.max(mm.index, endPos - 1));
+        const stemLen = Math.max(0, endPos - (clean.lastIndexOf(" ", endPos - 1) + 1));
+        const si = tokenIndexAt(mm.index), sLen = Math.max(0, Math.min(endPos, mm.index + toks[si].length) - (clean.lastIndexOf(" ", mm.index - 1) + 1));
+        if (fam !== "etkinlik" && (negatedAt(ti, Math.min(stemLen, toks[ti].length)) || negatedAt(si, Math.min(sLen, toks[si].length)))) continue;
+        m = mm; idx = ti; break;
+      }
+      if (!m) continue;
+      if (name === "enerjik" && /enerjim yok/.test(clean)) continue;
+      found.set(name, { n: name, w: fam === "etkinlik" ? Math.min(2, intensityAt(idx)) : intensityAt(idx), fam, why: m[0].trim() });
+    }
+
+    // model
+    const r = predict(text);
+    const probs = Object.fromEntries(r.classes.map((c, i) => [c, r.probs[i]]));
+    // olumsuzlama düzeltmesi
+    let negNote = false;
+    const negated = new Set();
+    const stemHits = (cls) => toks.map((t, i) => { const m = CLASS_STEMS[cls].exec(t); return m ? !negatedAt(i, m[0].length) : null; }).filter((x) => x !== null);
+    toks.forEach((t, i) => {
+      for (const [cls, re] of Object.entries(CLASS_STEMS)) {
+        const m = re.exec(t);
+        if (m && negatedAt(i, m[0].length) && !stemHits(cls).includes(true)) {
+          negNote = true; negated.add(cls);
+          const moved = probs[cls];
+          probs[cls] = 0.02;
+          if (cls === "mutluluk") probs["üzüntü"] = (probs["üzüntü"] || 0) + moved * 0.8;
+        }
+      }
+    });
+    if (/\bmutsuz/.test(clean)) { probs["üzüntü"] += probs.mutluluk; probs.mutluluk = 0.02; }
+    const S = Object.values(probs).reduce((a, b) => a + b, 0);
+    for (const k in probs) probs[k] /= S;
+
+    const hasCue = toks.some((t) => Object.values(CLASS_STEMS).some((re) => re.test(t)) || /^(hisse|hiss|duygu|kendimi|moral|ruh)/.test(t));
+    const famPresent = new Set([...found.values()].map((x) => x.fam));
+    const emoFound = [...found.values()].some((x) => !["fiziksel", "etkinlik"].includes(x.fam));
+    const ranked = Object.entries(probs).sort((a, b) => b[1] - a[1]);
+    const globalUp = toks.some((t) => UP.test(t)) ? 1 : 0, globalDown = toks.some((t) => DOWN.test(t)) ? 1 : 0;
+    ranked.slice(0, 2).forEach(([cls, p], rank) => {
+      const fam = cls === "tiksinme" || cls === "şaşırma" ? cls : cls;
+      if (negated.has(cls)) return; // olumsuzlanan sınıf, normalizasyondan sonra bile önerilmez ("korkmuyorum")
+      if (famPresent.has(fam)) return; // daha özel bir madde zaten var (ör. özlem > üzüntü)
+      const emoCount = [...found.values()].filter((x) => !["fiziksel", "etkinlik"].includes(x.fam) && !x.model).length;
+      const need = (emoCount >= 2 ? 1.1 : emoFound ? 0.8 : found.size ? 0.55 : rank === 0 ? 0.4 : 0.45) + (strict ? 0.3 : 0); // parçalarda model daha temkinli
+      if (p < need) return;
+      if (negNote && p < 0.5) return;
+      if (r.known < 3) return; // model metinden neredeyse hiçbir şey tanımadı
+      // TREMO'da "nötr" sınıfı yok; model "markete gittim" gibi olay anlatımlarına da yüksek mutluluk verir.
+      // Metinde hiç duygu ipucu yoksa (sözlük, kök ya da "hissediyorum/kendimi" gibi) modelden çok yüksek güven iste.
+      if (!emoFound && !hasCue && p < 0.9) return;
+      if (strict && !found.size && !toks.some((t) => Object.values(CLASS_STEMS).some((re) => re.test(t)))) return; // duygu sözcüğü olmayan parçada modele tek başına güvenme
+      const w = Math.max(1, Math.min(5, (p >= 0.9 ? 4 : p >= 0.65 ? 3 : 2) + globalUp - globalDown));
+      found.set(CLASS_ITEM[cls], { n: CLASS_ITEM[cls], w, fam: cls, why: `model: %${Math.round(p * 100)} ${cls}`, model: true });
+    });
+
+    const items = [...found.values()].slice(0, 6);
+    return { crisis: false, items, probs, negNote, line: sceneLine(items), comment: commentFor(items) };
+  };
+}
+
+const pick = (arr, seed) => arr[Math.abs(seed) % arr.length];
+function sceneLine(items) {
+  if (!items.length) return null;
+  const has = (n) => items.some((x) => x.n === n), fam = (f) => items.some((x) => x.fam === f);
+  const seed = items.map((x) => x.n.length * x.w).reduce((a, b) => a + b, 0);
+  const neg = fam("üzüntü") || fam("korku") || fam("öfke") || fam("tiksinme"), pos = fam("mutluluk");
+  if (has("özlem") && has("arkadaşlarla vakit")) return "Uzaklara bakıyorsun, ama yanında biri var.";
+  if (has("özlem")) return pick(["Denizde bir kayık; aklın hâlâ kıyıda.", "Uzaklara bakıyorsun; ufuk sisli ama orada."], seed);
+  if (has("kalp kırıklığı")) return "Ay çatlak ama hâlâ ışık veriyor.";
+  if (has("yalnızlık")) return "Tek bir lamba yanıyor; gece de bir gün biter.";
+  if (neg && pos) return pick(["Bulutlar var, ama arasından ışık sızıyor.", "Fırtına dinmek üzere; ufukta açıklık görünüyor."], seed);
+  if (fam("öfke")) return "Gök gürlüyor; fırtınalar da geçer.";
+  if (fam("korku")) return pick(["Rüzgâr sert esiyor, ama ayakların yerde.", "Gökyüzü huzursuz; sen yine de oradasın."], seed);
+  if (fam("üzüntü")) return pick(["Yağmur yağıyor; toprak da böyle yeşerir.", "Bugün gökyüzü ağır, sen de biraz öylesin."], seed);
+  if (fam("fiziksel") && !has("yorgunluk") && !has("uykusuzluk") && !has("dinlenmiş") && !has("enerjik")) return "Bedenin bugün biraz yorgun düşmüş; sıcak bir çay ve dinlenme zamanı.";
+  if (has("yorgunluk") || has("uykusuzluk")) return "Gün ağır geçti; bu akşam dinlenmeyi hak ediyorsun.";
+  if (has("huzur") || has("rahatlama")) return "Deniz durgun, nefesin yavaş.";
+  if (has("arkadaşlarla vakit")) return "Yanında biri var; yük paylaşınca hafifliyor.";
+  if (pos) return pick(["Güneş bugün içeriden doğuyor.", "Gökyüzü açık, sen de öylesin."], seed);
+  if (fam("tiksinme")) return "Hava ağır; temiz bir nefes iyi gelir.";
+  if (fam("şaşırma")) return "Gökyüzünde beklenmedik bir renk var.";
+  return "Bugün gökyüzü karışık; hepsi senin bir parçan.";
+}
+function commentFor(items) {
+  if (!items.length) return "";
+  const fam = (f) => items.some((x) => x.fam === f), has = (n) => items.some((x) => x.n === n);
+  const neg = fam("üzüntü") || fam("korku") || fam("öfke") || fam("tiksinme");
+  if (neg && fam("mutluluk")) return "Zor bir şeyle iyi bir şeyi aynı günde taşıyorsun; ikisi de gerçek.";
+  if (has("özlem")) return "Özlemek, bir şeyin senin için değerli olduğunu gösterir.";
+  if (fam("korku")) return "Kaygı, önemsediğin bir şeyin habercisidir. Bir dakikalık nefes egzersizi bile bedenini sakinleştirebilir.";
+  if (fam("öfke")) return "Öfke bir sınırın aşıldığını söyler. Ona isim vermek, ilk adımdır.";
+  if (fam("üzüntü")) return "Bunu yazman bile önemli; duyguyu adlandırmak yükünü hafifletir.";
+  if (fam("fiziksel") && !fam("mutluluk")) return "Bedenin dinlenmek istiyor olabilir; bugün kendine biraz yumuşak davran.";
+  if (fam("mutluluk")) return "Bu anı fark etmen güzel; iyi hisleri fark etmek onları büyütür.";
+  return "";
+}
+
+/* Bir metni uçtan uca ölçer: duygular -> skaladaki aralıklar -> indeks ve seviye (testler için) */
+function measureText(analyze, text) {
+  const r = analyze(text);
+  if (r.crisis) return { crisis: true, items: [], mid: null, level: null };
+  const table = new Map(DEF.flatMap((g) => g.items.map(([n, a, b]) => [n, { a, b }])));
+  const picked = r.items.filter((it) => table.has(it.n)).map((it) => ({ n: it.n, w: it.w, ...table.get(it.n) }));
+  const sc = score(picked);
+  return { crisis: false, items: picked.map((x) => x.n), mid: sc ? sc.mid : null, level: sc ? lvOf(sc.mid) : null };
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { DEF, LV, AVG, score, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, measureText };
+}

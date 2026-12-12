@@ -3,7 +3,7 @@
 const DEF=[
  {c:"Olumsuz hisler",items:[["utanç",20,30],["suçluluk",30,45],["umutsuzluk",40,60],["üzüntü",60,90],["kalp kırıklığı",55,90],["özlem",70,110],["hayal kırıklığı",70,110],["yalnızlık",60,100],["korku",90,110],["kaygı",90,120],["kırgınlık",80,120],["stres",100,140],["kıskançlık",110,140],["tiksinme",90,130],["öfke",140,160]]},
  {c:"Fiziksel durum",items:[["hastalık",50,100],["grip",70,110],["uykusuzluk",90,140],["baş ağrısı",90,130],["yorgunluk",100,150],["dinlenmiş",250,320],["enerjik",300,380]]},
- {c:"Olumlu hisler",items:[["şaşkınlık",200,260],["cesaret",200,230],["merak",260,320],["umut",300,350],["rahatlama",300,360],["kabul",340,380],["heyecan",320,400],["sevgi",480,520],["mutluluk",500,560],["minnettarlık",520,580],["huzur",580,640]]},
+ {c:"Olumlu hisler",items:[["şöyle böyle",240,290],["şaşkınlık",200,260],["cesaret",200,230],["merak",260,320],["umut",300,350],["rahatlama",300,360],["kabul",340,380],["heyecan",320,400],["sevgi",480,520],["mutluluk",500,560],["minnettarlık",520,580],["huzur",580,640]]},
  {c:"Aktiviteler",items:[["sosyal medya",120,200],["duyguyu yazmak",300,380],["spor",300,400],["müzik",350,450],["arkadaşlarla vakit",350,450],["nefes egzersizi",380,480],["doğa yürüyüşü",400,500],["meditasyon",450,600]]}
 ];
 const LV=[[20,"Utanç"],[30,"Suçluluk"],[50,"İlgisizlik"],[75,"Keder"],[100,"Korku"],[125,"İstek"],[150,"Öfke"],[175,"Gurur"],[200,"Cesaret"],[250,"Tarafsızlık"],[310,"İsteklilik"],[350,"Kabul"],[400,"Akıl"],[500,"Sevgi"],[540,"Neşe"],[600,"Huzur"],[700,"Aydınlanma"]];
@@ -90,6 +90,8 @@ const LEX = [
   ["huzur", /huzur|içim rahat|sakinim|sakinleştim|dingin/, "mutluluk"],
   ["rahatlama", /rahatla|ferahla|oh be|yük kalktı/, "mutluluk"],
   ["minnettarlık", /minnet|şükür|şükred|teşekkür|iyi ki/, "mutluluk"],
+  // "idare eder", "fena değil": ne iyi ne kötü, dengede bir gün (kalıp olumsuzluğu kendi içinde taşır)
+  ["şöyle böyle", /idare eder|idare ediyor|fena değil|fena sayılmaz|eh işte|şöyle böyle|ne iyi ne kötü|vasat|ortalama bir gün|sıradan bir gün|normal bir gün|normalim|her zamanki gibi|aynı işte|bildiğin gibi|durgun bir gün/, "nötr"],
   ["sevgi", /seviyorum|seviyoruz|aşığım|aşık oldum|sevgi dolu/, "mutluluk"], // "sevdiğim dizi" bir his değil, bir nitelemedir
   ["merak", /merak/, "mutluluk"],
   ["cesaret", /cesaret|cesur|göze aldım/, "mutluluk"],
@@ -163,17 +165,22 @@ function makeAnalyzer(predict) {
     // token konumunu bul: kalıbın eşleştiği karakter konumundan hangi kelimede olduğunu çıkar
     const tokenIndexAt = (pos) => { let c = 0; for (let i = 0; i < toks.length; i++) { c += toks[i].length + 1; if (pos < c) return i; } return toks.length - 1; };
 
+    // "ne iyi ne kötü" gibi nötr kalıpların içindeki kelimeler ("kötü") ayrıca duygu sayılmaz
+    const nSpans = [];
+    LEX_F.filter((x) => x[2] === "nötr").forEach(([, re]) => { for (const m of clean.matchAll(new RegExp(re.source, "g"))) nSpans.push([m.index, m.index + m[0].length]); });
+    const inNeutral = (i) => nSpans.some(([a, b]) => i >= a && i < b);
     for (const [name, re, fam] of LEX_F) {
       // tüm eşleşmelere bak; olumsuzlanmamış ilkini al ("güzel değildi ama mutlu oldum")
       const gre = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
       let m = null, idx = 0;
       for (const mm of clean.matchAll(gre)) {
-        if (mm.index > 0 && clean[mm.index - 1] !== " ") continue; // kelime ortası değil ("umutluyum" içindeki "mutluyum")
+        if (mm.index > 0 && clean[mm.index - 1] !== " ") continue;
+        if (fam !== "nötr" && inNeutral(mm.index)) continue; // kelime ortası değil ("umutluyum" içindeki "mutluyum")
         const endPos = mm.index + mm[0].replace(/\s+$/, "").length;
         const ti = tokenIndexAt(Math.max(mm.index, endPos - 1));
         const stemLen = Math.max(0, endPos - (clean.lastIndexOf(" ", endPos - 1) + 1));
         const si = tokenIndexAt(mm.index), sLen = Math.max(0, Math.min(endPos, mm.index + toks[si].length) - (clean.lastIndexOf(" ", mm.index - 1) + 1));
-        if (fam !== "etkinlik" && (negatedAt(ti, Math.min(stemLen, toks[ti].length)) || negatedAt(si, Math.min(sLen, toks[si].length)))) continue;
+        if (fam !== "etkinlik" && fam !== "nötr" && (negatedAt(ti, Math.min(stemLen, toks[ti].length)) || negatedAt(si, Math.min(sLen, toks[si].length)))) continue;
         m = mm; idx = ti; break;
       }
       if (!m) continue;
@@ -266,6 +273,7 @@ function commentFor(items) {
   if (fam("üzüntü")) return "Bunu yazman bile önemli; duyguyu adlandırmak yükünü hafifletir.";
   if (fam("fiziksel") && !fam("mutluluk")) return "Bedenin dinlenmek istiyor olabilir; bugün kendine biraz yumuşak davran.";
   if (fam("mutluluk")) return "Bu anı fark etmen güzel; iyi hisleri fark etmek onları büyütür.";
+  if (fam("nötr")) return "Sıradan günler de önemli; küçük bir şey bu günü biraz renklendirebilir.";
   return "";
 }
 

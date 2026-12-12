@@ -455,6 +455,51 @@
         "text": "kendimi oldurmek istiyorum",
         "crisis": true
       }
+    ],
+    "Ne iyi ne kötü": [
+      {
+        "text": "bugün idare eder bir gündü",
+        "has": [
+          "şöyle böyle"
+        ],
+        "range": [
+          250,
+          309
+        ],
+        "neden": "kullanıcı bildirimi: 'idare eder' hiçbir duygu çıkarmıyordu"
+      },
+      {
+        "text": "fena değil, eh işte",
+        "has": [
+          "şöyle böyle"
+        ],
+        "not": [
+          "üzüntü",
+          "mutluluk"
+        ]
+      },
+      {
+        "text": "ne iyi ne kötü bir gün",
+        "has": [
+          "şöyle böyle"
+        ],
+        "not": [
+          "üzüntü"
+        ]
+      },
+      {
+        "text": "bugun idare eder",
+        "has": [
+          "şöyle böyle"
+        ]
+      },
+      {
+        "text": "idare eder ama biraz yorgunum",
+        "has": [
+          "şöyle böyle",
+          "yorgunluk"
+        ]
+      }
     ]
   }
 }

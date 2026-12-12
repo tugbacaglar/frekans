@@ -197,6 +197,16 @@ nav a.on{background:#ffffff22;color:#fff}
 .gl summary span{color:var(--mute);font-size:15px}
 .gl p{margin:0 0 10px;font-size:15px}.gl[open] summary span{display:none}.gl p{max-width:80ch}.gl[open]{padding-bottom:8px}
 @media(max-width:640px){.gl summary{grid-template-columns:76px minmax(0,1fr)}.gl summary span{grid-column:1/-1}.mean{padding:18px}}
+/* sade sonuç düzeni */
+#cmp{display:none!important}
+.lvl{font-size:26px;margin-top:6px}
+.rng{margin-top:2px;font-size:15px}
+.cta{margin:22px 0 0;border:1.5px solid #e8457f8c;padding:10px 10px 10px 16px;border-radius:999px;max-width:470px;gap:10px 14px}
+.cta .ct{font-size:13.5px;font-weight:600;flex:1 1 140px}
+#saveTop{padding:12px 22px;font-size:15px}
+.snd{margin-top:14px}.snd #sndBtn{min-height:36px;padding:0 14px;font-size:14px;font-weight:600}
+.snd #sndTxt{display:none}
+@media(max-width:560px){.cta{border-radius:20px;padding:12px}}
 </style>
 <header class="hero" id="olc" data-view="olc">
  <canvas id="wx" aria-hidden="true"></canvas>
@@ -208,10 +218,10 @@ nav a.on{background:#ffffff22;color:#fff}
    <div>
     <div class="big" id="num">–</div>
     <div class="lvl" id="lvl">Henüz ölçüm yok</div>
-    <div class="cta" id="cta" hidden><span class="ct"><i aria-hidden="true"></i><span id="ctaT">Son adım: ölçümün henüz kaydedilmedi</span></span><button class="go" id="saveTop">Ölçümümü kaydet →</button></div>
     <div class="rng" id="rng">Aşağıya nasıl hissettiğini yaz</div>
     <div class="cmp" id="cmp" hidden></div>
-    <div class="snd"><button id="sndBtn" aria-pressed="false" disabled>♪ Frekansını dinle</button><span id="sndTxt">Ölçümünün sese çevrilmiş hali. Kulaklıkla daha iyi.</span></div>
+    <div class="cta" id="cta" hidden><span class="ct"><i aria-hidden="true"></i><span id="ctaT">Henüz kaydedilmedi</span></span><button class="go" id="saveTop">Ölçümümü kaydet →</button></div>
+    <div class="snd"><button id="sndBtn" aria-pressed="false" disabled title="Ölçümünün sese çevrilmiş hali. İyileştirici bir frekans iddiası taşımaz.">♪ Frekansını dinle</button><span id="sndTxt">Ölçümünün sese çevrilmiş hali. Kulaklıkla daha iyi.</span></div>
    </div>
    <div class="spec" id="spec" aria-hidden="true">
     <div class="bar"></div>
@@ -824,11 +834,11 @@ function render(){
 function calc(){
  const it=[...picked.values()],r=score(it);cur=r;
  const band=$("band"),pin=$("pin"),you=$("you");
- $("saveBtn").disabled=!r;$("cta").hidden=!r;$("cta").classList.remove("done");$("ctaT").textContent="Son adım: ölçümün henüz kaydedilmedi";rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet →";$("saveHer").textContent="Ölçümümü topluluğa ekle";
+ $("saveBtn").disabled=!r;$("cta").hidden=!r;$("cta").classList.remove("done");$("ctaT").textContent="Henüz kaydedilmedi";rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet →";$("saveHer").textContent="Ölçümümü topluluğa ekle";
  if(!r){meanUI(null);guideUI();$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
  countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);
- $("rng").textContent=`Tahmini aralık ${r.lo}–${r.hi} · ${it.length} duygunun yoğunluğa göre ortalaması`;
+ {const dd=r.mid-AVG;$("rng").textContent=`Ortalamanın ${Math.abs(dd)} puan ${dd>=0?"üstünde":"altında"} · tahmini\u00a0aralık\u00a0${r.lo}\u2060–\u2060${r.hi}`;$("rng").title=`${it.length} duygunun yoğunluğa göre ağırlıklı ortalaması`}
  const d=r.mid-AVG;
  $("cmp").hidden=false;$("cmp").textContent=d>=0?`Ortalama insanın ${d} puan üstündesin`:`Ortalama insanın ${-d} puan altındasın`;
  $("gap").textContent=(d>=0?"+":"−")+Math.abs(d);
@@ -1488,7 +1498,7 @@ function drawHerkes(){
  $("hours").innerHTML=hrs.map((x,i)=>`<i class="${i===hn?"on":""}" style="height:${x.n?Math.max(4,(+x.m)/700*100):2}%" title="${String(i).padStart(2,"0")}:00 · ${x.n?(+x.m):"veri yok"}"></i>`).join("");
 }
 async function loadPulse(){try{const r=await fetch("/api/pulse",{cache:"no-store"});if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}}
-const setSave=t=>{$("cta").classList.add("done");$("ctaT").textContent="Kaydedildi. Gelişimini Günlük bölümünden izleyebilirsin.";["saveBtn","saveTop","saveHer"].forEach(id=>{const b=$(id);if(b)b.textContent=t});$("saveBar").textContent=/eklendi$/.test(t)?"Kaydedildi ✓":"Kaydedildi · topluluk ✗"};
+const setSave=t=>{$("cta").classList.add("done");$("ctaT").textContent="Kaydedildi · Günlük'te izleyebilirsin";["saveBtn","saveTop","saveHer"].forEach(id=>{const b=$(id);if(b)b.textContent=t});$("saveBar").textContent=/eklendi$/.test(t)?"Kaydedildi ✓":"Kaydedildi · topluluk ✗"};
 async function pushPulse(c){
  if(!$("shareCk").checked)return;
  const msg=t=>{$("hSub").textContent=t};

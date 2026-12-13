@@ -618,3 +618,10 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 @media(prefers-reduced-motion:reduce){.kc,.kc .bk::after,.kc .bk svg{animation:none}.kc .in{transition:none}}
 .kpanel .kleft{margin:14px 0 0;font-size:14px;color:#f0d6e4b3}
 .kpanel .acts:empty{display:none}
+/* Ana yazı kutusu: sitenin asıl giriş noktası olduğu için belirgin; boşken yavaşça "nefes alan" pembe bir ışıltı */
+.input .tw textarea{min-height:178px;font-size:18px;line-height:1.55;padding:22px 24px 66px;border:2px solid #e8457fb3;background:color-mix(in srgb,var(--pink) 5%,var(--card));box-shadow:0 0 0 6px #e8457f1f,0 26px 60px -26px #e8457fcc,0 0 46px -14px #e8457f99;animation:twGlow 4s ease-in-out infinite}
+.input .tw textarea::placeholder{color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.input .tw textarea:focus,.input .tw textarea:not(:placeholder-shown){animation:none;border-color:var(--pink);box-shadow:0 0 0 7px #e8457f2e,0 26px 60px -24px #e8457fdd,0 0 56px -12px #e8457fb3}
+.input .row .go{min-height:58px;padding:0 30px;font-size:17px;box-shadow:0 16px 36px -14px #e8457fcc,0 0 30px -8px #e8457f99}
+@keyframes twGlow{0%,100%{box-shadow:0 0 0 6px #e8457f1a,0 26px 60px -26px #e8457fb3,0 0 40px -16px #e8457f80}50%{box-shadow:0 0 0 8px #e8457f2b,0 26px 60px -24px #e8457fdd,0 0 60px -10px #e8457fb3}}
+@media(prefers-reduced-motion:reduce){.input .tw textarea{animation:none}}

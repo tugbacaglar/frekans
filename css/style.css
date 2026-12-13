@@ -507,3 +507,16 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .pkh{margin:0 0 10px;font-size:15px}.pkh.soft{color:var(--mute)}
 .pkw{margin-top:4px}
 .pkm{background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;padding:0 8px}.pkm:hover{color:var(--pink)}
+
+/* Kayan nefes şeridi (Headspace tarzı): yazılar yavaşça sola akar; daireler 5 sn büyüyüp 5 sn küçülür (rezonans nefesiyle aynı ritim) */
+.breath{display:block;overflow:hidden;background:#ff1f8f;color:#fff;text-decoration:none;padding:18px 0;user-select:none}
+.breath .bt{display:flex;width:max-content;animation:brScroll 60s linear infinite}
+.breath .bt>div{display:flex;align-items:center;gap:28px;padding-right:28px}
+.breath span{font-size:clamp(24px,3.2vw,38px);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.breath .o{flex:none;width:.95em;height:.95em;font-size:clamp(24px,3.2vw,38px);border-radius:50%;border:3px solid #fff;animation:brDot 10s ease-in-out infinite}
+.breath .o:nth-of-type(2n){background:#fff}
+a.breath:hover .bt{animation-play-state:paused}
+@keyframes brScroll{to{transform:translateX(-50%)}}
+@keyframes brDot{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.breath .bt,.breath .o{animation:none}}
+a.breath{margin:24px 0 36px}

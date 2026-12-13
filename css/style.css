@@ -670,3 +670,7 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 :root:not([data-theme=light]) .hs-alt{background:linear-gradient(180deg,#261a27 0,#332335 140px,#332335 calc(100% - 140px),#261a27 100%)}
 :root:not([data-theme=light]) .hs-lilac{background:linear-gradient(180deg,#261a27 0,#3c2a3f 140px,#3c2a3f calc(100% - 140px),#261a27 100%)}
 }
+/* Üst bölümün alt kenarı, altındaki bölümün rengine yumuşakça karışır (sert çizgi yok) */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;pointer-events:none;background:linear-gradient(180deg,transparent,light-dark(#f8dbe8,#261a27))}
+.hero>.wrap{position:relative;z-index:1}
+@media(max-width:700px){.hero::after{height:70px}}

@@ -519,8 +519,8 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 
 /* Ana sayfanın sonunda geniş "gün doğumu" sahnesi: bölüm ekrana girince güneş tepelerin ardından yükselir,
    yıldızlar söner, bulutlar yavaşça kayar. Hareket azaltma tercihinde sahne doğrudan son hâliyle görünür. */
-.rise{position:relative;overflow:hidden;background:linear-gradient(180deg,#2a0b2e 0%,#2a0b2e 30%,#8e2a63 62%,#f28aa9 86%,#ffd1b3 100%);color:#fff;text-align:center}
-.rise::before{content:"";position:absolute;inset:0;background:#1a0619;opacity:.45;transition:opacity 2.6s ease;pointer-events:none}
+.rise{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0,#2a0b2e 150px,#2a0b2e 30%,#8e2a63 62%,#f28aa9 86%,#ffd1b3 100%);color:#fff;text-align:center}
+.rise::before{content:"";position:absolute;inset:150px 0 0;background:#1a0619;opacity:.45;transition:opacity 2.6s ease;pointer-events:none}
 .rise.on::before{opacity:0}
 .rise>*{position:relative}
 .rsv{display:block;width:100%;height:clamp(260px,34vw,460px);margin-top:-40px;margin-bottom:-2px}
@@ -531,7 +531,7 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .rs-cloud{animation:rsDrift 26s ease-in-out infinite alternate}.rs-cloud.c2{animation-duration:34s;animation-direction:alternate-reverse}
 @keyframes rsSpin{to{transform:rotate(360deg)}}
 @keyframes rsDrift{to{transform:translateX(60px)}}
-.rtx{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px 0}
+.rtx{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:calc(150px + clamp(24px,4vw,56px)) 24px 0}
 .rtx h2{color:#fff;font-size:clamp(30px,4.4vw,52px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
 .rtx p{color:#f6d6e6;font-size:clamp(16px,1.6vw,19px);margin:0 0 22px}
 .rtx .go{display:inline-block;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;color:#fff}
@@ -675,3 +675,10 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .hero>.wrap{position:relative;z-index:1}
 :root[data-theme=dark] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;background:linear-gradient(180deg,transparent,#261a27)}:root[data-theme=dark] .hero{padding-bottom:96px!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;background:linear-gradient(180deg,transparent,#261a27)}:root:not([data-theme=light]) .hero{padding-bottom:96px!important}}
+/* Gündüz modu da geçişli: bölümler üstten ve alttan beyaza yumuşakça karışır; üst bölüm alt boşlukta pembeye süzülür */
+.input{background:linear-gradient(180deg,#f8dbe8 0,#f8dbe8 calc(100% - 140px),#fff 100%)}
+.hs-alt{background:linear-gradient(180deg,#fff 0,#f8dbe8 140px,#f8dbe8 calc(100% - 140px),#fff 100%)}
+.hs-lilac{background:linear-gradient(180deg,#fff 0,#ece4fb 140px,#ece4fb calc(100% - 140px),#fff 100%)}
+:root:not([data-theme=dark]) .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;background:linear-gradient(180deg,transparent,#f8dbe8)}
+:root:not([data-theme=dark]) .hero{padding-bottom:96px!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero::after{background:linear-gradient(180deg,transparent,#261a27)}}

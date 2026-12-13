@@ -402,11 +402,11 @@ def test_aura_karti_indirilir(site):
     assert Path(d.value.path()).read_bytes()[:4] == b"\x89PNG"
 
 
-def test_liste_kapali_baglanti(phone):
+def test_liste_hep_acik_ve_sadece_duygular(phone):
     p = phone.open()
-    assert p.locator("#pkq").is_hidden(), "liste başta kapalı olmalı; asıl yol yazı kutusu"
-    p.tap("#pickT")
     expect(p.locator("#pkq")).to_be_visible()
+    txt = p.inner_text("#pkr")
+    assert "Aktiviteler" not in txt and "Fiziksel" not in txt, "listede yalnızca duygular olmalı"
     p.fill("#pkq", "üzgün")
     p.locator("#pkr .chip", has_text="üzüntü").tap()
     assert phone.num() is not None and phone.num() < 204
@@ -420,9 +420,8 @@ def test_liste_kapali_baglanti(phone):
 
 def test_duygu_secici_arama(site):
     p = site.open()
-    p.click("#pickT")
     # eş anlamlı ve Türkçe karaktersiz arama
-    for q, beklenen in [("endişe", "kaygı"), ("canım sıkkın", "üzüntü"), ("bitkin", "yorgunluk"), ("uzgun", "üzüntü")]:
+    for q, beklenen in [("endişe", "kaygı"), ("canım sıkkın", "üzüntü"), ("kırgın", "kırgınlık"), ("uzgun", "üzüntü")]:
         p.fill("#pkq", q)
         expect(p.locator("#pkr")).to_contain_text(beklenen)
     # aramadan seçim ölçümü günceller

@@ -261,7 +261,6 @@ $("bReset").addEventListener("click",()=>{clearTimeout(bTimer);clearInterval(bTi
  place();mq.addEventListener("change",place)}
 
 // telefonda duygu listesi isteğe bağlı: dokununca açılır
-$("pickT").addEventListener("click",()=>{const p=$("pick"),o=!p.classList.contains("open");p.classList.toggle("open",o);$("pickT").setAttribute("aria-expanded",o)});
 
 function noFeeling(){const c=$("cnt"),w=$("txt").closest(".tw");
  c.className="cnt warn";c.innerHTML='<span class="cb"><i style="width:100%"></i></span>Yazdığın metinde bir duygu ifadesi bulunamadı. Lütfen yaşadığın olayı değil, <b>nasıl hissettiğini</b> yaz. Örneğin: “Hava yağmurlu, içim biraz kapalı.”';

@@ -411,10 +411,7 @@ footer p{margin:8px 0 0}
 
 /* "Yazmak yerine listeden seç": yazı kutusunun altında küçük bir bağlantı; dokununca arama ve sade liste açılır */
 .pick{margin-top:14px}
-.pickT{background:none;border:0;padding:4px 0;font:inherit;font-size:15px;font-weight:600;color:var(--pink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.pickT b{font-size:11px;transition:transform .2s}
-.pick.open .pickT b{transform:rotate(180deg)}
-.pick:not(.open) #cats2{display:none}
+.pickT{margin:0;font-size:15px;font-weight:600;color:var(--pink)}
 #cats2{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink)}
 @media(max-width:700px){.input>.wrap>h2,.input>.wrap>.lead{display:none}.input{padding-top:28px}.hero .pickT{color:#ff8fbb}.hero.day .pickT{color:#c22a63}}
 

@@ -20,7 +20,8 @@ const pkFold = (s) => fold(trLow(s)).trim();
 // tüm maddeler, konumlarıyla
 function pkAll() {
   const out = [];
-  data.forEach((g, gi) => g.items.forEach((i, ii) => out.push({ i, g, gi, ii, extra: PK_EXTRA.has(g.c) })));
+  // listede yalnızca duygular; beden ve aktiviteler (Fiziksel durum, Aktiviteler) yazı kutusundan algılanmaya devam eder
+  data.forEach((g, gi) => { if (PK_EXTRA.has(g.c)) return; g.items.forEach((i, ii) => out.push({ i, g, gi, ii })); });
   return out;
 }
 function pkChip(x) {
@@ -45,7 +46,7 @@ function pkBuild() {
   const box = $("cats2");
   box.innerHTML = `<div class="pk">
   <div class="pks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-   <input id="pkq" type="search" autocomplete="off" placeholder="Duygunu ara… (örn. endişe, canım sıkkın, bitkin)" aria-label="Duygu ara">
+   <input id="pkq" type="search" autocomplete="off" placeholder="Duygunu ara… (örn. endişe, canım sıkkın, kırgın)" aria-label="Duygu ara">
    <button type="button" id="pkx" aria-label="Aramayı temizle" hidden>✕</button></div>
   <div class="pkr" id="pkr" aria-live="polite"></div>
  </div>`;
@@ -70,6 +71,7 @@ function pkDraw() {
     // sade liste: gri başlıklar, renksiz etiketler
     // her grupta önce 8 his; seçili olanlar hep görünür; "+N" ile grubun tamamı açılır
     r.innerHTML = data.map((g, gi) => {
+      if (PK_EXTRA.has(g.c)) return "";
       const xs = all.filter((x) => x.gi === gi), open = pkOpen.has(gi) || xs.length <= 9;
       const shown = open ? xs : xs.filter((x, k) => k < 8 || picked.has(x.i.n)), more = xs.length - shown.length;
       return `<div class="pkg"><h5>${esc(g.c)}</h5><div class="chips">${shown.map(pkChip).join("")}${more ? `<button type="button" class="pkm" data-more="${gi}" aria-label="${esc(g.c)}: ${more} his daha göster">+${more}</button>` : ""}</div></div>`;

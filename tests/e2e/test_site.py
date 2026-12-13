@@ -169,22 +169,22 @@ def test_oneri_kartlari(site):
     p = site.page
     p.evaluate("go('yukselt')")
     cards = p.locator("#recs .kc")
-    expect(cards).to_have_count(3)
+    expect(cards).to_have_count(4)
     assert p.locator("#kpanel").is_hidden()
     cards.nth(0).click()
     expect(p.locator("#kpanel")).to_be_visible()
     expect(p.locator("#kpanel")).to_contain_text("Kaynak")
     # üç kart da açılabilir; alttaki yazı son açılan karta göre değişir
-    for i in (1, 2):
+    for i in (1, 2, 3):
         cards.nth(i).click()
         p.wait_for_timeout(200)
         t = p.locator("#recs .kc").nth(i).get_attribute("aria-label")
         expect(p.locator("#kpanel h3")).to_have_text(t)
-    assert p.locator("#recs .kc.open").count() == 3
+    assert p.locator("#recs .kc.open").count() == 4
     assert "→" not in p.inner_text("#yukselt"), "önerilerde frekans tahmini gösterilmemeli"
-    first = [cards.nth(i).get_attribute("data-k") for i in range(3)]
+    first = [cards.nth(i).get_attribute("data-k") for i in range(4)]
     p.click("#kAgain")
-    second = [p.locator("#recs .kc").nth(i).get_attribute("data-k") for i in range(3)]
+    second = [p.locator("#recs .kc").nth(i).get_attribute("data-k") for i in range(4)]
     assert first != second, "yeni el farklı kartlar getirmeli"
 
 

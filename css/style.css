@@ -580,28 +580,37 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 @media(max-width:480px){.hcards{grid-template-columns:1fr}}
 
 /* Öneri kartları ("Kart çek"): ters duran kartlar 3B olarak döner; seçilen kartın ayrıntısı altta açılır */
-.kdeck{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:clamp(12px,2.4vw,28px);margin-top:34px;justify-content:start}
+.kdeck{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,28px);margin-top:34px}
 .kc{position:relative;aspect-ratio:3/4.3;border:0;padding:0;background:none;cursor:pointer;perspective:1100px;font:inherit;color:inherit;animation:kIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.08s)}
 .kc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
 .kc:not(:disabled):hover .in{transform:translateY(-8px) rotate(-1.5deg)}
 .kc.open .in,.kc.open:hover .in{transform:rotateY(180deg)}
 .kc .bk,.kc .fr{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.kc .bk{background:linear-gradient(150deg,#ff5c9d,#c2266e 55%,#6d1a52);box-shadow:0 20px 40px -24px #000c,inset 0 0 0 1px #ffffff2e}
+.kc .bk{background:linear-gradient(150deg,#ff5c9d,#c2266e 55%,#6d1a52);box-shadow:0 0 0 1px #ffffff2e inset,0 18px 40px -20px #000c,0 0 28px -6px #ff4f9a99;overflow:hidden;transition:box-shadow .3s}
 .kc .bk::before{content:"";position:absolute;inset:10px;border-radius:14px;border:1px solid #ffffff4d}
-.kc .bk svg{width:58%;fill:none;stroke:#ffffff59;stroke-width:1.2}
-.kc .bk span{position:absolute;bottom:18px;font-weight:700;font-size:14px;color:#ffffffcc;letter-spacing:.02em}
-.kc .fr{transform:rotateY(180deg);background:#fff;color:#22101d;padding:18px;text-align:center;gap:10px;box-shadow:0 20px 40px -24px #000c}
-.kc .fr small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
-.kc .fr b{font-size:clamp(15px,1.8vw,21px);line-height:1.2}
-.kc.open .fr{box-shadow:0 20px 40px -24px #000c,0 0 0 0 transparent;transition:box-shadow .3s}
-.kc.open.act .fr{box-shadow:0 24px 44px -22px #000d,0 0 0 3px var(--pink)}
-.kpanel{margin-top:28px;max-width:640px;background:#fff;color:#22101d;border-radius:22px;padding:clamp(20px,3vw,30px);animation:up .5s cubic-bezier(.2,.7,.2,1) both}
-.kpanel small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
-.kpanel h3{font-size:clamp(22px,2.6vw,28px);margin:6px 0 10px}
-.kpanel .do{font-size:17px;margin:0 0 10px;font-weight:500}
-.kpanel .why{color:#6e4c64;margin:0 0 18px}.kpanel .why a{color:var(--pink);font-weight:600}
+.kc .bk::after{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,#ffffff40 50%,transparent 60%);animation:kShine 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+.kc:not(.open):hover .bk{box-shadow:0 0 0 1px #ffffff55 inset,0 22px 44px -20px #000c,0 0 46px -2px #ff6aaecc}
+.kc .bk svg{width:58%;fill:none;stroke:#ffffff70;stroke-width:1.2;animation:kPulse 5s ease-in-out infinite}
+.kc .bk span{position:absolute;bottom:18px;font-weight:700;font-size:14px;color:#ffffffd9;letter-spacing:.02em}
+.kc .fr{transform:rotateY(180deg);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 60%),linear-gradient(160deg,var(--c2),#1c0a1f 85%);color:#fff;padding:18px;text-align:center;gap:10px;box-shadow:0 0 0 1px #ffffff2a inset,0 20px 44px -22px #000d,0 0 34px -8px var(--c1)}
+.kc .fr .ki{width:42%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--c1)) drop-shadow(0 0 18px var(--c1));margin-bottom:4px}
+.kc .fr small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--c1) 70%,#fff)}
+.kc .fr b{font-size:clamp(17px,2vw,23px);line-height:1.2;text-shadow:0 2px 14px #0008}
+.kc.open.act .fr{box-shadow:0 0 0 2px var(--c1) inset,0 24px 50px -20px #000d,0 0 60px -4px var(--c1)}
+.kc.open.act .in{transform:rotateY(180deg) translateY(-6px)}
+.kdeck.picked .kc:disabled{opacity:.35}
+.kpanel{margin-top:28px;position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:clamp(22px,3vw,32px);background:linear-gradient(135deg,color-mix(in srgb,var(--c2,#c2266e) 45%,#2a0b2e),#1f0a22 70%);box-shadow:0 0 0 1px #ffffff1f inset,0 0 60px -20px var(--c1,#ff5c9d);animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.kpanel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--c1,#ff5c9d),var(--c2,#c2266e))}
+.kpanel small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--c1,#ff5c9d) 70%,#fff)}
+.kpanel h3{font-size:clamp(22px,2.6vw,30px);margin:6px 0 10px;color:#fff}
+.kpanel .do{font-size:17px;margin:0 0 10px;font-weight:500;color:#fff}
+.kpanel .why{color:#f0d6e4;margin:0 0 18px}.kpanel .why a{color:color-mix(in srgb,var(--c1,#ff5c9d) 75%,#fff);font-weight:600}
 .kpanel .acts{display:flex;gap:10px;flex-wrap:wrap}
 .kpanel .go{display:inline-block;text-decoration:none;color:#fff;padding:12px 22px;border-radius:999px;font-weight:700}
+.kpanel .ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff33}
+@keyframes kShine{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
+@keyframes kPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes kIn{from{opacity:0;transform:translateY(24px) rotate(3deg)}}
-@media(max-width:560px){.kdeck{grid-template-columns:repeat(3,1fr)}.kc .bk span{font-size:11px;bottom:10px}.kc .fr{padding:10px}.kc .fr small{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.kc{animation:none}.kc .in{transition:none}}
+@media(max-width:700px){.kdeck{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.kc .bk span{font-size:11px;bottom:10px}.kc .fr{padding:10px}.kc .fr small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.kc,.kc .bk::after,.kc .bk svg{animation:none}.kc .in{transition:none}}

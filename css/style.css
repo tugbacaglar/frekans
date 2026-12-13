@@ -594,10 +594,10 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .kc:not(.open):hover .bk{box-shadow:0 0 0 1px #ffffff55 inset,0 22px 44px -20px #000c,0 0 46px -2px #ff6aaecc}
 .kc .bk svg{width:58%;fill:none;stroke:#ffffff70;stroke-width:1.2;animation:kPulse 5s ease-in-out infinite}
 .kc .bk span{position:absolute;bottom:18px;font-weight:700;font-size:14px;color:#ffffffd9;letter-spacing:.02em}
-.kc .fr{transform:rotateY(180deg);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 60%),linear-gradient(160deg,var(--c2),#1c0a1f 85%);color:#fff;padding:18px;text-align:center;gap:10px;box-shadow:0 0 0 1px #ffffff2a inset,0 20px 44px -22px #000d,0 0 34px -8px var(--c1)}
-.kc .fr .ki{width:42%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--c1)) drop-shadow(0 0 18px var(--c1));margin-bottom:4px}
-.kc .fr small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--c1) 70%,#fff)}
-.kc .fr b{font-size:clamp(17px,2vw,23px);line-height:1.2;text-shadow:0 2px 14px #0008}
+.kc .fr{transform:rotateY(180deg);background:radial-gradient(110% 80% at 50% 0%,color-mix(in srgb,var(--c1) 70%,#fff 30%),transparent 65%),linear-gradient(165deg,color-mix(in srgb,var(--c1) 60%,var(--c2)),color-mix(in srgb,var(--c2) 88%,#fff 12%));color:#fff;padding:18px;text-align:center;gap:10px;box-shadow:0 0 0 1px #ffffff2a inset,0 20px 44px -22px #000d,0 0 34px -8px var(--c1)}
+.kc .fr .ki{width:42%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #fff9) drop-shadow(0 0 16px var(--c1));margin-bottom:4px}
+.kc .fr small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.92;text-shadow:0 1px 8px #0004}
+.kc .fr b{font-size:clamp(17px,2vw,23px);line-height:1.2;text-shadow:0 1px 3px #0005,0 2px 16px #0004}
 .kc.open.act .fr{box-shadow:0 0 0 2px var(--c1) inset,0 24px 50px -20px #000d,0 0 60px -4px var(--c1)}
 .kc.open.act .in{transform:rotateY(180deg) translateY(-6px)}
 .kdeck.picked .kc:disabled{opacity:.35}

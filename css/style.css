@@ -409,22 +409,26 @@ footer p{margin:8px 0 0}
 
 /* telefonda: yazı kutusu üstte olduğu için aşağıdaki başlık tekrar "buraya yaz" gibi okunmasın;
    liste, isteğe bağlı bir alternatif olarak kapalı durur */
-.pickT{display:none}
+.pickT,.pickBox{display:none}
 @media(max-width:700px){
  .input>.wrap>h2,.input>.wrap>.lead{display:none}
  .input{padding-top:28px}
  .pick .plab{display:none}
- /* Keşfet kartlarından ayrışsın: pembe zemin, kesikli çerçeve, örnek duygu etiketleri */
- .pickT{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:16px 16px 16px 18px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--pink) 60%,transparent);background:color-mix(in srgb,var(--pink) 12%,var(--card));color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+ /* Keşfet kartlarından ayrışsın: pembe zemin, kesikli çerçeve. Hızlı seçim etiketleri gerçek düğmedir:
+    dokununca o duygu seçilir; "Tüm liste" bütün duyguları açar. */
+ .pickBox{display:block;margin-top:6px;padding:16px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--pink) 60%,transparent);background:color-mix(in srgb,var(--pink) 12%,var(--card))}
+ .pickT{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:0 0 0 2px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
  .pickT .ptx{display:flex;flex-direction:column;gap:2px;min-width:0}
  .pickT small{font-size:13px;opacity:.7;font-weight:500}
  .pickT strong{font-size:17px;font-weight:700}
- .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
- .pchips i{font-style:normal;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid color-mix(in srgb,var(--pink) 35%,transparent)}
- .pickT b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;font-size:15px;transition:transform .2s}
- .pick.open .pchips{display:none}
+ .pall{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px;font-weight:700}
+ .pall b{font-size:11px;transition:transform .2s}
+ .pick.open .pall b{transform:rotate(180deg)}
+ .pquick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+ .qchip{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--pink) 35%,transparent);cursor:pointer}
+ .qchip[aria-pressed="true"]{background:var(--pink);color:#fff;border-color:transparent}
+ .qchip[aria-pressed="true"]::before{content:"✓ "}
  .pick:not(.open) .cats{display:none}
- .pick.open .pickT b{transform:rotate(180deg)}
 }
 
 /* bilgisayarda, henüz ölçüm yokken üst bölüm daha kısa: büyük "–" yer kaplamasın, yazı kutusu ilk ekranda daha çok görünsün */

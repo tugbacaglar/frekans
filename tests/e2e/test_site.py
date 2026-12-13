@@ -400,3 +400,17 @@ def test_aura_karti_indirilir(site):
         p.click("#auraDl")
     assert d.value.suggested_filename.endswith(".png")
     assert Path(d.value.path()).read_bytes()[:4] == b"\x89PNG"
+
+
+def test_telefon_hizli_secim_gercek_dugme(phone):
+    p = phone.open()
+    p.tap(".qchip[data-n='üzüntü']")
+    p.wait_for_timeout(300)
+    assert p.get_attribute(".qchip[data-n='üzüntü']", "aria-pressed") == "true"
+    assert phone.num() is not None and phone.num() < 204, "hızlı seçim etiketi duyguyu gerçekten seçmeli"
+    assert not p.evaluate("document.getElementById('pick').classList.contains('open')"), "etiket tüm listeyi açmamalı"
+    p.tap(".qchip[data-n='üzüntü']")
+    p.wait_for_timeout(300)
+    assert p.get_attribute(".qchip[data-n='üzüntü']", "aria-pressed") == "false"
+    p.tap("#pickT")
+    assert p.evaluate("document.getElementById('pick').classList.contains('open')")

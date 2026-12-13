@@ -535,6 +535,6 @@ def test_ana_sayfa_haftalik_grafik(site):
     expect(p.locator("#hWeekT")).to_have_text("Örnek bir hafta")
     p.evaluate("logs.push({t:Date.now(),mid:333,lo:300,hi:360,items:[]});homeWeek()")
     expect(p.locator("#hWeekT")).to_have_text("Son 7 günün")
-    assert p.locator("#hWeekSvg .dt.last title").inner_text().endswith("333")
+    assert p.locator("#hWeekSvg .dt.last title").text_content().endswith("333")
     expect(p.locator(".honest")).to_contain_text("Bilimsel olarak doğrulanmış bir ölçüm değildir")
     assert p.locator(".hs-steps").count() == 0

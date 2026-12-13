@@ -53,7 +53,6 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-goto]");if
 function render(){
  $("cats").innerHTML=data.map((g,gi)=>`<div class="cat"><h4>${esc(g.c)}</h4><div class="chips">${g.items.map((i,ii)=>`<button class="chip${picked.has(i.n)?" on":""}" data-g="${gi}" data-i="${ii}">${delMode?"✕ ":""}${esc(i.n)} <b>${i.a}–${i.b}</b></button>`).join("")}</div></div>`).join("");
  if(typeof pkDraw==="function")pkDraw(); // duygu seçici (arama + renkli bölgeler): js/ui/picker.js
- document.querySelectorAll("#pquick .qchip").forEach(q=>q.setAttribute("aria-pressed",picked.has(q.dataset.n)));
  $("ac").innerHTML=data.map((g,gi)=>`<option value="${gi}">${esc(g.c)}</option>`).join("");
  const it=[...picked.values()];
  $("found").innerHTML=it.length?`<h3>Algılanan hislerin</h3>`+it.map(p=>`<div class="em"><div><b>${esc(p.n)}${p.isNew?'<span class="new">yeni</span>':""}</b><i>${p.a}–${p.b}${p.why?" · "+esc(p.why):""}</i></div><div class="sl"><label for="w-${esc(p.n)}">Yoğunluk: ${W[p.w-1]}</label><input type="range" min="1" max="5" step="1" value="${p.w}" id="w-${esc(p.n)}" data-w="${esc(p.n)}"></div><button data-x="${esc(p.n)}" aria-label="${esc(p.n)} kaldır">×</button></div>`).join(""):"";
@@ -262,9 +261,6 @@ $("bReset").addEventListener("click",()=>{clearTimeout(bTimer);clearInterval(bTi
  place();mq.addEventListener("change",place)}
 
 // telefonda duygu listesi isteğe bağlı: dokununca açılır
-// hızlı seçim: etikete dokununca o duygu gerçekten seçilir (listedeki ile aynı)
-$("pquick").addEventListener("click",e=>{const q=e.target.closest(".qchip");if(!q)return;
- for(const g of data){const i=g.items.find(x=>x.n===q.dataset.n);if(i){auraLine=null;picked.has(i.n)?picked.delete(i.n):picked.set(i.n,{n:i.n,a:i.a,b:i.b,w:3});render();return}}});
 $("pickT").addEventListener("click",()=>{const p=$("pick"),o=!p.classList.contains("open");p.classList.toggle("open",o);$("pickT").setAttribute("aria-expanded",o)});
 
 function noFeeling(){const c=$("cnt"),w=$("txt").closest(".tw");

@@ -402,22 +402,25 @@ def test_aura_karti_indirilir(site):
     assert Path(d.value.path()).read_bytes()[:4] == b"\x89PNG"
 
 
-def test_telefon_hizli_secim_gercek_dugme(phone):
+def test_liste_kapali_baglanti(phone):
     p = phone.open()
-    p.tap(".qchip[data-n='üzüntü']")
-    p.wait_for_timeout(300)
-    assert p.get_attribute(".qchip[data-n='üzüntü']", "aria-pressed") == "true"
-    assert phone.num() is not None and phone.num() < 204, "hızlı seçim etiketi duyguyu gerçekten seçmeli"
-    assert not p.evaluate("document.getElementById('pick').classList.contains('open')"), "etiket tüm listeyi açmamalı"
-    p.tap(".qchip[data-n='üzüntü']")
-    p.wait_for_timeout(300)
-    assert p.get_attribute(".qchip[data-n='üzüntü']", "aria-pressed") == "false"
+    assert p.locator("#pkq").is_hidden(), "liste başta kapalı olmalı; asıl yol yazı kutusu"
     p.tap("#pickT")
-    assert p.evaluate("document.getElementById('pick').classList.contains('open')")
+    expect(p.locator("#pkq")).to_be_visible()
+    p.fill("#pkq", "üzgün")
+    p.locator("#pkr .chip", has_text="üzüntü").tap()
+    assert phone.num() is not None and phone.num() < 204
+    p.fill("#pkq", "")
+    more = p.locator("[data-more]").first
+    if more.count():
+        n = p.locator("#pkr .chip").count()
+        more.tap()
+        assert p.locator("#pkr .chip").count() > n, "+N tıklanınca grubun tamamı açılmalı"
 
 
 def test_duygu_secici_arama(site):
     p = site.open()
+    p.click("#pickT")
     # eş anlamlı ve Türkçe karaktersiz arama
     for q, beklenen in [("endişe", "kaygı"), ("canım sıkkın", "üzüntü"), ("bitkin", "yorgunluk"), ("uzgun", "üzüntü")]:
         p.fill("#pkq", q)
@@ -432,5 +435,5 @@ def test_duygu_secici_arama(site):
     assert p.input_value("#txt") == "sınavdan önce midem kasıldı"
     # arama boşken sade liste; etiketlerde sayı yok
     p.fill("#pkq", "")
-    expect(p.locator("#pkr")).to_contain_text("huzur")
+    expect(p.locator("#pkr")).to_contain_text("Olumlu hisler")
     assert not re.search(r"\d", p.inner_text("#pkr"))

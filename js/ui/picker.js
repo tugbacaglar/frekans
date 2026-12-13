@@ -15,6 +15,7 @@ const PK_SYN = {
   "arkadaşlarla vakit": "arkadaş sohbet", "meditasyon": "farkındalık", "nefes egzersizi": "nefes",
 };
 let pkQ = "";
+const pkOpen = new Set();
 const pkFold = (s) => fold(trLow(s)).trim();
 // tüm maddeler, konumlarıyla
 function pkAll() {
@@ -52,6 +53,7 @@ function pkBuild() {
   $("pkq").addEventListener("keydown", (e) => { if (e.key === "Escape") { $("pkq").value = pkQ = ""; $("pkx").hidden = true; pkDraw(); } });
   $("pkx").addEventListener("click", () => { $("pkq").value = pkQ = ""; $("pkx").hidden = true; pkDraw(); $("pkq").focus(); });
   box.addEventListener("click", (e) => {
+    const m = e.target.closest("[data-more]"); if (m) { pkOpen.add(+m.dataset.more); pkDraw(); return; }
     const w = e.target.closest("[data-write]"); if (!w) return;
     $("txt").value = pkQ; $("txt").dispatchEvent(new Event("input")); $("txt").focus(); $("txt").scrollIntoView({ behavior: "smooth", block: "center" });
   });
@@ -66,6 +68,11 @@ function pkDraw() {
       : `<p class="pkh soft">“${esc(pkQ.trim())}” listede yok.</p>${pkQ.trim().length >= 3 ? `<button type="button" class="ghost pkw" data-write>Bunu yazı kutusuna aktar, model analiz etsin</button>` : ""}`;
   } else {
     // sade liste: gri başlıklar, renksiz etiketler
-    r.innerHTML = data.map((g, gi) => `<div class="pkg"><h5>${esc(g.c)}</h5><div class="chips">${all.filter((x) => x.gi === gi).map(pkChip).join("")}</div></div>`).join("");
+    // her grupta önce 8 his; seçili olanlar hep görünür; "+N" ile grubun tamamı açılır
+    r.innerHTML = data.map((g, gi) => {
+      const xs = all.filter((x) => x.gi === gi), open = pkOpen.has(gi) || xs.length <= 9;
+      const shown = open ? xs : xs.filter((x, k) => k < 8 || picked.has(x.i.n)), more = xs.length - shown.length;
+      return `<div class="pkg"><h5>${esc(g.c)}</h5><div class="chips">${shown.map(pkChip).join("")}${more ? `<button type="button" class="pkm" data-more="${gi}" aria-label="${esc(g.c)}: ${more} his daha göster">+${more}</button>` : ""}</div></div>`;
+    }).join("");
   }
 }

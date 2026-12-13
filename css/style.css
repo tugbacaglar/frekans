@@ -192,7 +192,7 @@ textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border
 .repbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:6px}
 .repopts{display:flex;flex-wrap:wrap;gap:8px}.repopts button{background:var(--soft);color:var(--ink);font-weight:500;min-height:40px}.repopts button.on{background:var(--pink);color:#fff}
 .pick{margin-top:14px}
-.plab{font-weight:700;color:var(--pink);margin:18px 0 0}
+
 .pick .cats{margin-top:8px}
 .new{font-size:12px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -409,29 +409,14 @@ footer p{margin:8px 0 0}
  .hero.day .writer .cnt,.hero.day .writer .hint{color:#1f3550}.hero.day .writer .cnt.ok{color:#137a4b}.hero.day .writer .cnt.warn{color:#c22a63}
 }
 
-/* telefonda: yazı kutusu üstte olduğu için aşağıdaki başlık tekrar "buraya yaz" gibi okunmasın;
-   liste, isteğe bağlı bir alternatif olarak kapalı durur */
-.pickT,.pickBox{display:none}
-@media(max-width:700px){
- .input>.wrap>h2,.input>.wrap>.lead{display:none}
- .input{padding-top:28px}
- .pick .plab{display:none}
- /* Keşfet kartlarından ayrışsın: pembe zemin, kesikli çerçeve. Hızlı seçim etiketleri gerçek düğmedir:
-    dokununca o duygu seçilir; "Tüm liste" bütün duyguları açar. */
- .pickBox{display:block;margin-top:6px;padding:16px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--pink) 60%,transparent);background:color-mix(in srgb,var(--pink) 12%,var(--card))}
- .pickT{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:0 0 0 2px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
- .pickT .ptx{display:flex;flex-direction:column;gap:2px;min-width:0}
- .pickT small{font-size:13px;opacity:.7;font-weight:500}
- .pickT strong{font-size:17px;font-weight:700}
- .pall{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px;font-weight:700}
- .pall b{font-size:11px;transition:transform .2s}
- .pick.open .pall b{transform:rotate(180deg)}
- .pquick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
- .qchip{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--pink) 35%,transparent);cursor:pointer}
- .qchip[aria-pressed="true"]{background:var(--pink);color:#fff;border-color:transparent}
- .qchip[aria-pressed="true"]::before{content:"✓ "}
- .pick:not(.open) .cats{display:none}
-}
+/* "Yazmak yerine listeden seç": yazı kutusunun altında küçük bir bağlantı; dokununca arama ve sade liste açılır */
+.pick{margin-top:14px}
+.pickT{background:none;border:0;padding:4px 0;font:inherit;font-size:15px;font-weight:600;color:var(--pink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.pickT b{font-size:11px;transition:transform .2s}
+.pick.open .pickT b{transform:rotate(180deg)}
+.pick:not(.open) #cats2{display:none}
+#cats2{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink)}
+@media(max-width:700px){.input>.wrap>h2,.input>.wrap>.lead{display:none}.input{padding-top:28px}.hero .pickT{color:#ff8fbb}.hero.day .pickT{color:#c22a63}}
 
 /* bilgisayarda, henüz ölçüm yokken üst bölüm daha kısa: büyük "–" yer kaplamasın, yazı kutusu ilk ekranda daha çok görünsün */
 @media(min-width:701px){
@@ -524,3 +509,4 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .pkg h5{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .pkh{margin:0 0 10px;font-size:15px}.pkh.soft{color:var(--mute)}
 .pkw{margin-top:4px}
+.pkm{background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;padding:0 8px}.pkm:hover{color:var(--pink)}

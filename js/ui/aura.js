@@ -115,9 +115,15 @@ $("auraShare").addEventListener("click",async()=>{
 $("auraImg").addEventListener("click",async()=>{const b=await auraBlob();if(b)showImg(b)});
 function auraUI(){const on=!!cur;$("auraLock").hidden=on;$("auraH").textContent=on?"Bugünkü auran":"Aura kartın";$("auraDl").disabled=$("auraImg").disabled=$("auraShare").disabled=!on;$("auraMsg").textContent=on?"Bu aura şu anki ölçümünden üretildi. Kart 1080×1920, hikâye boyutunda.":"Aura kartını görmek için önce frekansını ölçmen gerekiyor.";if(on)auraSeed=Date.now();homeAura()}
 // Ana sayfadaki aura bölümü: ölçüm yapılmışsa kişinin kendi kartı doğrudan görünür; yoksa örnek kart ve bağlantı kalır
-function homeAura(){const cv=$("hAura"),img=$("hAuraImg");if(!cv)return;
- if(!cur){cv.hidden=true;img.hidden=false;$("hs3").textContent="Ruh hâlin bir manzaraya dönüşsün";$("hAuraP").textContent="Her ölçüm, iç dünyanı anlatan kendine özgü bir kart üretir. Ölçüm yaptığında kartın burada belirir.";$("hAuraL").textContent="Aura kartını gör →";return}
- drawAura(cv.getContext("2d"),540,960,0,auraModel());cv.hidden=false;img.hidden=true;
+/* Ölçüm yokken ana sayfada yeni kartlardan örnekler sırayla döner */
+const HOME_SAMPLES=[[90,"Keder",["kalp kırıklığı"]],[150,"Korku",["yalnızlık","özlem"]],[260,"Tarafsızlık",["umut","arkadaşlarla vakit"]],[420,"Akıl",["enerjik","heyecan"]],[560,"Sevgi",["huzur","minnettarlık"]],[100,"Öfke",["öfke","stres"]],[280,"Tarafsızlık",["kabul","merak"]],[620,"Sevgi",["mutluluk","arkadaşlarla vakit"]],[170,"Korku",["kaygı"]],[440,"Akıl",["merak","odak"]]];
+let homeIx=0,homeTimer=null;
+function homeSample(cv){const[mid,lvl,ns]=HOME_SAMPLES[homeIx%HOME_SAMPLES.length];homeIx++;arcanaFonts.then(()=>{if(cur)return;drawAura(cv.getContext("2d"),540,960,0,{mid,lvl,items:ns.map(n=>({n,w:1})),t:0,sample:true})})}
+function homeAura(){const cv=$("hAura");if(!cv)return;
+ if(!cur){$("hs3").textContent="Ruh hâlin kadim bir sembole dönüşsün";$("hAuraP").textContent="Frekansın ve baskın duygun, Kintsugi’den Kızılelma’ya on beş mitolojik karttan birini seçer. Burada örnekler dönüyor; ölçüm yaptığında senin kartın belirir.";$("hAuraL").textContent="Aura kartını gör →";
+  if(!homeTimer){homeSample(cv);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)homeTimer=setInterval(()=>{if(document.hidden)return;cv.style.opacity=0;setTimeout(()=>{homeSample(cv);cv.style.opacity=1},380)},4200)}return}
+ if(homeTimer){clearInterval(homeTimer);homeTimer=null;cv.style.opacity=1}
+ arcanaFonts.then(()=>drawAura(cv.getContext("2d"),540,960,0,auraModel()));
  $("hs3").textContent="Bu senin bugünkü auran";$("hAuraP").textContent="Frekansın ve baskın duygun, on beş kadim sembolden birine dönüştü. Her kartın bir hikâyesi var.";$("hAuraL").textContent="Kartı indir ve paylaş →"}
 
 

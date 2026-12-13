@@ -686,3 +686,4 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 :root:not([data-theme=dark]) .hs-faq{background:linear-gradient(180deg,#fff 0,#f8dbe8 140px)}
 :root:not([data-theme=dark]) .rise{background:linear-gradient(180deg,#f8dbe8 0,#eab3cc 40px,#c47199 80px,#7d2f6b 118px,#45133f 140px,#2a0b2e 160px,#2a0b2e 30%,#8e2a63 62%,#f28aa9 86%,#ffd1b3 100%)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hs-faq{background:linear-gradient(180deg,#261a27 0,#332335 140px,#332335 calc(100% - 140px),#261a27 100%)}:root:not([data-theme=light]) .rise{background:linear-gradient(180deg,var(--bg) 0,#2a0b2e 150px,#2a0b2e 30%,#8e2a63 62%,#f28aa9 86%,#ffd1b3 100%)}}
+#hAura{transition:opacity .38s ease}

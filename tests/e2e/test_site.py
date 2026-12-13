@@ -469,7 +469,9 @@ def test_gun_dogumu_sahnesi(site):
 
 def test_ana_sayfa_aura_olcumle_gorunur(site):
     p = site.open()
-    assert p.locator("#hAura").is_hidden() and p.locator("#hAuraImg").is_visible() is not None
+    expect(p.locator("#hAura")).to_be_visible()
+    expect(p.locator("#hs3")).to_have_text("Ruh hâlin kadim bir sembole dönüşsün")
+    assert p.locator("#hAuraImg").count() == 0
     site.measure(POS)
     expect(p.locator("#hAura")).to_be_visible()
     expect(p.locator("#hs3")).to_have_text("Bu senin bugünkü auran")

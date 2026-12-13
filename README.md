@@ -31,7 +31,6 @@ duygu durumunu Hawkins skalasından esinlenen bir indekse çevirsin, ortalama in
 |---|---|
 | ![Sonuç ekranı](docs/screenshots/sonuc.png) | ![Seviye açıklaması](docs/screenshots/anlam.png) |
 | **“Neden bu sonuç?” ve düşünce tuzakları** | **Duygu haritası** |
-|---|---|
 | ![Kelime ışıkları](docs/screenshots/neden.png) | ![Duygu haritası](docs/screenshots/harita.png) |
 | **Günlük ve duygu takvimi** | **Aura paylaşım kartı** |
 | ![Günlük](docs/screenshots/gunluk.png) | ![Aura](docs/screenshots/aura.png) |

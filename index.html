@@ -37,7 +37,7 @@
 <meta name="theme-color" content="#3d1033">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=57028df8">
+<link rel="stylesheet" href="/css/style.css?v=cf8408ac">
 <script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -245,9 +245,10 @@
 
 <section id="yukselt" data-view="yukselt">
  <div class="wrap">
-  <h2>Frekansını nasıl yükseltirsin?</h2>
-  <p class="lead" id="recLead">Her öneri araştırmalarla desteklenen bir alışkanlık. Ölçüm yaptığında öneriler sana göre sıralanır ve her birini uygularsan tahmini indeksinin nereye çıkacağı hesaplanır.</p>
-  <div class="recs" id="recs"></div>
+  <h2>Bugün sana ne iyi gelir?</h2>
+  <p class="lead" id="recLead">Bir kart seç. Her kartın arkasında, araştırmalarla desteklenen küçük bir adım var.</p>
+  <div class="kdeck" id="recs" role="group" aria-label="Öneri kartları"></div>
+  <div class="kpanel" id="kpanel" aria-live="polite" hidden></div>
  </div>
 </section>
 
@@ -585,8 +586,9 @@
 </footer>
 
 <script src="/js/frekans-core.js?v=04f97cd2"></script>
-<script src="/js/app.js?v=e5637e31"></script>
+<script src="/js/app.js?v=79fd7136"></script>
 <script src="/js/ui/picker.js?v=80c9cc1e"></script>
+<script src="/js/ui/cards.js?v=21219f0a"></script>
 <script src="/js/ui/aura.js?v=78a87f31"></script>
 <script src="/js/ui/patterns.js?v=70d2e5ba"></script>
 <script src="/js/ui/letters.js?v=93be5646"></script>

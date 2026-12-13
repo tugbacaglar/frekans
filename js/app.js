@@ -82,18 +82,7 @@ function ladder(v){
  const me=v==null?null:lvOf(v),av=lvOf(AVG);
  $("ladder").innerHTML=[...LV].reverse().map(([n,name])=>`<div class="lr${name===me?" me":""}${name===av&&name!==me?" av":""}${n===200?" cut":""}"><span>${name}${name===me?" · sen":""}</span><div class="t"><i style="width:${(n/700*100).toFixed(1)}%"></i></div><em>${n}</em></div>`).join("");
 }
-function recs(r){
- const names=[...picked.keys()];
- let list=REC.map(x=>{
-  const it=find(x.add);let to=null;
-  if(r&&it){const sim=[...picked.values()].filter(p=>p.n!==x.add).concat({a:it.a,b:it.b,w:3});to=score(sim).mid}
-  const rel=x.for.filter(f=>names.includes(f)).length;
-  return{...x,to,rel,gain:to==null?0:to-r.mid};
- });
- if(r){const o=order||[];list.sort((a,b)=>{const ai=o.indexOf(a.id),bi=o.indexOf(b.id);if(ai!==bi)return(ai<0?99:ai)-(bi<0?99:bi);return b.rel-a.rel||b.gain-a.gain})}
- $("recLead").textContent=r?"Sana en uygun olandan başlayarak sıraladık. Her kartta, o alışkanlığı eklersen tahmini indeksinin nereye çıkacağı ya da seviyeni korumana nasıl yardım edeceği yazıyor.":"Her öneri araştırmalarla desteklenen bir alışkanlık. Ölçüm yaptığında öneriler sana göre sıralanır ve her birini uygularsan tahmini indeksinin nereye çıkacağı hesaplanır.";
- $("recs").innerHTML=list.map((x,i)=>`<div class="rec${r&&i===0?" top":""}">${r&&i<3?`<span class="tag">${i===0?"Senin için ilk adım":"Sana uygun"}</span>`:""}<h3>${x.t}</h3><p class="why">${x.why}</p>${r&&x.to!=null&&x.to>r.mid?`<div class="jump"><small>tahmini</small>${r.mid} → <b>${x.to}</b><small>${lvOf(x.to)}</small></div>`:r&&x.to!=null?`<div class="jump keep"><small>Zaten yüksek bir seviyedesin; bu alışkanlık bu seviyeyi korumana yardım eder.</small></div>`:""}<span class="src">Kaynak: <a href="#r${x.src}" style="color:inherit">[${x.src}]</a></span></div>`).join("");
-}
+function recs(r){if(typeof drawCards==="function")drawCards(r)} // öneri kartları: js/ui/cards.js
 function say(t,warn){const s=$("say");s.hidden=!t;s.textContent=t||"";s.classList.toggle("warn",!!warn)}
 
 const chipClick=e=>{

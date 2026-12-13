@@ -163,14 +163,22 @@ def test_ama_ile_karisik(site):
     assert len(site.page.locator("#found *").all_text_contents()) >= 2 or "," in (site.page.text_content("#found") or "")
 
 
-def test_oneriler_dusus_gostermez(site):
+def test_oneri_kartlari(site):
     site.open()
-    site.measure(POS)
-    cur = site.num()
-    site.page.evaluate("go('oneriler')")
-    txt = site.page.inner_text("#recs")
-    for n in re.findall(r"→\s*(\d{2,4})", txt):
-        assert int(n) > cur, f"öneri mevcut seviyenin ({cur}) altına projeksiyon gösteriyor: {n}"
+    site.measure(NEG)
+    p = site.page
+    p.evaluate("go('yukselt')")
+    cards = p.locator("#recs .kc")
+    expect(cards).to_have_count(3)
+    assert p.locator("#kpanel").is_hidden()
+    cards.nth(0).click()
+    expect(p.locator("#kpanel")).to_be_visible()
+    expect(p.locator("#kpanel")).to_contain_text("Kaynak")
+    assert "→" not in p.inner_text("#yukselt"), "önerilerde frekans tahmini gösterilmemeli"
+    first = [cards.nth(i).get_attribute("data-k") for i in range(3)]
+    p.click("#kAgain")
+    second = [p.locator("#recs .kc").nth(i).get_attribute("data-k") for i in range(3)]
+    assert first != second, "yeni el farklı kartlar getirmeli"
 
 
 # --- Kaydetme, gizlilik ---------------------------------------------------------------

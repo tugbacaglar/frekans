@@ -174,6 +174,7 @@ def test_oneri_kartlari(site):
     cards.nth(0).click()
     expect(p.locator("#kpanel")).to_be_visible()
     expect(p.locator("#kpanel")).to_contain_text("Kaynak")
+    assert p.locator("#kAgain").count() == 0, "yeni kartlar dördü açılmadan çekilememeli"
     # üç kart da açılabilir; alttaki yazı son açılan karta göre değişir
     for i in (1, 2, 3):
         cards.nth(i).click()

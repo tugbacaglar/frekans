@@ -616,3 +616,5 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 @media(max-width:700px){.kdeck{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.kc .bk span{font-size:11px;bottom:10px}.kc .fr{padding:10px}.kc .fr small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.kc,.kc .bk::after,.kc .bk svg{animation:none}.kc .in{transition:none}}
+.kpanel .kleft{margin:14px 0 0;font-size:14px;color:#f0d6e4b3}
+.kpanel .acts:empty{display:none}

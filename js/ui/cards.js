@@ -68,8 +68,10 @@ $("recs").addEventListener("click", (e) => {
   c.classList.add("open"); c.setAttribute("aria-label", x.t);
   [...$("recs").children].forEach((o) => o.classList.toggle("act", o === c));
   const p = $("kpanel");
+  // yeni kartlar ancak dördü de açılınca çekilebilir
+  const left = [...$("recs").children].filter((o) => !o.classList.contains("open")).length, all = left === 0;
   const show = () => {
-    p.innerHTML = `<small>${esc(k.time)}</small><h3>${esc(x.t)}</h3><p class="do">${esc(k.do)}</p><p class="why">${esc(k.why)} <a href="#r${x.src}">Kaynak [${x.src}]</a></p><div class="acts">${k.go ? `<a class="go" href="${k.go[0]}">${esc(k.go[1])}</a>` : ""}<button type="button" class="ghost" id="kAgain">Yeni kartlar ↻</button></div>`;
+    p.innerHTML = `<small>${esc(k.time)}</small><h3>${esc(x.t)}</h3><p class="do">${esc(k.do)}</p><p class="why">${esc(k.why)} <a href="#r${x.src}">Kaynak [${x.src}]</a></p><div class="acts">${k.go ? `<a class="go" href="${k.go[0]}">${esc(k.go[1])}</a>` : ""}${all ? `<button type="button" class="ghost" id="kAgain">Hepsini gördün · Yeni kartlar çek ↻</button>` : ""}</div>${all ? "" : `<p class="kleft">${left} kart daha kapalı</p>`}`;
     p.style.setProperty("--c1", KTH[x.id][0]); p.style.setProperty("--c2", KTH[x.id][1]);
     p.hidden = false; p.style.animation = "none"; void p.offsetWidth; p.style.animation = "";
   };

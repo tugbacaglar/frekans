@@ -697,3 +697,5 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 /* "Listeden seç" ayıracı: çizgiler kısa, yazı ortada */
 .pickT{justify-content:center}.pickT::before,.pickT::after{max-width:120px}
 @media(max-width:600px){.pickT{gap:10px;font-size:12px}.pickT::before,.pickT::after{max-width:40px}}
+/* Duygu arama kutusu: içindeki yazı kadar geniş, sağda boş beyaz alan kalmasın */
+.pks{max-width:470px}

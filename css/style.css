@@ -501,18 +501,10 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 @media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 @media(max-width:420px){.flegal{flex-direction:column;align-items:flex-start}}
 
-/* "Nasıl hissediyorsun?" sorusunun yanında değişen duygu (Headspace tarzı).
-   Kelime, genişliği en uzun kelimeye sabitlenmiş renkli bir kutucukta değişir; hiçbir yazı yerinden oynamaz.
-   Bilgisayarda giriş bölümünün başlığında, telefonda (o başlık gizli olduğu için) üst bölümde görünür. */
-.rw{display:inline-block;text-align:center;padding:.02em .38em .08em;border-radius:.32em;background:color-mix(in srgb,var(--pink) 18%,transparent);color:var(--pink);white-space:nowrap;vertical-align:baseline}
-.rw>i{display:inline-block;font-style:normal;transition:opacity .35s ease,transform .35s ease}
-.rw.out>i{opacity:0;transform:translateY(-.4em)}
-.rw.in>i{opacity:0;transform:translateY(.4em);transition:none}
-.rotq{display:none}
-@media(max-width:700px){
- .rotq{display:block;margin:14px 0 0;font-family:var(--fh);font-weight:600;font-size:24px;line-height:1.3;color:#fff}
- .rotq .rw{background:#ffffff1f;color:#ff8fbb}
- .hero.day .rotq{color:#0e2440}.hero.day .rotq .rw{background:#ffffff8c;color:#c22a63}
- .hero .wrap>.lead{display:none}
-}
-@media(prefers-reduced-motion:reduce){.rw>i{transition:none}}
+/* "Nasıl hissediyorsun?" sorusunun yanında değişen duygu: farklı yazı tipi (eğik tırnaklı), farklı renk, arka plan yok.
+   Kelime aşağı doğru kayarak çıkar, yenisi yukarıdan iner. Genişlik en uzun kelimeye sabit; yazı oynamaz. */
+.rw{display:inline-block;text-align:left;white-space:nowrap;font-family:"New York",ui-serif,Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;color:var(--pink);letter-spacing:0}
+.rw>i{display:inline-block;font-style:inherit;transition:opacity .4s ease,transform .4s ease}
+.rw.out>i{opacity:0;transform:translateY(.45em)}
+.rw.in>i{opacity:0;transform:translateY(-.45em);transition:none}
+@media(prefers-reduced-motion:reduce){.rw>i{transition:opacity .4s ease}.rw.out>i,.rw.in>i{transform:none}}

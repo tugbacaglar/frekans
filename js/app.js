@@ -167,7 +167,28 @@ function lastLogUI(){const el=$("lastLog");if(!el)return;const l=logs[logs.lengt
  const when=(diff===0?"Bugün":diff===1?"Dün":d.toLocaleDateString("tr-TR",{day:"numeric",month:"long"}))+" "+d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
  el.innerHTML=`<span class="ll1">Son kaydın · ${when}</span><span class="ll2"><b>${l.mid}</b> ${esc(lvOf(l.mid))}${l.items&&l.items.length?` <small>${l.items.slice(0,3).map(esc).join(" · ")}</small>`:""}</span><span class="ll3">Günlüğünde gör →</span>`;
  el.hidden=false}
-function drawLog(){lastLogUI();
+
+/* Ana sayfa günlüğü: son 7 günün frekansı (kayıt yoksa örnek hafta) */
+function homeWeek(){const sv=$("hWeekSvg");if(!sv)return;
+ const DN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"],day=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),today=day(new Date());
+ const days=[...Array(7)].map((_,i)=>today-(6-i)*864e5);let vals=days.map(d=>{const l=logs.filter(x=>day(new Date(x.t))===d);return l.length?Math.round(l.reduce((s,x)=>s+x.mid,0)/l.length):null});
+ const real=vals.some(v=>v!=null);if(!real)vals=[175,150,210,240,205,300,360];
+ $("hWeekT").textContent=real?"Son 7 günün":"Örnek bir hafta";$("hWeekS").textContent=real?"Her gün için kaydettiğin ölçümlerin ortalaması.":"Ölçüm kaydettikçe senin haftan burada görünür.";
+ const W=420,H=220,L=34,R=14,T=24,B=30,lo=0,hi=Math.max(500,...vals.filter(v=>v!=null).map(v=>Math.ceil(v/100)*100+40));
+ const x=i=>L+i*(W-L-R)/6,y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+ let h='<defs><linearGradient id="wkg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8457f" stop-opacity=".22"/><stop offset="1" stop-color="#e8457f" stop-opacity="0"/></linearGradient></defs>';
+ [100,200,300,400].filter(v=>v<hi).forEach(v=>h+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/>`);
+ h+=`<line class="av" x1="${L}" x2="${W-R}" y1="${y(204)}" y2="${y(204)}"/><text class="avt" x="${L-6}" y="${y(204)+4}" text-anchor="end">204</text>`;
+ const pts=vals.map((v,i)=>v==null?null:[x(i),y(v)]);
+ let seg=[],segs=[];pts.forEach(p=>{if(p)seg.push(p);else{if(seg.length)segs.push(seg);seg=[]}});if(seg.length)segs.push(seg);
+ segs.forEach(sg=>{const d=sg.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("");if(sg.length>1)h+=`<path class="ar" d="${d}L${sg[sg.length-1][0]} ${H-B}L${sg[0][0]} ${H-B}Z"/>`;h+=`<path class="ln" d="${d}"/>`});
+ const li=vals.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();
+ vals.forEach((v,i)=>{const dl=new Date(days[i]);h+=`<text class="dl${i===6?" td":""}" x="${x(i)}" y="${H-8}" text-anchor="middle">${i===6?"Bugün":DN[dl.getDay()]}</text>`;
+  if(v==null)h+=`<circle class="ep" cx="${x(i)}" cy="${H-B-6}" r="4"><title>${DN[dl.getDay()]}: kayıt yok</title></circle>`;
+  else h+=`<circle class="dt${i===li?" last":""}" cx="${x(i)}" cy="${y(v)}" r="${i===li?6:4.5}"><title>${DN[dl.getDay()]}: ${v}</title></circle>`});
+ if(li>=0)h+=`<text class="vl" x="${x(li)}" y="${y(vals[li])-14}" text-anchor="${li===6?"end":"middle"}">${vals[li]}</text>`;
+ sv.innerHTML=h}
+function drawLog(){lastLogUI();homeWeek();
  const L=[...logs].sort((a,b)=>a.t-b.t);
  $("log").innerHTML=[...L].reverse().slice(0,30).map(x=>`<div><span class="dt">${esc(fmt(x.t))}</span><b>${+x.mid}</b><span class="it">${esc(lvOf(+x.mid))} · ${esc((x.items||[]).join(", "))}</span><button data-del="${+x.t}" aria-label="Kaydı sil">×</button></div>`).join("");
  if(L.length){

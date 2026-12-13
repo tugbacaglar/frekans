@@ -6,7 +6,7 @@
   let w=0;for(const x of W){m.textContent=x;w=Math.max(w,m.getBoundingClientRect().width)}m.remove();const cs=getComputedStyle(el);el.style.minWidth=(w+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight))+"px"});
  els.forEach(el=>{el.innerHTML="<i>"+W[0]+"</i>"});fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
  if(els.length){let i=0;setInterval(()=>{if(document.hidden)return;if(els.some(el=>el.offsetParent&&!el.style.minWidth))fit();
-  els.forEach(el=>el.classList.add("out"));setTimeout(()=>{i=(i+1)%W.length;els.forEach(el=>{el.firstChild.textContent=W[i];el.classList.remove("out");el.classList.add("in");void el.offsetWidth;el.classList.remove("in")})},350)},2600)}}
+  els.forEach(el=>el.classList.add("out"));setTimeout(()=>{i=(i+1)%W.length;els.forEach(el=>{el.firstChild.textContent=W[i];el.classList.remove("out");el.classList.add("in");void el.offsetWidth;el.classList.remove("in")})},350)},1600)}}
 render();drawLog();drawLetters();drawDet();drawProg();drawHerkes();
 
 sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);

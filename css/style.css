@@ -645,3 +645,8 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .alock[hidden]{display:none}
 .alock p{margin:0;color:#f6dbe8;line-height:1.5;font-size:15px;max-width:28ch}.alock b{display:block;color:#fff;font-size:21px;line-height:1.25;margin-bottom:8px}
 .alock .go{text-decoration:none;color:#fff;padding:13px 26px;border-radius:999px;font-weight:700}
+/* Liste etiketleri zeminden ayrışsın: açık temada beyaz, koyu temada pembe tonlu ve ince çerçeveli */
+.input #cats2 .chip{background:light-dark(#ffffffd9,#e8457f2b);border:1px solid light-dark(#e8457f33,#e8457f66);color:var(--ink)}
+.input #cats2 .chip:hover{border-color:var(--pink)}
+.input #cats2 .chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.input .pks input{background:light-dark(#ffffffb3,#ffffff0f);border-color:light-dark(#e8457f33,#ffffff33)}

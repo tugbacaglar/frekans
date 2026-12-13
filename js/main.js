@@ -13,3 +13,8 @@ sample=true;drawDet();loadPulse();setInterval(loadPulse,120000);
 $("mode").textContent="Yazdığın metin, Türkçe duygu analizi modeliyle doğrudan tarayıcında analiz edilir; sen göndermedikçe hiçbir yere gitmez. Sonra yoğunlukları ayarlayabilir, yanlış olanı × ile kaldırabilirsin.";
 // model (~2 MB) ilk açılışı yavaşlatmasın: yazı kutusuna dokunulunca ya da tarayıcı boştayken yüklenir
 (window.requestIdleCallback||((f)=>setTimeout(f,1)))(()=>setTimeout(loadModel,4000),{timeout:8000});
+
+// Gün doğumu sahnesi: ekrana girince güneş yükselir; "Frekansını ölç" yazı kutusuna götürür
+{const r=document.getElementById("rise");if(r){if(matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("on");
+ else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){r.classList.add("on");o.disconnect()}},{threshold:.35}).observe(r);
+ r.querySelector("[data-top]").addEventListener("click",e=>{e.preventDefault();const t=document.getElementById("txt");window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>t&&t.focus({preventScroll:true}),600)})}}

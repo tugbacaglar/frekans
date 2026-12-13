@@ -515,8 +515,27 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .breath span{font-size:clamp(24px,3.2vw,38px);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .breath .o{flex:none;width:.95em;height:.95em;font-size:clamp(24px,3.2vw,38px);border-radius:50%;border:3px solid #fff;animation:brDot 10s ease-in-out infinite}
 .breath .o:nth-of-type(2n){background:#fff}
-a.breath:hover .bt{animation-play-state:paused}
 @keyframes brScroll{to{transform:translateX(-50%)}}
 @keyframes brDot{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.breath .bt,.breath .o{animation:none}}
-a.breath{margin:24px 0 36px}
+
+/* Ana sayfanın sonunda geniş "gün doğumu" sahnesi: bölüm ekrana girince güneş tepelerin ardından yükselir,
+   yıldızlar söner, bulutlar yavaşça kayar. Hareket azaltma tercihinde sahne doğrudan son hâliyle görünür. */
+.rise{position:relative;overflow:hidden;background:linear-gradient(180deg,#2a0b2e 0%,#2a0b2e 30%,#8e2a63 62%,#f28aa9 86%,#ffd1b3 100%);color:#fff;text-align:center}
+.rise::before{content:"";position:absolute;inset:0;background:#1a0619;opacity:.45;transition:opacity 2.6s ease;pointer-events:none}
+.rise.on::before{opacity:0}
+.rise>*{position:relative}
+.rsv{display:block;width:100%;height:clamp(260px,34vw,460px);margin-top:-40px;margin-bottom:-2px}
+.rs-sun{transform:translateY(260px);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.rs-rays{transform-origin:720px 400px;animation:rsSpin 60s linear infinite}
+.rs-stars{transition:opacity 2s ease}
+.rise.on .rs-sun{transform:none}.rise.on .rs-stars{opacity:0}
+.rs-cloud{animation:rsDrift 26s ease-in-out infinite alternate}.rs-cloud.c2{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes rsSpin{to{transform:rotate(360deg)}}
+@keyframes rsDrift{to{transform:translateX(60px)}}
+.rtx{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px 0}
+.rtx h2{color:#fff;font-size:clamp(30px,4.4vw,52px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.rtx p{color:#f6d6e6;font-size:clamp(16px,1.6vw,19px);margin:0 0 22px}
+.rtx .go{display:inline-block;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;color:#fff}
+@media(prefers-reduced-motion:reduce){.rs-sun,.rs-stars,.rise::before{transition:none}.rs-rays,.rs-cloud{animation:none}}
+.rise{padding:0!important}

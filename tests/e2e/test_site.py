@@ -436,3 +436,16 @@ def test_duygu_secici_arama(site):
     p.fill("#pkq", "")
     expect(p.locator("#pkr")).to_contain_text("Olumlu hisler")
     assert not any(re.search(r"\d", t) for t in p.locator("#pkr .chip").all_inner_texts()), "etiketlerde sayı olmamalı"
+
+
+def test_gun_dogumu_sahnesi(site):
+    p = site.open()
+    r = p.locator("#rise")
+    assert "on" not in (r.get_attribute("class") or ""), "güneş sahne görünmeden doğmamalı"
+    r.scroll_into_view_if_needed()
+    expect(r).to_have_class(re.compile(r"\bon\b"))
+    p.click("#rise [data-top]")
+    p.wait_for_timeout(900)
+    assert p.evaluate("document.activeElement.id") == "txt"
+    p.goto(BASE + "/bilim")
+    assert p.locator("#rise").is_hidden()

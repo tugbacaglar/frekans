@@ -31,7 +31,7 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Frekansım nasıl hesaplanıyor?","acceptedAnswer":{"@type":"Answer","text":"Yazdığın metindeki duygular ve yoğunlukları çıkarılır; her duygunun Hawkins skalasındaki aralığı yoğunluğa göre ağırlıklı olarak ortalanır. Sonuç fiziksel bir frekans (Hz) değil, sıralı bir duygu durumu indeksidir."}},
 {"@type":"Question","name":"Ortalama bir insanın frekansı kaç?","acceptedAnswer":{"@type":"Answer","text":"Hawkins insanlık ortalamasını yaklaşık 204 olarak verir; bu, 200 noktasındaki cesaret eşiğinin hemen üstüdür. Bu değer bağımsız bilimsel çalışmalarla doğrulanmamıştır."}},
-{"@type":"Question","name":"Frekansımı nasıl yükseltirim?","acceptedAnswer":{"@type":"Answer","text":"Araştırmalarla desteklenen alışkanlıklar: döngüsel iç çekiş nefes egzersizi, doğada yürüyüş, düzenli fiziksel aktivite, minnettarlık yazmak, sosyal bağ kurmak, düzenli uyku, duyguları adlandırmak ve farkındalık pratiği."}}
+{"@type":"Question","name":"Frekansımı nasıl yükseltirim?","acceptedAnswer":{"@type":"Answer","text":"Araştırmalarla desteklenen alışkanlıklar: yavaş ve sakin nefes egzersizi, doğada yürüyüş, düzenli fiziksel aktivite, minnettarlık yazmak, sosyal bağ kurmak, düzenli uyku, duyguları adlandırmak ve farkındalık pratiği."}}
 ]}]}
 </script>
 <meta name="theme-color" content="#3d1033">
@@ -98,7 +98,7 @@
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
   </div>
   <script>if(matchMedia("(max-width:700px)").matches)document.querySelector("#olc > .wrap").appendChild(document.getElementById("writer"))</script>
-  <div class="pick" id="pick"><p class="plab">Ya da duygularını listeden seç:</p><button type="button" class="pickT" id="pickT" aria-expanded="false" aria-controls="cats2"><span class="ptx"><small>Yazmak istemiyor musun?</small><strong>Duygunu listeden seç</strong><span class="pchips" aria-hidden="true"><i>mutlu</i><i>üzgün</i><i>kaygılı</i><i>yorgun</i><i id="pMore">+39</i></span></span><b aria-hidden="true">▾</b></button><div class="cats" id="cats2"></div></div>
+  <div class="pick" id="pick"><p class="plab">Ya da duygularını listeden seç:</p><button type="button" class="pickT" id="pickT" aria-expanded="false" aria-controls="cats2"><span class="ptx"><small>Yazmak istemiyor musun?</small><strong>Duygunu listeden seç</strong><span class="pchips" aria-hidden="true"><i>mutlu</i><i>üzgün</i><i>kaygılı</i><i>yorgun</i><i>öfkeli</i></span></span><b aria-hidden="true">▾</b></button><div class="cats" id="cats2"></div></div>
   <div class="found" id="found"></div>
   <div class="rep" id="rep" hidden>
    <button class="replink" id="repOpen" type="button">Sonuç yanlış mı? Bize bildir</button>
@@ -270,16 +270,16 @@
 <section id="nefes" data-view="nefes">
  <div class="wrap bgrid">
   <div>
-   <h2>5 dakikalık döngüsel iç çekiş</h2>
-   <p class="lead">Stanford'da yapılan randomize kontrollü bir çalışmada günde 5 dakikalık nefes egzersizleri ruh halini iyileştirdi; en etkilisi uzun nefes vermeye odaklanan “döngüsel iç çekiş” oldu ve aynı süredeki farkındalık meditasyonundan daha fazla iyileşme sağladı.<sup><a href="#r6">6</a></sup></p>
+   <h2>1,5 dakikalık sakin nefes</h2>
+   <p class="lead">Dakikada yaklaşık 6 nefeslik yavaş ve eşit ritim (rezonans nefesi), kalp ritmi değişkenliğini artırır ve kişiyi sakinleştirir. Bir çalışmada eşit sürede alıp verilen bu ritim, en rahatlatıcı bulunan desen oldu; 31 çalışmalık bir meta-analiz de yavaş nefesin olumsuz duyguları azalttığını gösteriyor.<sup><a href="#r13">13</a>,<a href="#r14">14</a></sup> Nefesi tutmak ya da zorlamak yok; yalnızca küreyi takip et.</p>
    <div class="howto">
-    <div><span>Burnundan derin bir nefes al.</span></div>
-    <div><span>Ciğerlerin dolunca burnundan kısa bir nefes daha ekle.</span></div>
-    <div><span>Ağzından yavaşça, tamamen boşalana kadar ver.</span></div>
+    <div><span>Rahat otur, omuzlarını bırak.</span></div>
+    <div><span>Küre büyürken burnundan, karnını şişirerek 5 saniyede nefes al.</span></div>
+    <div><span>Küre küçülürken 5 saniyede yavaşça ver. Zorlanırsan kendi rahat ritminle devam et.</span></div>
    </div>
    <div class="acts"><button class="go" id="bStart">Başlat</button><button class="ghost" id="bStop" disabled>Durdur</button></div>
   </div>
-  <div class="orb" aria-live="polite"><i id="orbI"></i><b id="orbT">Başlamaya hazır<small>5:00</small></b></div>
+  <div class="orb" aria-live="polite"><i id="orbI"></i><b id="orbT">Başlamaya hazır<small>1:30</small></b></div>
  </div>
 </section>
 
@@ -330,6 +330,8 @@
    <li id="r10"><span>Hawkins, D. R. (1995). <i>Power vs. Force: The Hidden Determinants of Human Behavior.</i> Sedona: Veritas Publishing. (Gözden geçirilmiş baskı: Hay House, 2002.)</span></li>
    <li id="r11"><span>Walker, M. P., &amp; van der Helm, E. (2009). Overnight therapy? The role of sleep in emotional brain processing. <i>Psychological Bulletin, 135</i>(5), 731–748. <a href="https://doi.org/10.1037/a0016570">doi:10.1037/a0016570</a></span></li>
    <li id="r12"><span>Holt-Lunstad, J., Smith, T. B., &amp; Layton, J. B. (2010). Social relationships and mortality risk: A meta-analytic review. <i>PLoS Medicine, 7</i>(7), e1000316. <a href="https://doi.org/10.1371/journal.pmed.1000316">doi:10.1371/journal.pmed.1000316</a></span></li>
+   <li id="r13"><span>Lin, I. M., Tai, L. Y., &amp; Fan, S. Y. (2014). Breathing at a rate of 5.5 breaths per minute with equal inhalation-to-exhalation ratio increases heart rate variability. <i>International Journal of Psychophysiology, 91</i>(3), 206–211. <a href="https://doi.org/10.1016/j.ijpsycho.2013.12.006" target="_blank" rel="noopener">doi:10.1016/j.ijpsycho.2013.12.006</a></span></li>
+   <li id="r14"><span>Shao, R., Man, I. S. C., &amp; Lee, T. M. C. (2024). The effect of slow-paced breathing on cardiovascular and emotion functions: A meta-analysis and systematic review. <i>Mindfulness, 15</i>, 1–18. <a href="https://doi.org/10.1007/s12671-023-02294-2" target="_blank" rel="noopener">doi:10.1007/s12671-023-02294-2</a></span></li>
   </ol>
   </details>
  </div>

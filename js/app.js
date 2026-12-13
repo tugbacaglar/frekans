@@ -1,6 +1,6 @@
 /* Ölçüm ekranı: duygu listesi, analiz, skala, sonuç ve öneriler */
 const REC=[
- {id:"nefes",t:"5 dakika döngüsel iç çekiş",add:"nefes egzersizi",why:"Uzun nefes verme parasempatik sistemi devreye sokar; günlük 5 dakika ruh halini iyileştirip kaygıyı azalttı.",src:6,for:["kaygı","stres","korku","öfke"]},
+ {id:"nefes",t:"1,5 dakika sakin nefes",add:"nefes egzersizi",why:"Dakikada 6 nefeslik yavaş ve eşit ritim, kalp ritmini düzenleyip sakinleştirir; yavaş nefesin olumsuz duyguları azalttığı birçok çalışmada gösterildi.",src:14,for:["kaygı","stres","korku","öfke"]},
  {id:"doga",t:"Doğada 90 dakika yürüyüş",add:"doğa yürüyüşü",why:"Doğada yürüyenlerde olumsuz düşüncelere takılma ve bununla ilişkili beyin bölgesinin aktivitesi azaldı; şehirde yürüyenlerde azalmadı.",src:8,for:["üzüntü","özlem","kalp kırıklığı","umutsuzluk","stres"]},
  {id:"spor",t:"Haftada birkaç kez hareket",add:"spor",why:"1000'den fazla denemeyi kapsayan bir şemsiye derleme, fiziksel aktivitenin depresyon, kaygı ve stres belirtilerinde orta düzeyde iyileşme sağladığını gösterdi.",src:7,for:["yorgunluk","üzüntü","kaygı","stres","öfke"]},
  {id:"min",t:"Minnettarlık listesi",add:"minnettarlık",why:"Minnet duyduğu şeyleri düzenli yazanların iyi oluşu, yüklerini yazanlara göre arttı; en tutarlı etki olumlu duyguda görüldü.",src:9,for:["umutsuzluk","hayal kırıklığı","kıskançlık","üzüntü"]},
@@ -225,18 +225,24 @@ $("wipe").addEventListener("click",()=>{
 });
 
 /* nefes */
-const PH=[["Nefes al",2000,.85],["Bir nefes daha",1000,1],["Yavaşça ver",6000,.55]];
-let bTimer=null,bEnd=0,bi=0;
+const PH=[["Nefes al",5000,1],["Yavaşça ver",5000,.55]]; // rezonans nefesi: 5 sn al, 5 sn ver (dakikada 6 nefes)
+const BDUR=90000;
+let bTimer=null,bTick=null,bEnd=0,bi=0,bPh=null;
+const mmss=ms=>{const l=Math.max(0,Math.ceil(ms/1000));return Math.floor(l/60)+":"+String(l%60).padStart(2,"0")};
+// her çeyrek saniye: kürenin içindeki sayaç (kaç saniye kaldı) ve toplam süre
+function bDraw(){if(!bPh)return;const now=Date.now(),sec=Math.max(1,Math.ceil((bPh.end-now)/1000));$("orbT").innerHTML=`${bPh.txt} · ${sec}<small>${mmss(bEnd-now)}</small>`}
 function bStep(){
- if(Date.now()>=bEnd){bStop("Tamamlandı");return}
- const [txt,ms,sc]=PH[bi%3],orb=$("orbI");
+ if(Date.now()>=bEnd-300){bStop("Tamamlandı ✓");return}
+ const [txt,ms,sc]=PH[bi%PH.length],orb=$("orbI");
  orb.style.transitionDuration=ms+"ms";orb.style.transform=`scale(${sc})`;
- const left=Math.max(0,Math.ceil((bEnd-Date.now())/1000));
- $("orbT").innerHTML=`${txt}<small>${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</small>`;
+ bPh={txt,end:Date.now()+ms};bDraw();
  bi++;bTimer=setTimeout(bStep,ms);
 }
-function bStop(msg){clearTimeout(bTimer);bTimer=null;$("orbI").style.transitionDuration="1s";$("orbI").style.transform="scale(.55)";$("orbT").innerHTML=`${msg||"Başlamaya hazır"}<small>5:00</small>`;$("bStart").disabled=false;$("bStop").disabled=true}
-$("bStart").addEventListener("click",()=>{bEnd=Date.now()+300000;bi=0;$("bStart").disabled=true;$("bStop").disabled=false;bStep()});
+function bStop(msg){clearTimeout(bTimer);clearInterval(bTick);bTimer=bTick=null;bPh=null;$("orbI").style.transitionDuration="1s";$("orbI").style.transform="scale(.55)";$("orbT").innerHTML=`${msg||"Başlamaya hazır"}<small>1:30</small>`;$("bStart").disabled=false;$("bStop").disabled=true}
+$("bStart").addEventListener("click",()=>{bEnd=Date.now()+BDUR;bi=0;$("bStart").disabled=true;$("bStop").disabled=false;
+ // telefonda küre düğmelerin altında kalıyor: başlayınca küreyi ekrana getir
+ if(matchMedia("(max-width:700px)").matches)document.querySelector("#nefes .orb").scrollIntoView({behavior:"smooth",block:"center"});
+ bStep();bTick=setInterval(bDraw,250)});
 $("bStop").addEventListener("click",()=>bStop());
 
 // Telefonda yazı kutusunu üst bölüme taşı: ilk ekranda görünür, aşağı kaydırmak gerekmez
@@ -245,7 +251,6 @@ $("bStop").addEventListener("click",()=>bStop());
  place();mq.addEventListener("change",place)}
 
 // telefonda duygu listesi isteğe bağlı: dokununca açılır
-{const n=DEF.reduce((a,c)=>a+c.items.length,0)-4;if(n>0)$("pMore").textContent="+"+n}
 $("pickT").addEventListener("click",()=>{const p=$("pick"),o=!p.classList.contains("open");p.classList.toggle("open",o);$("pickT").setAttribute("aria-expanded",o)});
 
 function noFeeling(){const c=$("cnt"),w=$("txt").closest(".tw");

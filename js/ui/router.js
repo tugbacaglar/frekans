@@ -10,7 +10,7 @@ const META={olc:["Şu an frekansım kaç? Frekans testi ve Hawkins skalası",nul
  gunluk:["Duygu günlüğün · frekans.","Ölçümlerini kaydet, duygu takviminde gelişimini izle."],
  mektup:["Gelecekteki sana mektup · frekans.","Zor bir günde açılacak, kendine yazdığın şefkatli bir mektup."],
  program:["21 günlük program · frekans.","Her gün tek küçük adım: araştırmalara dayanan 21 günlük program."],
- nefes:["Nefes egzersizi · frekans.","Döngüsel iç çekiş: sakinleşmek için kısa nefes egzersizi."],
+ nefes:["Nefes egzersizi · frekans.","1,5 dakikalık sakin nefes: 5 saniye al, 5 saniye ver. Araştırmalarla desteklenen rezonans nefesi."],
  yontem:["Yöntem ve seviyeler rehberi · frekans.","Frekans indeksinin nasıl hesaplandığı ve 17 seviyenin anlamı."],
  kaynak:["Kaynakça · frekans.","Sitedeki bilgilerin dayandığı hakemli çalışmalar."],
  hakkinda:["Hakkında ve iletişim · frekans.","Proje hakkında bilgi ve iletişim formu."],

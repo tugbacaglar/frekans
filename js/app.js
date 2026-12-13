@@ -190,11 +190,12 @@ function drawChart(){
 }
 const ro=new ResizeObserver(drawChart);ro.observe($("chart"));
 $("saveBtn").addEventListener("click",()=>{
- if(!cur)return;
+ if(!cur||cur.saved)return; // aynı ölçüm bir kez kaydedilir
+ cur.saved=true;
  logs.push({t:Date.now(),mid:cur.mid,lo:cur.lo,hi:cur.hi,items:[...picked.keys()]});store(KL,logs);drawLog();pushPulse(cur);
  $("saveBtn").textContent="Kaydedildi ✓";setTimeout(()=>$("saveBtn").textContent="Şu anki ölçümü kaydet",4500);
 });
-["saveTop","saveHer","saveBar"].forEach(id=>$(id).addEventListener("click",()=>{if($("saveBtn").disabled)return;$("shareCk").checked=true;$("saveBtn").click();$(id).textContent="Kaydedildi ✓";}));
+["saveTop","saveHer","saveBar"].forEach(id=>$(id).addEventListener("click",()=>{if($("saveBtn").disabled)return;$("saveBtn").click(); /* paylaşım tercihi kullanıcınındır; burada değiştirilmez */$(id).textContent="Kaydedildi ✓";}));
 $("log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){logs=logs.filter(x=>x.t!==+b.dataset.del);store(KL,logs);drawLog()}});
 $("exp").addEventListener("click",()=>{
  if(!logs.length){$("ioMsg").textContent="Henüz kayıtlı bir ölçümün yok.";return}

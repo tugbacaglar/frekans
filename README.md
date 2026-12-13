@@ -18,7 +18,7 @@ duygu durumunu Hawkins skalasından esinlenen bir indekse çevirsin, ortalama in
 - **Düşünce tuzağı dedektörü.** Bilişsel davranışçı terapideki (Beck, Burns) bilişsel çarpıtmaları yakalar (aşırı genelleme, felaketleştirme, geleceği okuma, zihin okuma, kendini etiketleme, kişiselleştirme, ya hep ya hiç, “-meli” cümleleri) ve kişiye nazik bir yeniden çerçeveleme sorusu sorar.
 - **Duygu haritası.** Günlükteki ölçümler Russell'ın (1980) duygu çemberinde (değerlik × uyarılma) animasyonlu bir rota olarak çizilir; haftanın hangi gününün daha zor geçtiği gibi örüntüler cümleyle anlatılır.
 - **Türkçe kural katmanı.** Modelin öğrenemediği olumsuzlama, karışık cümleler, yoğunluk sözcükleri, deyimler ve kriz ifadeleri için hibrit bir katman.
-- **Gerçek hatalardan test seti.** Kullanıcıların bildirdiği hatalar 111 testlik bir sete dönüştürüldü; her gönderimde GitHub Actions'ta otomatik çalışır.
+- **Üç katmanlı test.** Gerçek hatalardan derlenen 116 birim testi, 207 gündelik cümlelik yön taraması ve masaüstü ile telefonda gerçek kullanıcı akışlarını deneyen 28 tarayıcı testi (Playwright); hepsi her gönderimde GitHub Actions'ta çalışır.
 - **Framework yok.** Saf HTML, CSS ve JavaScript; Vercel sunucusuz fonksiyonları ve Upstash Redis ile anonim topluluk ortalaması. Tamamen ücretsiz altyapı.
 - **Hızlı ve erişilebilir.** Lighthouse (mobil): Performans 94 · Erişilebilirlik 100 · En iyi uygulamalar 96 · SEO 100. Yazı tipleri sitenin kendi sunucusundan gelir, model yalnızca gerektiğinde yüklenir, CLS ≈ 0.
 - **Her bölümün kendi adresi var** (`/aura`, `/bilim`, `/yontem`...): bölüme özel başlık, açıklama ve canonical; site haritası ve Vercel yönlendirmeleriyle arama motorları bölümleri ayrı sayfa olarak görür.
@@ -107,8 +107,13 @@ Kullanıcı bildirimleri biriktikçe aynı not defteri yeniden çalıştırılar
 ## Testler
 
 ```bash
-npm test
+npm test                                   # birim testleri + yön taraması
+pip install playwright pytest && playwright install chromium
+pytest tests/e2e -q                        # tarayıcı senaryoları
 ```
+
+[`tests/polarity.txt`](tests/polarity.txt) 207 gündelik cümleyi beklenen yönüyle (olumlu, olumsuz, nötr, karışık, kriz) içerir; bir değişiklik herhangi birini yanlış tarafa düşürürse test kırılır.
+[`tests/e2e/`](tests/e2e) siteyi gerçek bir tarayıcıda açar: ölçüm, kaydetme, paylaşım tercihi, onaysız veri gönderilmemesi, mektup, yedekleme, yönlendirme, tema ve telefon düzeni gibi akışları dener. `/api` uçları taklit edilir, gerçek veritabanına dokunulmaz.
 
 `tests/api.test.js` API uçlarını (yetkilendirme, doğrulama, hız sınırı) sahte bir Redis'e karşı test eder.
 [`tests/cases.json`](tests/cases.json), sitede gerçekten yaşanmış hatalardan derlenmiş zor cümleleri içerir. Her test, cümlede hangi duyguların bulunması ve bulunmaması gerektiğini, indeksin hangi aralıkta olması gerektiğini kontrol eder.

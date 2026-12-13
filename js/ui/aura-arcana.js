@@ -220,8 +220,8 @@ function drawArcana(ctx, W, H, time, m) {
   const bot = c.createLinearGradient(0, 600, 0, 960); bot.addColorStop(0, "rgba(8,4,10,0)"); bot.addColorStop(0.35, "rgba(8,4,10,.72)"); bot.addColorStop(1, "rgba(8,4,10,.92)"); c.fillStyle = bot; c.fillRect(0, 600, 540, 360);
   c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `500 italic 22px ${SERIF}`;
   wrapText(c, "“" + A.motto + "”", 470).slice(0, 2).forEach((l, i) => c.fillText(l, 34, 718 + i * 30));
-  c.fillStyle = "rgba(255,255,255,.62)"; c.font = `500 12.5px ${SANS}`;
-  wrapText(c, A.about, 470).slice(0, 2).forEach((l, i) => c.fillText(l, 34, 784 + i * 18));
+  c.fillStyle = "rgba(255,255,255,.78)"; c.font = `500 15.5px ${SANS}`;
+  wrapText(c, A.about, 472).slice(0, 3).forEach((l, i) => c.fillText(l, 34, 778 + i * 21));
   c.fillStyle = "rgba(255,255,255,.65)"; c.font = `500 13px ${SANS}`; c.fillText("Bugünkü frekansım", 34, 846);
   c.fillStyle = "#fff"; c.font = `700 64px ${SANS}`; c.fillText(String(v), 30, 906); const nw = c.measureText(String(v)).width;
   c.fillStyle = "#ff8fb4"; c.font = `700 24px ${SANS}`; c.fillText(m.lvl, 30 + nw + 14, 904);

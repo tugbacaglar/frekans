@@ -436,4 +436,4 @@ def test_duygu_secici_arama(site):
     # arama boşken sade liste; etiketlerde sayı yok
     p.fill("#pkq", "")
     expect(p.locator("#pkr")).to_contain_text("Olumlu hisler")
-    assert not re.search(r"\d", p.inner_text("#pkr"))
+    assert not any(re.search(r"\d", t) for t in p.locator("#pkr .chip").all_inner_texts()), "etiketlerde sayı olmamalı"

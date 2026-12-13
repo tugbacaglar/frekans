@@ -1,6 +1,8 @@
 /* yazı tipi: Inter, sitenin kendi sunucusundan (Google Fonts'a istek gitmez) */
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Şu an frekansım kaç? — stiller (sayfa bölümleri sırasıyla) */
 :root{--fh:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,"Segoe UI",sans-serif;--fb:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",sans-serif;color-scheme:light dark;--bg:light-dark(#fff,#170c15);--alt:light-dark(#fbf1f5,#211320);--ink:light-dark(#22101d,#f8e9f0);--plum:#3d1033;--pink:#e8457f;--soft:light-dark(#fde3ee,#3a1a33);--card:light-dark(#fff,#261422);--line:light-dark(#efd3df,#4a2742);--mute:light-dark(#6e4c64,#c7a6bb);--avg:#7c8bff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -501,9 +503,9 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 @media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 @media(max-width:420px){.flegal{flex-direction:column;align-items:flex-start}}
 
-/* "Nasıl hissediyorsun?" sorusunun yanında değişen duygu: farklı yazı tipi (eğik tırnaklı), farklı renk, arka plan yok.
+/* "Nasıl hissediyorsun?" sorusunun yanında değişen duygu: farklı yazı tipi (Fraunces, eğik), farklı renk, arka plan yok.
    Kelime aşağı doğru kayarak çıkar, yenisi yukarıdan iner. Genişlik en uzun kelimeye sabit; yazı oynamaz. */
-.rw{display:inline-block;text-align:left;white-space:nowrap;font-family:"New York",ui-serif,Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;color:#ff1f8f;letter-spacing:0}
+.rw{display:inline-block;text-align:left;white-space:nowrap;margin-left:.3em;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;color:#ff1f8f;letter-spacing:0}
 .rw>i{display:inline-block;font-style:inherit;transition:opacity .4s ease,transform .4s ease}
 .rw.out>i{opacity:0;transform:translateY(.45em)}
 .rw.in>i{opacity:0;transform:translateY(-.45em);transition:none}

@@ -694,3 +694,6 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 :root:not([data-theme=dark]) .input .tw textarea:focus,:root:not([data-theme=dark]) .input .tw textarea:not(:placeholder-shown){border-color:var(--pink);box-shadow:0 18px 40px -24px #8a2a5a66,0 0 0 4px #e8457f1f}
 :root:not([data-theme=dark]) .input .pks input{background:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .input{background:linear-gradient(180deg,#261a27 0,#332335 140px,#332335 calc(100% - 140px),#261a27 100%)}:root:not([data-theme=light]) .hero::after{background:linear-gradient(180deg,transparent,#261a27)}:root:not([data-theme=light]) .input .tw textarea{background:color-mix(in srgb,var(--pink) 5%,var(--card));border:2px solid #e8457fb3;box-shadow:0 0 0 6px #e8457f1f,0 26px 60px -26px #e8457fcc,0 0 46px -14px #e8457f99;animation:twGlow 4s ease-in-out infinite}:root:not([data-theme=light]) .input .pks input{background:var(--card)}}
+/* "Listeden seç" ayıracı: çizgiler kısa, yazı ortada */
+.pickT{justify-content:center}.pickT::before,.pickT::after{max-width:120px}
+@media(max-width:600px){.pickT{gap:10px;font-size:12px}.pickT::before,.pickT::after{max-width:40px}}

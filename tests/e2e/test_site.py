@@ -416,7 +416,7 @@ def test_telefon_hizli_secim_gercek_dugme(phone):
     assert p.evaluate("document.getElementById('pick').classList.contains('open')")
 
 
-def test_duygu_secici_arama_ve_bolgeler(site):
+def test_duygu_secici_arama(site):
     p = site.open()
     # eş anlamlı ve Türkçe karaktersiz arama
     for q, beklenen in [("endişe", "kaygı"), ("canım sıkkın", "üzüntü"), ("bitkin", "yorgunluk"), ("uzgun", "üzüntü")]:
@@ -426,13 +426,11 @@ def test_duygu_secici_arama_ve_bolgeler(site):
     p.fill("#pkq", "endişe")
     p.locator("#pkr .chip", has_text="kaygı").click()
     assert site.num() is not None and site.num() < 204
-    assert p.locator(".zb.z-red .zc").inner_text() == "1", "seçilen duygu kendi renk bölgesinde sayılmalı"
     # listede olmayan ifade yazı kutusuna aktarılabilir
     p.fill("#pkq", "sınavdan önce midem kasıldı")
     p.click("[data-write]")
     assert p.input_value("#txt") == "sınavdan önce midem kasıldı"
-    # bölgeye dokununca o bölgenin duyguları gelir; sayılar etiketlerde görünmez
+    # arama boşken sade liste; etiketlerde sayı yok
     p.fill("#pkq", "")
-    p.click(".zb.z-green")
     expect(p.locator("#pkr")).to_contain_text("huzur")
-    assert not re.search(r"\d", p.inner_text("#pkr .chips"))
+    assert not re.search(r"\d", p.inner_text("#pkr"))

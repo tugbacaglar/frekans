@@ -487,7 +487,7 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 
 /* "Nasıl hissediyorsun?" sorusunun yanında değişen duygu: farklı yazı tipi (Bodoni Moda, yüksek kontrastlı tırnaklı), farklı renk, arka plan yok.
    Kelime aşağı doğru kayarak çıkar, yenisi yukarıdan iner. Genişlik en uzun kelimeye sabit; yazı oynamaz. */
-.rw{display:inline-block;text-align:left;white-space:nowrap;margin-left:.12em;font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;font-style:normal;font-weight:600;color:#ff1f8f;letter-spacing:0}
+.rw{display:inline-block;text-align:left;white-space:nowrap;margin-left:.12em;font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;font-style:normal;font-weight:600;color:#ff1f8f;letter-spacing:0;text-shadow:0 0 10px #ff1f8f59,0 0 22px #ff1f8f2e}
 .rw>i{display:inline-block;font-style:normal;transition:opacity .4s ease,transform .4s ease}
 .rw.out>i{opacity:0;transform:translateY(.45em)}
 .rw.in>i{opacity:0;transform:translateY(-.45em);transition:none}

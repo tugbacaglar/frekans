@@ -24,7 +24,7 @@ function kDeal() {
   const hand = pool.slice(0, 3); hand.forEach((x) => kShown.add(x.id));
   const back = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="10"/><circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="40"/></svg><span>frekans.</span>`;
   $("recs").innerHTML = hand.map((x, i) => `<button type="button" class="kc" data-k="${x.id}" aria-label="${i + 1}. kartı çevir" style="--i:${i}"><span class="in"><span class="bk">${back}</span><span class="fr"><small>${esc(CARD[x.id].time)}</small><b>${esc(x.t)}</b></span></span></button>`).join("");
-  $("kpanel").hidden = true; $("recs").classList.remove("picked");
+  $("kpanel").hidden = true;
 }
 function drawCards(r) {
   const key = r ? [...picked.keys()].sort().join("|") : "";
@@ -32,14 +32,18 @@ function drawCards(r) {
   kKey = key; kBuild(r); kDeal();
   $("recLead").textContent = r ? "Bugünkü hislerine göre üç kart hazırladık. Birini seç; arkasında araştırmalarla desteklenen küçük bir adım var." : "Bir kart seç. Her kartın arkasında, araştırmalarla desteklenen küçük bir adım var.";
 }
+// her kart tek tek açılabilir; altta, en son dokunulan kartın ayrıntısı görünür
 $("recs").addEventListener("click", (e) => {
-  const c = e.target.closest(".kc"); if (!c || $("recs").classList.contains("picked")) return;
-  const x = REC.find((y) => y.id === c.dataset.k), k = CARD[x.id];
-  c.classList.add("open"); $("recs").classList.add("picked"); c.setAttribute("aria-label", x.t);
-  [...$("recs").children].forEach((o) => { if (o !== c) o.disabled = true; });
+  const c = e.target.closest(".kc"); if (!c) return;
+  const x = REC.find((y) => y.id === c.dataset.k), k = CARD[x.id], first = !c.classList.contains("open");
+  c.classList.add("open"); c.setAttribute("aria-label", x.t);
+  [...$("recs").children].forEach((o) => o.classList.toggle("act", o === c));
   const p = $("kpanel");
-  p.innerHTML = `<small>${esc(k.time)}</small><h3>${esc(x.t)}</h3><p class="do">${esc(k.do)}</p><p class="why">${esc(k.why)} <a href="#r${x.src}">Kaynak [${x.src}]</a></p><div class="acts">${k.go ? `<a class="go" href="${k.go[0]}" ${k.go[0] === "/" ? "data-write" : ""}>${esc(k.go[1])}</a>` : ""}<button type="button" class="ghost" id="kAgain">Başka kartlar çek ↻</button></div>`;
-  setTimeout(() => { p.hidden = false; }, 450);
+  const show = () => {
+    p.innerHTML = `<small>${esc(k.time)}</small><h3>${esc(x.t)}</h3><p class="do">${esc(k.do)}</p><p class="why">${esc(k.why)} <a href="#r${x.src}">Kaynak [${x.src}]</a></p><div class="acts">${k.go ? `<a class="go" href="${k.go[0]}">${esc(k.go[1])}</a>` : ""}<button type="button" class="ghost" id="kAgain">Yeni kartlar ↻</button></div>`;
+    p.hidden = false; p.style.animation = "none"; void p.offsetWidth; p.style.animation = "";
+  };
+  if (first && p.hidden) setTimeout(show, 450); else show();
 });
 $("kpanel").addEventListener("click", (e) => {
   if (e.target.id === "kAgain") { kDeal(); return; }

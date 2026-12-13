@@ -593,7 +593,8 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .kc .fr{transform:rotateY(180deg);background:#fff;color:#22101d;padding:18px;text-align:center;gap:10px;box-shadow:0 20px 40px -24px #000c}
 .kc .fr small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
 .kc .fr b{font-size:clamp(15px,1.8vw,21px);line-height:1.2}
-.kdeck.picked .kc:disabled{opacity:.35;cursor:default;transform:scale(.96);transition:opacity .4s,transform .4s}
+.kc.open .fr{box-shadow:0 20px 40px -24px #000c,0 0 0 0 transparent;transition:box-shadow .3s}
+.kc.open.act .fr{box-shadow:0 24px 44px -22px #000d,0 0 0 3px var(--pink)}
 .kpanel{margin-top:28px;max-width:640px;background:#fff;color:#22101d;border-radius:22px;padding:clamp(20px,3vw,30px);animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 .kpanel small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
 .kpanel h3{font-size:clamp(22px,2.6vw,28px);margin:6px 0 10px}

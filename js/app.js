@@ -7,6 +7,14 @@ const REC=[
  {id:"bag",t:"Birini ara, birlikte vakit geçir",add:"arkadaşlarla vakit",why:"148 çalışmanın meta-analizinde güçlü sosyal ilişkiler, hayatta kalma şansında sigara gibi bilinen risk faktörleriyle kıyaslanabilir bir etki gösterdi.",src:12,for:["yalnızlık","özlem","kalp kırıklığı","kırgınlık"]},
  {id:"uyku",t:"Bu gece erken ve düzenli uyu",add:"dinlenmiş",why:"Uyku, özellikle REM evresi, günün duygusal deneyimlerini işler ve ertesi gün duygusal tepkiselliği dengeler.",src:11,for:["yorgunluk","uykusuzluk","öfke","kaygı","grip","hastalık"]},
  {id:"yaz",t:"Hissettiğini kâğıda dök",add:"duyguyu yazmak",why:"Duyguyu kelimeye dökmek amigdalanın tepkisini azaltıp prefrontal düzenleme bölgelerini çalıştırıyor.",src:3,for:["öfke","korku","kaygı","kırgınlık","utanç","suçluluk"]},
+ {id:"iyilik",t:"Bugün küçük bir iyilik yap",why:"",src:15,for:["üzüntü","yalnızlık","umutsuzluk","hayal kırıklığı","kıskançlık","öfke"]},
+ {id:"muzik",t:"Sevdiğin bir şarkıyı dinle",why:"",src:16,for:["stres","kaygı","üzüntü","öfke","yorgunluk"]},
+ {id:"sefkat",t:"Kendine bir arkadaş gibi davran",why:"",src:17,for:["utanç","suçluluk","değersizlik","hayal kırıklığı","üzüntü"]},
+ {id:"gelecek",t:"En iyi hâlini hayal et",why:"",src:18,for:["umutsuzluk","kaygı","hayal kırıklığı","şöyle böyle"]},
+ {id:"ekran",t:"Sosyal medyaya mola ver",why:"",src:19,for:["yalnızlık","kıskançlık","kaygı","üzüntü","değersizlik"]},
+ {id:"gevse",t:"Kaslarını sırayla gevşet",why:"",src:20,for:["stres","kaygı","uykusuzluk","öfke","baş ağrısı"]},
+ {id:"keyif",t:"Keyif aldığın bir şey planla",why:"",src:21,for:["üzüntü","umutsuzluk","yorgunluk","şöyle böyle","yalnızlık"]},
+ {id:"saril",t:"Sevdiğin birine sarıl",why:"",src:22,for:["yalnızlık","üzüntü","stres","özlem","kalp kırıklığı"]},
  {id:"med",t:"8 hafta farkındalık pratiği",add:"meditasyon",why:"8 haftalık programdan sonra hafıza ve duygu düzenlemeyle ilgili bölgelerde gri madde yoğunluğu arttı.",src:4,for:["stres","kaygı","umutsuzluk"]}
 ];
 const W=["çok az","az","orta","yoğun","çok yoğun"];

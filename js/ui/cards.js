@@ -2,7 +2,7 @@
    Kartlar ölçümdeki duygulara göre seçilir (REC.for); sayı ya da puan gösterilmez. */
 const CARD = {
   nefes: { time: "1,5 dakika", do: "5 saniye nefes al, 5 saniye ver. Küreyi takip etmen yeterli.", why: "Yavaş ve eşit nefes kalp ritmini düzenler, seni sakinleştirir.", go: ["/nefes", "Nefese başla"] },
-  doga: { time: "30 dakika", do: "Bugün bir parkta ya da yeşil bir yolda yürü; telefonu cebinde bırak.", why: "Doğada yürümek, olumsuz düşüncelere takılıp kalmayı azaltıyor." },
+  doga: { time: "90 dakika", do: "Bugün bir parkta ya da yeşil bir yolda uzunca yürü; telefonu cebinde bırak.", why: "Doğada yürümek, olumsuz düşüncelere takılıp kalmayı azaltıyor." },
   spor: { time: "20 dakika", do: "Sevdiğin bir müzikle 20 dakika hareket et: yürü, dans et, esne.", why: "Düzenli hareket, kaygı ve stres belirtilerini belirgin biçimde azaltıyor." },
   min: { time: "5 dakika", do: "Bugün minnet duyduğun üç şeyi yaz; küçük şeyler de sayılır.", why: "Minnetini düzenli yazan insanların iyi oluşu artıyor." },
   bag: { time: "10 dakika", do: "Sevdiğin birine bugün bir mesaj at ya da onu ara.", why: "Güçlü ilişkiler, sağlığımızı en çok koruyan şeylerden biri." },

@@ -18,7 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 PORT = int(os.environ.get("E2E_PORT", "8771"))
 BASE = f"http://127.0.0.1:{PORT}"
-SLUGS = ["aura", "kiyasla", "herkes", "oneriler", "bilim", "gunluk", "mektup", "21-gun", "nefes", "yontem", "kaynakca", "hakkinda", "gizlilik"]
+SLUGS = ["aura", "kiyasla", "herkes", "oneriler", "bilim", "gunluk", "mektup", "21-gun", "nefes", "yontem", "kaynakca", "hakkinda", "gizlilik", "kosullar", "cerezler"]
 NEG = "Bugün çok üzgünüm, kimse beni anlamıyor ve yalnız hissediyorum"
 POS = "Bugün çok mutluyum, arkadaşlarımla harika bir gün geçirdim"
 

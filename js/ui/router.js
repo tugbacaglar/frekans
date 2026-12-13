@@ -1,6 +1,6 @@
 /* Sayfa yönlendirme: her bölümün kendi adresi var (/aura, /bilim...). Arama motorları bölümleri ayrı sayfa olarak görür.
    Eski #bölüm bağlantıları da çalışmaya devam eder. */
-const SLUG={"olc": "", "aura": "aura", "kiyas": "kiyasla", "herkes": "herkes", "yukselt": "oneriler", "bilim": "bilim", "gunluk": "gunluk", "mektup": "mektup", "program": "21-gun", "nefes": "nefes", "yontem": "yontem", "kaynak": "kaynakca", "hakkinda": "hakkinda", "gizlilik": "gizlilik"},VIEW_OF=Object.fromEntries(Object.entries(SLUG).map(([v,s])=>[s,v]));
+const SLUG={"olc": "", "aura": "aura", "kiyas": "kiyasla", "herkes": "herkes", "yukselt": "oneriler", "bilim": "bilim", "gunluk": "gunluk", "mektup": "mektup", "program": "21-gun", "nefes": "nefes", "yontem": "yontem", "kaynak": "kaynakca", "hakkinda": "hakkinda", "gizlilik": "gizlilik", "kosullar": "kosullar", "cerezler": "cerezler"},VIEW_OF=Object.fromEntries(Object.entries(SLUG).map(([v,s])=>[s,v]));
 const META={olc:["Şu an frekansım kaç? Frekans testi ve Hawkins skalası",null],
  aura:["Aura kartın · frekans.","Ölçümünden üretilen, paylaşılabilir bir iç dünya manzarası."],
  kiyas:["Ortalama insanla kıyasla · frekans.","Frekansını ortalama insanla ve Hawkins skalasındaki seviyelerle karşılaştır."],
@@ -14,7 +14,9 @@ const META={olc:["Şu an frekansım kaç? Frekans testi ve Hawkins skalası",nul
  yontem:["Yöntem ve seviyeler rehberi · frekans.","Frekans indeksinin nasıl hesaplandığı ve 17 seviyenin anlamı."],
  kaynak:["Kaynakça · frekans.","Sitedeki bilgilerin dayandığı hakemli çalışmalar."],
  hakkinda:["Hakkında ve iletişim · frekans.","Proje hakkında bilgi ve iletişim formu."],
- gizlilik:["Gizlilik ve KVKK aydınlatma metni · frekans.","Hangi verilerin işlendiği, nerede saklandığı ve haklarınız."]};
+ gizlilik:["Gizlilik ve KVKK aydınlatma metni · frekans.","Hangi verilerin işlendiği, nerede saklandığı ve haklarınız."],
+ kosullar:["Kullanım koşulları · frekans.","Sitenin kullanım koşulları, sonuçların anlamı ve sorumluluğun sınırı."],
+ cerezler:["Çerez politikası · frekans.","Bu site çerez kullanmaz; tarayıcıda tutulan bilgiler ve nasıl silineceği."]};
 const DESC0=document.querySelector('meta[name="description"]').content;
 const go=v=>{const u="/"+(SLUG[v]??"");if(location.pathname!==u||location.hash)history.pushState(null,"",u);route()};
 const VIEWS=new Set([...document.querySelectorAll("[data-view]")].map(x=>x.dataset.view));

@@ -81,7 +81,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(aura|kiyasla|herkes|oneriler|bilim|gunluk|mektup|21-gun|nefes|yontem|kaynakca|hakkinda|gizlilik)",
+      "source": "/(aura|kiyasla|herkes|oneriler|bilim|gunluk|mektup|21-gun|nefes|yontem|kaynakca|hakkinda|gizlilik|kosullar|cerezler)",
       "destination": "/index.html"
     }
   ]

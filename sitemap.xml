@@ -70,4 +70,14 @@
     <lastmod>2026-12-13</lastmod>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://frekans-sandy.vercel.app/kosullar</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://frekans-sandy.vercel.app/cerezler</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>

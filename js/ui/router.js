@@ -27,7 +27,7 @@ function route(){
  const [t,d]=META[v]||META.olc,url="https://frekans-sandy.vercel.app/"+SLUG[v];document.title=t;
  document.querySelector('meta[name="description"]').content=d||DESC0;document.querySelector('link[rel="canonical"]').href=url;document.querySelector('meta[property="og:url"]').content=url;
  if(v==="kaynak"){$("kaynakD").open=true;const t=/^r\d+$/.test(id)&&document.getElementById(id);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:"center"}))}
- if(v==="gunluk"&&typeof drawChart==="function")requestAnimationFrame(drawChart);
+ if(v==="gunluk"&&typeof drawChart==="function")requestAnimationFrame(()=>{drawChart();if(typeof drawEmap==="function")drawEmap()});
  document.querySelector("nav").classList.remove("open");$("mnu").setAttribute("aria-expanded","false");
 }
 $("mnu").addEventListener("click",()=>{const n=document.querySelector("nav"),o=n.classList.toggle("open");$("mnu").setAttribute("aria-expanded",String(o))});

@@ -62,6 +62,8 @@ function calc(){
  const band=$("band"),pin=$("pin"),you=$("you");
  $("saveBtn").disabled=!r;$("cta").hidden=!r;$("cta").classList.remove("done");$("ctaT").textContent="Henüz kaydedilmedi";rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet →";$("saveHer").textContent="Ölçümümü topluluğa ekle";
  $("olc").classList.toggle("nores",!r);
+ // elle değiştirilen sonuçta "Neden bu sonuç?" eski metne ait kalmasın
+ if(typeof $==="function"&&$("why")&&(!r||+$("why").dataset.mid!==r.mid)){$("why").hidden=true;$("traps").hidden=true}
  if(!r){meanUI(null);guideUI();$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
  countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);
@@ -129,11 +131,12 @@ async function analyze(t){
   // Metinde hiç duygu yoksa ("hava yağmurlu") ölçüm yapmayız; kişiyi duygusunu yazmaya yönlendiririz
   if(!r.crisis&&r.items.length&&r.items.every(i=>i.auto)){noFeeling();return}
   picked.clear();order=null;
+  insightUI(null);
   if(r.crisis){auraLine=null;render();say("Yazdıkların çok ağır bir yükü anlatıyor gibi. Bunu tek başına taşımak zorunda değilsin: şimdi güvendiğin biriyle konuş, acil bir durumdaysan 112'yi ara.",true);return}
   r.items.forEach(it=>{const ex=find(it.n);if(ex)picked.set(it.n,{n:it.n,a:ex.a,b:ex.b,w:it.w,why:it.model?it.why:"“"+it.why+"”"})});
   auraLine=r.line;
   if(!picked.size){$("rep").hidden=false;render();say("Yazdıklarından bir duygu çıkaramadım. Biraz daha anlatır mısın ya da aşağıdaki listeden seçer misin?");return}
-  render();say(r.comment||"");$("rep").hidden=false;
+  render();say(r.comment||"");$("rep").hidden=false;insightUI(t,cur);
   if(curView!=="olc")go("olc");document.getElementById("olc").scrollIntoView();
  }catch(e){
   say(analyzer?"Sonuç gösterilirken bir sorun oluştu. Sayfayı yenileyip tekrar dener misin?":"Model şu an yüklenemedi. Metin kutusunun altındaki listeden seçebilirsin.");console.warn(e);
@@ -168,6 +171,7 @@ function drawLog(){
   $("lstat").innerHTML=`<div><b>${L.length}</b><span>ölçüm</span></div><div><b>${av}</b><span>kişisel ortalaman</span></div><div><b>${last7.length?Math.round(last7.reduce((s,v)=>s+v,0)/last7.length):"–"}</b><span>son 7 gün</span></div><div><b>${Math.max(...ms)}</b><span>en yüksek</span></div>`;
  }else $("lstat").innerHTML="";
  drawChart();if(typeof drawDet==="function"){drawDet();drawCal();drawProg()}
+ if(typeof drawEmap==="function")drawEmap();
 }
 function drawChart(){
  const svg=$("chart"),w=svg.clientWidth||600,h=280,L=[...logs].sort((a,b)=>a.t-b.t);

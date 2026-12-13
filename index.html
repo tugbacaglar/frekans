@@ -77,6 +77,8 @@
     <div class="you" id="you" style="opacity:0">sen</div>
    </div>
   </div>
+  <div class="why" id="why" hidden></div>
+  <div class="traps" id="traps" hidden></div>
   <div class="mean" id="mean" hidden></div>
   <div class="say" id="say" hidden></div>
   <div class="letter" id="letter" hidden></div>
@@ -222,6 +224,11 @@
   <div class="lstat" id="lstat"></div>
   <div class="calw"><h3>Duygu takvimin</h3><p class="hint">Son 12 ay. Her kare bir gün, rengi o günün ortalama frekansı.</p><div class="scroll"><div class="cal" id="cal"></div></div><div class="calk"><span>düşük</span><i></i><span>yüksek</span></div></div>
   <div class="chart"><svg id="chart" role="img" aria-label="Zaman içindeki frekans indeksi grafiği"></svg></div>
+  <div class="emap" id="emapW">
+   <div class="dhead"><div><h3>Duygu haritan</h3><p class="hint">Psikolojideki duygu çemberine (Russell, 1980) göre: yatay eksen olumsuzdan olumluya, dikey eksen sakinden enerjiğe. Her nokta bir ölçüm; çizgi zaman içindeki rotan.</p></div></div>
+   <div class="emapBox"><svg id="emap" viewBox="0 0 600 600" role="img" aria-label="Duygu haritası: ölçümlerin değerlik ve uyarılma ekseninde zaman içindeki rotası"></svg></div>
+   <p class="emapTxt" id="emapTxt" aria-live="polite"></p>
+  </div>
   <div class="log" id="log"></div>
   <div class="det">
    <div class="dhead"><div><h3>Örüntü dedektifi</h3><p class="hint" id="detSub">Kayıtların arttıkça seni neyin yükseltip neyin düşürdüğünü bulur.</p></div><button class="ghost" id="demoBtn">Örnek verilerle göster</button></div>
@@ -424,6 +431,8 @@
 <script src="/js/ui/router.js"></script>
 <script src="/js/ui/result-bar.js"></script>
 <script src="/js/ui/motion.js"></script>
+<script src="/js/ui/insight.js"></script>
+<script src="/js/ui/emomap.js"></script>
 <script src="/js/main.js"></script>
 </body>
 </html>

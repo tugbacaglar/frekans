@@ -290,6 +290,84 @@ function commentFor(items) {
   return "";
 }
 
+
+/* ===== Düşünce tuzakları (bilişsel çarpıtmalar) =====
+   Bilişsel davranışçı terapide (Beck, 1979; Burns, 1980) tanımlanan düşünce kalıpları. Kural tabanlıdır;
+   tanı koymaz, yalnızca kişiye düşüncesini yeniden çerçevelemesi için nazik bir soru sorar. */
+const TRAPS = [
+  { id: "etiket", name: "Kendini etiketleme",
+    re: /\b(aptal|salak|beceriksiz|basarisiz|ezik|zavalli|ise yaramaz|degersiz|rezil|kotu)\s?(bir )?(insan|biri|kizim|adamim)?(im|yim|ım|yım)\b|\bben (bir )?(aptal|salak|beceriksiz|basarisiz|ezik|zavalli|degersiz|rezil)|sevilmeyecek (bir )?(insan|biri)|sevilecek biri degil/,
+    explain: "Tek bir olayı ya da duyguyu, kim olduğuna dair kalıcı bir etikete dönüştürüyorsun.",
+    ask: "Bir arkadaşın aynı cümleyi kendisi için söyleseydi ona ne derdin?" },
+  { id: "felaket", name: "Felaketleştirme",
+    re: /dunyanin sonu|mahvoldum|mahvold|hayatim bitti|her sey bitti|felaket|daha kotusu olamaz|katlanamam|dayanamam|kaldiramam|bittim/,
+    explain: "Zor bir durumu, olabilecek en kötü sonuçmuş gibi görüyorsun.",
+    ask: "Gerçekçi olarak en olası sonuç ne? Bir yıl sonra bu durum sana ne kadar önemli gelir?" },
+  { id: "fal", name: "Geleceği okuma",
+    re: /basaramayacag|beceremeyecek|olmayacak|kotu gececek|kotu bitecek|reddedecek|sevilmeyecek|yalniz kalacag|hep boyle olacak|hicbir sey duzelmeyecek|duzelmeyecek|kesin (kotu|olmaz|kalirim|reddeder)/,
+    explain: "Henüz olmamış bir şeyin kötü biteceğinden eminmiş gibi düşünüyorsun.",
+    ask: "Bunun tersinin olabileceğine dair bir işaret var mı? Başka hangi sonuçlar mümkün?" },
+  { id: "zihin", name: "Zihin okuma",
+    re: /benden nefret ediyor|beni sevmiyor|beni istemiyor|bana kizgin|hakkimda kotu dusun|beni aptal san|beni yargiliyor|benimle dalga geciyor|beni umursamiyor|benden sikildi/,
+    explain: "Başkalarının ne düşündüğünü, onlara sormadan biliyormuş gibi davranıyorsun.",
+    ask: "Bunu kesin olarak nereden biliyorsun? Başka bir açıklaması olabilir mi?" },
+  { id: "kisisel", name: "Kişiselleştirme",
+    re: /benim yuzumden|benim suclum|benim hatam|hepsi benim|suc bende|hep ben (bozuyorum|mahvediyorum|berbat)/,
+    explain: "Birçok nedeni olan bir şeyin bütün sorumluluğunu kendine yüklüyorsun.",
+    ask: "Bu durumda senin dışındaki etkenler nelerdi?" },
+  { id: "hephic", name: "Ya hep ya hiç düşüncesi",
+    re: /tamamen (basarisiz|berbat|mahv|bitti)|her seyi (berbat|mahv|batir)|hicbir seyi (yapamiyorum|beceremiyorum|basaramiyorum)|ya hep ya hic|tam bir (fiyasko|basarisizlik|rezalet|hayal kirikligi)|hicbir ise yaramiyorum/,
+    explain: "Durumu yalnızca “tam başarı” ya da “tam başarısızlık” olarak görüyorsun.",
+    ask: "Arada ne var? 0 ile 10 arasında bir puan verseydin kaç verirdin?" },
+  { id: "genelleme", name: "Aşırı genelleme", negOnly: true,
+    re: /\b(hep|her zaman|asla|hicbir zaman|hic kimse|kimse|herkes|hicbir sey|her sey)\b/,
+    explain: "“Hep”, “asla”, “kimse” gibi kelimeler tek bir deneyimi kalıcı bir kurala çeviriyor.",
+    ask: "Gerçekten “hiç” mi? Bunun böyle olmadığı tek bir an düşünebilir misin?" },
+  { id: "meli", name: "“-meli, -malı” cümleleri",
+    re: /\w+(meli|mali)(ydim|ydin|yim|ydi)\b|zorundayim|zorundaydim/,
+    explain: "Kendine katı kurallar koyuyor, uymadığında kendini suçluyorsun.",
+    ask: "“Yapmalıydım” yerine “yapsaydım iyi olurdu” desen nasıl hissettirir?" },
+];
+// negative: metnin genel tonu olumsuz mu (aşırı genelleme yalnızca olumsuz bağlamda sayılır; "her şey harika" bir tuzak değildir)
+function detectTraps(text, negative = true, max = 2) {
+  if (isCrisis(text)) return [];
+  const low = trLow(text), f = fold(low), out = [];
+  for (const t of TRAPS) {
+    if (t.negOnly && !negative) continue;
+    const m = t.re.exec(f);
+    if (!m) continue;
+    // alıntıyı özgün metinden al (katlama harf sayısını değiştirmez)
+    const a = Math.max(0, low.lastIndexOf(" ", Math.max(0, m.index - 1)) + 1), e0 = low.indexOf(" ", m.index + m[0].length);
+    out.push({ id: t.id, name: t.name, quote: String(text).slice(a, e0 < 0 ? undefined : e0).replace(/[.,;!?]+$/, ""), explain: t.explain, ask: t.ask });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/* ===== Duygu haritası: Russell'ın (1980) duygu çemberi =====
+   Her duyguya değerlik (olumsuz -1 … olumlu +1) ve uyarılma (sakin -1 … enerjik +1) koordinatı. */
+const VA = {
+  "utanç": [-0.75, -0.2], "değersizlik": [-0.85, -0.35], "suçluluk": [-0.65, 0.05], "umutsuzluk": [-0.85, -0.6], "üzüntü": [-0.75, -0.45],
+  "kalp kırıklığı": [-0.8, -0.15], "özlem": [-0.45, -0.25], "hayal kırıklığı": [-0.6, -0.2], "yalnızlık": [-0.7, -0.5], "korku": [-0.65, 0.75],
+  "kaygı": [-0.55, 0.65], "kırgınlık": [-0.55, -0.05], "stres": [-0.55, 0.7], "kıskançlık": [-0.5, 0.45], "tiksinme": [-0.7, 0.35], "öfke": [-0.7, 0.85],
+  "hastalık": [-0.5, -0.6], "grip": [-0.45, -0.55], "uykusuzluk": [-0.4, -0.3], "baş ağrısı": [-0.45, -0.1], "yorgunluk": [-0.35, -0.75],
+  "dinlenmiş": [0.45, -0.4], "enerjik": [0.55, 0.75], "şöyle böyle": [0.0, -0.2], "şaşkınlık": [0.1, 0.8], "cesaret": [0.45, 0.55], "merak": [0.45, 0.45],
+  "umut": [0.55, 0.15], "rahatlama": [0.6, -0.55], "kabul": [0.45, -0.45], "heyecan": [0.65, 0.8], "sevgi": [0.85, 0.25], "mutluluk": [0.85, 0.45],
+  "minnettarlık": [0.8, -0.05], "huzur": [0.75, -0.75], "sosyal medya": [-0.1, 0.2], "duyguyu yazmak": [0.25, -0.2], "spor": [0.5, 0.7], "müzik": [0.55, 0.3],
+  "arkadaşlarla vakit": [0.65, 0.4], "nefes egzersizi": [0.45, -0.65], "doğa yürüyüşü": [0.6, -0.3], "meditasyon": [0.55, -0.8],
+};
+// items: [{n, w}] ya da duygu adları; ağırlıklı ortalama koordinat
+function vaOf(items) {
+  let v = 0, a = 0, W = 0;
+  for (const it of items) {
+    const n = typeof it === "string" ? it : it.n, w = typeof it === "string" ? 1 : (it.w || 1), p = VA[n];
+    if (!p) continue;
+    v += p[0] * w; a += p[1] * w; W += w;
+  }
+  return W ? [v / W, a / W] : null;
+}
+const VA_ZONE = ([v, a]) => (v >= 0 ? (a >= 0 ? "neşeli ve enerjik" : "sakin ve huzurlu") : (a >= 0 ? "gergin ve tetikte" : "durgun ve yorgun"));
+
 /* Bir metni uçtan uca ölçer: duygular -> skaladaki aralıklar -> indeks ve seviye (testler için) */
 function measureText(analyze, text) {
   const r = analyze(text);
@@ -300,5 +378,5 @@ function measureText(analyze, text) {
   return { crisis: false, items: picked.map((x) => x.n), mid: sc ? sc.mid : null, level: sc ? lvOf(sc.mid) : null };
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { DEF, LV, AVG, score, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, isCrisis, fold, measureText };
+  module.exports = { DEF, LV, AVG, score, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, isCrisis, fold, measureText, detectTraps, VA, vaOf, VA_ZONE };
 }

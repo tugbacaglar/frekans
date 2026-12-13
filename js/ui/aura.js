@@ -28,7 +28,7 @@ function person(c,x,y,pose,sc){
  c.fill();c.stroke();c.restore();
 }
 function drawAura(ctx,W,H,time,m){
- if(typeof drawArcana==="function"){drawArcana(ctx,W,H,time,m);return} // on sembollü kartlar: js/ui/aura-arcana.js
+ if(typeof drawArcana==="function"){drawArcana(ctx,W,H,time,m);return} // on beş sembollü kartlar: js/ui/aura-arcana.js
  const t=time,v=m.mid,R=rng(hash(m.items.map(i=>i.n).join("|"))+1);
  const syms={};m.items.forEach(it=>{const s=symOf(it);syms[s]=Math.max(syms[s]||0,it.w)});
  const has=s=>syms[s]||0;
@@ -118,7 +118,7 @@ function auraUI(){const on=!!cur;$("auraLock").hidden=on;$("auraH").textContent=
 function homeAura(){const cv=$("hAura"),img=$("hAuraImg");if(!cv)return;
  if(!cur){cv.hidden=true;img.hidden=false;$("hs3").textContent="Ruh hâlin bir manzaraya dönüşsün";$("hAuraP").textContent="Her ölçüm, iç dünyanı anlatan kendine özgü bir kart üretir. Ölçüm yaptığında kartın burada belirir.";$("hAuraL").textContent="Aura kartını gör →";return}
  drawAura(cv.getContext("2d"),540,960,0,auraModel());cv.hidden=false;img.hidden=true;
- $("hs3").textContent="Bu senin bugünkü auran";$("hAuraP").textContent="Frekansın ve baskın duygun, on kadim sembolden birine dönüştü. Her kartın bir hikâyesi var.";$("hAuraL").textContent="Kartı indir ve paylaş →"}
+ $("hs3").textContent="Bu senin bugünkü auran";$("hAuraP").textContent="Frekansın ve baskın duygun, on beş kadim sembolden birine dönüştü. Her kartın bir hikâyesi var.";$("hAuraL").textContent="Kartı indir ve paylaş →"}
 
 
 $("auraGo").addEventListener("click",e=>{e.preventDefault();go("olc");setTimeout(()=>{$("txt").focus();$("txt").scrollIntoView({behavior:"smooth",block:"center"})},150)});

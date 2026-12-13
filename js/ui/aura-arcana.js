@@ -1,45 +1,62 @@
-/* Aura kartları: on kadim sembol. Frekans aralığı iki kartı belirler, baskın duygu hangisinin çıkacağını seçer.
+/* Aura kartları: on beş kadim sembol. Frekans aralığı üç kartı belirler, baskın duygu hangisinin çıkacağını seçer.
    Her kart 540×960 koordinatlarında çizilir (indirmede 1080×1920'ye ölçeklenir).
    Aynı ölçüm hep aynı kartı üretir (tohum: ölçüm zamanı + duygular); her ölçümde ayrıntılar değişir.
    Semboller geleneksel ve mitolojik motiflerden esinlenen özgün çizimlerdir. */
 const ARCANA = [
-  { r: 0, no: "I", name: "Kintsugi", scene: "sceneKintsugi", keys: /üzüntü|umutsuz|kalp kırık|kırgın|yas|ağla|keder|hayal kırık/,
+  { r: 0, name: "Kintsugi", scene: "sceneKintsugi", keys: /üzüntü|kalp kırık|kırgın|yas|ağla|keder|hayal kırık/,
     motto: "Kırılan yerin, en çok parlayan yerin olacak.",
     about: "Japon kintsugi sanatında kırık çanak altınla onarılır; yara saklanmaz, onurlandırılır." },
-  { r: 0, no: "II", name: "Anka", scene: "scenePhoenix", keys: /öfke|sinir|kız|stres|kıskanç|nefret|panik|korku|kork/,
+  { r: 0, name: "Anka", scene: "scenePhoenix", keys: /öfke|sinir|kız|stres|kıskanç|nefret|panik|korku|kork/,
     motto: "Yanıp kül olduğunu sandığın yerden yeniden doğacaksın.",
     about: "Doğu efsanelerinde Anka, ömrünün sonunda alevler içinde yanar ve kendi küllerinden yeniden doğar." },
-  { r: 1, no: "III", name: "Ariadne'nin İpi", scene: "sceneAriadne", keys: /kaygı|endişe|stres|korku|karmaşa|kafam karış|utanç|suçlu/,
+  { r: 0, name: "Pandora'nın Kutusu", scene: "scenePandora", keys: /umutsuz|çaresiz|boşluk|anlamsız|karamsar|kayıp/,
+    motto: "Her şey dağılsa da kutunun dibinde umut kalır.",
+    about: "Yunan mitinde Pandora kutuyu açınca bütün kötülükler dünyaya yayılır; dipte yalnızca umut, Elpis kalır." },
+  { r: 1, name: "Ariadne'nin İpi", scene: "sceneAriadne", keys: /kaygı|endişe|korku|karmaşa|kafam karış|utanç|suçlu/,
     motto: "Labirent ne kadar karışık olsa da çıkışa giden ip senin elinde.",
     about: "Girit mitinde Ariadne'nin verdiği kırmızı ip, Theseus'u labirentten çıkarır." },
-  { r: 1, no: "IV", name: "Demirkazık", scene: "scenePolaris", keys: /yalnız|özle|hasret|yorgun|uyku|bitkin|tüken|hayal kırık/,
+  { r: 1, name: "Demirkazık", scene: "scenePolaris", keys: /yalnız|özle|hasret|uyku|kimsesiz|dışlan/,
     motto: "Yolunu kaybettiğinde, yerinden hiç oynamayan yıldıza bak.",
     about: "Türk boyları Kutup Yıldızı'na Demirkazık derdi; gök onun çevresinde döner, yolcular yönünü onunla bulurdu." },
-  { r: 2, no: "V", name: "Simurg", scene: "sceneSimurg", keys: /umut|cesaret|özle|arkadaş|aile|yol/,
+  { r: 1, name: "Sisifos", scene: "sceneSisyphus", keys: /yorgun|bitkin|tüken|bunal|stres|sınav|iş yük|ders|baskı/,
+    motto: "Taşı yine iteceksin; ama bu sefer manzaraya da bak.",
+    about: "Yunan mitinde Sisifos kayayı sonsuza dek tepeye iter; Camus'ye göre mücadelenin kendisi insanın kalbini doldurur." },
+  { r: 2, name: "Simurg", scene: "sceneSimurg", keys: /umut|cesaret|arkadaş|aile|yol|arayış/,
     motto: "Aradığın şey, yolun sonunda kendinsin.",
     about: "Attar'ın Mantıku't-Tayr'ında otuz kuş Kaf Dağı'nda Simurg'u arar ve kendilerini bulur." },
-  { r: 2, no: "VI", name: "Ouroboros", scene: "sceneOuroboros", keys: /kabul|rahatla|dinlen|merak|sakin|denge|yorgun|değişim/,
+  { r: 2, name: "Ouroboros", scene: "sceneOuroboros", keys: /kabul|rahatla|dinlen|sakin|denge|değişim|yorgun/,
     motto: "Her bitiş, yeni bir başlangıcın içinde saklı.",
     about: "Antik Mısır ve Yunan'da kendi kuyruğunu ısıran yılan, sonsuz döngüyü ve yenilenmeyi simgeler." },
-  { r: 3, no: "VII", name: "Hayat Ağacı", scene: "sceneTree", keys: /sevgi|arkadaş|aile|kabul|huzur|doğa|minnet|şükür/,
+  { r: 2, name: "Orpheus'un Lirı", scene: "sceneOrpheus", keys: /özle|hasret|nostalji|anı|müzik|şarkı|hüzün/,
+    motto: "Özlediğin şey, içinde hâlâ çalan bir şarkı.",
+    about: "Yunan mitinde Orpheus'un lirinin sesi taşları bile yumuşatır; lir sonunda göğe yükselip takımyıldız olur." },
+  { r: 3, name: "Hayat Ağacı", scene: "sceneTree", keys: /sevgi|arkadaş|aile|kabul|huzur|doğa|minnet|şükür/,
     motto: "Köklerin derinde, dalların gökte; dengedesin.",
     about: "Türk mitolojisindeki Bayterek; yeraltını, yeryüzünü ve göğü birbirine bağlar." },
-  { r: 3, no: "VIII", name: "Prometheus'un Ateşi", scene: "scenePrometheus", keys: /enerji|heyecan|cesaret|merak|spor|koş|motivasyon|ilham|azim/,
+  { r: 3, name: "Prometheus'un Ateşi", scene: "scenePrometheus", keys: /enerji|heyecan|cesaret|spor|koş|motivasyon|azim/,
     motto: "İçindeki ateş bugün başkalarının yolunu da aydınlatıyor.",
     about: "Yunan mitinde Prometheus, tanrılardan aldığı ateşi insanlara getirir; bilginin ve cesaretin simgesidir." },
-  { r: 4, no: "IX", name: "Nilüfer", scene: "sceneLotus", keys: /huzur|meditasyon|rahatla|minnet|şükür|sakin|nefes|kabul/,
+  { r: 3, name: "Athena'nın Baykuşu", scene: "sceneOwl", keys: /merak|öğren|odak|ders|kitap|ilham|yaratıcı|üretken|düşün/,
+    motto: "Karanlıkta görebilen göz, sakin kalan gözdür.",
+    about: "Antik Yunan'da baykuş, bilgelik tanrıçası Athena'nın simgesidir; geceyi gören bilgeliği anlatır." },
+  { r: 4, name: "Nilüfer", scene: "sceneLotus", keys: /huzur|meditasyon|rahatla|minnet|şükür|sakin|nefes|kabul/,
     motto: "En saf çiçek, en karanlık sudan açar.",
     about: "Doğu geleneklerinde nilüfer, çamurdan doğup ışığa açılan ruhun simgesidir." },
-  { r: 4, no: "X", name: "Bifröst", scene: "sceneBifrost", keys: /mutlu|neşe|sevin|heyecan|sevgi|aşk|arkadaş|eğlen|coşku/,
+  { r: 4, name: "Bifröst", scene: "sceneBifrost", keys: /mutlu|neşe|sevin|heyecan|sevgi|aşk|arkadaş|eğlen|coşku/,
     motto: "Bugün iki dünya arasında bir köprüsün; ışık senden geçiyor.",
     about: "İskandinav mitinde Bifröst, insanların dünyasını göğe bağlayan gökkuşağı köprüsüdür." },
+  { r: 4, name: "Kızılelma", scene: "sceneKizilelma", keys: /başar|gurur|hedef|kazan|özgüven|güçlü|kendime güven|tamamla/,
+    motto: "Ufkun ötesinde sandığın hedef, bugün avucunda parlıyor.",
+    about: "Türk kültüründe Kızılelma, hep ufkun ötesinde duran büyük idealin ve ulaşılacak hedefin adıdır." },
 ];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
+ARCANA.forEach((a, i) => (a.no = ROMAN[i]));
 const ARC_MAX = [125, 200, 310, 500, 1e9];
-/* Frekans aralığı iki kartı belirler; hangisinin çıkacağına yazılan duyguların ağırlığı karar verir. */
+/* Frekans aralığı üç kartı belirler; hangisinin çıkacağına yazılan duyguların ağırlığı karar verir (eşitlikte ilk kart). */
 function arcOf(v, items = []) {
-  const r = ARC_MAX.findIndex((x) => v < x), pair = ARCANA.filter((a) => a.r === r);
+  const r = ARC_MAX.findIndex((x) => v < x), group = ARCANA.filter((a) => a.r === r);
   const score = (a) => items.reduce((s, it) => s + (a.keys.test(String(it.n).toLocaleLowerCase("tr")) ? (it.w || 1) : 0), 0);
-  return score(pair[1]) > score(pair[0]) ? pair[1] : pair[0];
+  return group.reduce((best, a) => (score(a) > score(best) ? a : best), group[0]);
 }
 const SERIF = '"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif';
 const SANS = "-apple-system, SF Pro Text, Inter, system-ui, sans-serif";
@@ -386,7 +403,165 @@ function sceneBifrost(c, t, R) {
   c.globalAlpha = 1;
 }
 
-const SCENES = { sceneKintsugi, scenePhoenix, sceneAriadne, scenePolaris, sceneSimurg, sceneOuroboros, sceneTree, scenePrometheus, sceneLotus, sceneBifrost };
+/* Pandora'nın Kutusu: kutudan kara dumanlar kaçar, dipte küçük bir umut ışığı kalır */
+function scenePandora(c, t, R) {
+  c.fillStyle = grad(c, 0, 960, [[0, "#07060f"], [0.5, "#151027"], [1, "#07050c"]]); c.fillRect(0, 0, 540, 960);
+  stars(c, t, 40, 41, 600, 0.3);
+  const bx = 270, by = 520;
+  // kara dumanlar: kıvrılarak kaçan gölgeler
+  for (let k = 0; k < 7; k++) {
+    const side = k % 2 ? 1 : -1, sp = 0.5 + (k % 3) * 0.2;
+    for (let j = 0; j < 26; j++) {
+      const f = j / 25, x = bx + side * (f * (90 + k * 22)) + Math.sin(f * 7 + k * 1.9 + t * sp) * (10 + f * 30), y = by - 96 - f * (260 + k * 26);
+      c.fillStyle = `rgba(${70 + k * 8},${55 + k * 6},${100 + k * 10},${0.11 * (1 - f * 0.7)})`; c.beginPath(); c.arc(x, y, 6 + f * 22, 0, Math.PI * 2); c.fill();
+    }
+  }
+  // zemin ışığı
+  const fl = c.createRadialGradient(bx, by + 40, 6, bx, by + 40, 200); fl.addColorStop(0, "rgba(255,210,130,.22)"); fl.addColorStop(1, "rgba(255,210,130,0)"); c.fillStyle = fl; c.beginPath(); c.ellipse(bx, by + 44, 220, 34, 0, 0, Math.PI * 2); c.fill();
+  // kutu gövdesi
+  c.fillStyle = grad(c, by - 70, by + 40, [[0, "#6a4026"], [1, "#2e1a10"]]); c.beginPath(); c.roundRect(bx - 110, by - 70, 220, 110, 6); c.fill();
+  c.fillStyle = "#4a2c1b"; c.beginPath(); c.moveTo(bx - 110, by - 70); c.lineTo(bx - 84, by - 96); c.lineTo(bx + 136, by - 96); c.lineTo(bx + 110, by - 70); c.closePath(); c.fill();
+  c.fillStyle = "#0b0605"; c.beginPath(); c.moveTo(bx - 98, by - 74); c.lineTo(bx - 80, by - 92); c.lineTo(bx + 126, by - 92); c.lineTo(bx + 104, by - 74); c.closePath(); c.fill();
+  // içten gelen ışık
+  const ins = c.createLinearGradient(0, by - 92, 0, by - 200); ins.addColorStop(0, "rgba(255,214,140,.45)"); ins.addColorStop(1, "rgba(255,214,140,0)"); c.fillStyle = ins; c.beginPath(); c.moveTo(bx - 80, by - 92); c.lineTo(bx + 126, by - 92); c.lineTo(bx + 160, by - 220); c.lineTo(bx - 120, by - 220); c.closePath(); c.fill();
+  // açık kapak
+  c.fillStyle = grad(c, by - 220, by - 96, [[0, "#7a4a2c"], [1, "#4a2c1b"]]); c.beginPath(); c.moveTo(bx - 84, by - 96); c.lineTo(bx - 120, by - 200); c.lineTo(bx + 100, by - 214); c.lineTo(bx + 136, by - 96); c.closePath(); c.fill();
+  c.strokeStyle = "#d8a84e"; c.lineWidth = 2.4; c.stroke();
+  // altın süslemeler
+  c.strokeStyle = "#d8a84e"; c.lineWidth = 2.4; c.beginPath(); c.roundRect(bx - 110, by - 70, 220, 110, 6); c.stroke();
+  c.lineWidth = 1.4; c.beginPath(); c.roundRect(bx - 96, by - 58, 192, 86, 4); c.stroke();
+  for (let i = 0; i < 4; i++) { const x = bx - 66 + i * 44; c.beginPath(); c.arc(x, by - 15, 12, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(x - 6, by - 15); c.lineTo(x, by - 23); c.lineTo(x + 6, by - 15); c.lineTo(x, by - 7); c.closePath(); c.stroke(); }
+  // Elpis: geride kalan umut ışığı
+  const hy = by - 128 + Math.sin(t * 1.4) * 6, pulse = 0.85 + 0.15 * Math.sin(t * 2.2);
+  const hg = c.createRadialGradient(bx + 8, hy, 0, bx + 8, hy, 80); hg.addColorStop(0, `rgba(255,246,210,${pulse})`); hg.addColorStop(0.2, "rgba(255,214,140,.55)"); hg.addColorStop(1, "rgba(255,214,140,0)"); c.fillStyle = hg; c.beginPath(); c.arc(bx + 8, hy, 80, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "rgba(255,240,200,.75)"; [-1, 1].forEach((s) => { c.beginPath(); c.ellipse(bx + 8 + s * 14, hy - 4, 14, 6, s * -0.5, 0, Math.PI * 2); c.fill(); });
+  c.fillStyle = "#fffaf0"; c.beginPath(); c.arc(bx + 8, hy, 7, 0, Math.PI * 2); c.fill();
+  for (let i = 0; i < 16; i++) { const ph = (t * 0.1 + i / 16) % 1, a = (i / 16) * Math.PI * 2, r = 14 + ph * 70; c.fillStyle = `rgba(255,230,170,${(1 - ph) * 0.8})`; c.beginPath(); c.arc(bx + 8 + Math.cos(a) * r, hy + Math.sin(a) * r * 0.7, 1.6, 0, Math.PI * 2); c.fill(); }
+}
+
+/* Sisifos: yokuşta kayasını iten insan, tepede doğan güneş */
+function sceneSisyphus(c, t, R) {
+  c.fillStyle = grad(c, 0, 960, [[0, "#1b1440"], [0.3, "#5b2f6a"], [0.5, "#d9705a"], [0.62, "#f7c27a"], [1, "#2a1420"]]); c.fillRect(0, 0, 540, 960);
+  stars(c, t, 30, 51, 200, 0.5);
+  const sx = 438, sy = 300;
+  const sun = c.createRadialGradient(sx, sy, 6, sx, sy, 140); sun.addColorStop(0, "rgba(255,244,200,1)"); sun.addColorStop(0.2, "rgba(255,214,140,.9)"); sun.addColorStop(1, "rgba(255,170,110,0)"); c.fillStyle = sun; c.beginPath(); c.arc(sx, sy, 140, 0, Math.PI * 2); c.fill();
+  // uzak sıradağ
+  c.fillStyle = "rgba(90,40,80,.7)"; c.beginPath(); c.moveTo(0, 560); c.lineTo(70, 520); c.lineTo(150, 560); c.lineTo(230, 500); c.lineTo(300, 560); c.lineTo(540, 560); c.lineTo(540, 700); c.lineTo(0, 700); c.fill();
+  // yokuş
+  const slope = (x) => 720 - (x - 20) * 0.86;
+  c.fillStyle = grad(c, 300, 960, [[0, "#2a1428"], [1, "#0e0710"]]); c.beginPath(); c.moveTo(0, 740); c.lineTo(20, 720); c.lineTo(470, slope(470)); c.quadraticCurveTo(500, slope(470) - 8, 540, slope(470) + 6); c.lineTo(540, 960); c.lineTo(0, 960); c.fill();
+  c.strokeStyle = "rgba(255,200,150,.45)"; c.lineWidth = 2; c.beginPath(); c.moveTo(20, 720); c.lineTo(470, slope(470)); c.stroke();
+  // kaya
+  const push = Math.sin(t * 0.9) * 3, rx = 300 + push, rr = 54, ry = slope(rx) - rr + 6;
+  c.save(); c.translate(rx, ry); c.rotate(t * 0.05);
+  c.fillStyle = grad(c, -rr, rr, [[0, "#6a5466"], [1, "#2b1d2a"]]); c.beginPath(); for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2, r = rr * (0.92 + 0.08 * Math.sin(i * 2.7)); i ? c.lineTo(Math.cos(a) * r, Math.sin(a) * r) : c.moveTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill();
+  c.restore();
+  c.strokeStyle = "rgba(255,214,150,.85)"; c.lineWidth = 2.5; c.shadowColor = "rgba(255,200,130,.9)"; c.shadowBlur = 12; c.beginPath(); c.arc(rx, ry, rr - 2, -Math.PI * 0.75, Math.PI * 0.05); c.stroke(); c.shadowBlur = 0;
+  // iten insan (siluet)
+  const hx = rx - rr - 22, hy = slope(hx);
+  c.fillStyle = "#120a14"; c.strokeStyle = "#120a14"; c.lineCap = "round";
+  c.lineWidth = 9; c.beginPath(); c.moveTo(hx - 4, hy - 46); c.lineTo(hx + 20, hy - 78); c.stroke();
+  c.beginPath(); c.arc(hx + 26, hy - 88, 10, 0, Math.PI * 2); c.fill();
+  c.lineWidth = 6; c.beginPath(); c.moveTo(hx + 16, hy - 72); c.lineTo(hx + 36, hy - 66); c.lineTo(rx - rr + 4, ry - 8); c.stroke();
+  c.beginPath(); c.moveTo(hx + 14, hy - 68); c.lineTo(hx + 34, hy - 54); c.lineTo(rx - rr + 6, ry + 8); c.stroke();
+  c.lineWidth = 7; c.beginPath(); c.moveTo(hx - 4, hy - 46); c.lineTo(hx + 8, hy - 22); c.lineTo(hx + 2, slope(hx + 2) - 2); c.stroke();
+  c.beginPath(); c.moveTo(hx - 4, hy - 46); c.lineTo(hx - 22, hy - 24); c.lineTo(hx - 36, slope(hx - 36) - 2); c.stroke();
+  // yükselen toz ve kuşlar
+  for (let i = 0; i < 18; i++) { const ph = (t * 0.12 + i / 18) % 1, x = rx - 30 + i * 4 - ph * 40, y = slope(x) - ph * 40; c.fillStyle = `rgba(255,210,170,${0.35 * (1 - ph)})`; c.beginPath(); c.arc(x, y, 1.6, 0, Math.PI * 2); c.fill(); }
+  c.strokeStyle = "rgba(40,20,40,.7)"; c.lineWidth = 1.8; for (let i = 0; i < 4; i++) { const x = 380 + i * 24 + Math.sin(t * 0.5 + i) * 6, y = 230 + (i % 2) * 14, w = 6 + Math.sin(t * 4 + i) * 2; c.beginPath(); c.moveTo(x - 8, y - w * 0.3); c.quadraticCurveTo(x - 4, y - w, x, y); c.quadraticCurveTo(x + 4, y - w, x + 8, y - w * 0.3); c.stroke(); }
+}
+
+/* Orpheus'un Lirı: titreşen telleri yıldızlara dönüşen altın lir */
+function sceneOrpheus(c, t, R) {
+  c.fillStyle = grad(c, 0, 960, [[0, "#070a24"], [0.5, "#1c1a4e"], [1, "#09071a"]]); c.fillRect(0, 0, 540, 960);
+  stars(c, t, 90, 61, 960, 0.55);
+  const cx = 270, top = 220, bot = 560;
+  const halo = c.createRadialGradient(cx, 390, 20, cx, 390, 260); halo.addColorStop(0, "rgba(255,214,140,.22)"); halo.addColorStop(1, "rgba(255,214,140,0)"); c.fillStyle = halo; c.fillRect(0, 0, 540, 960);
+  // yükselen nota ışıkları (spiral)
+  for (let i = 0; i < 40; i++) { const ph = (t * 0.06 + i / 40) % 1, a = i * 2.4 + ph * 6, r = 40 + ph * 220, x = cx + Math.cos(a) * r, y = 400 - ph * 300 + Math.sin(a) * 30, al = Math.sin(ph * Math.PI) * 0.8; c.fillStyle = `rgba(255,${220 - (i % 3) * 20},${150 + (i % 4) * 25},${al})`; c.beginPath(); c.arc(x, y, i % 5 ? 1.6 : 2.6, 0, Math.PI * 2); c.fill(); }
+  c.lineCap = "round"; c.shadowColor = "rgba(255,200,110,.9)"; c.shadowBlur = 18;
+  // ses kutusu
+  c.fillStyle = grad(c, bot - 90, bot + 20, [[0, "#f6d68a"], [1, "#a8702a"]]);
+  c.beginPath(); c.moveTo(cx - 90, bot - 70); c.bezierCurveTo(cx - 100, bot + 10, cx - 40, bot + 24, cx, bot + 24); c.bezierCurveTo(cx + 40, bot + 24, cx + 100, bot + 10, cx + 90, bot - 70); c.closePath(); c.fill();
+  // kollar
+  c.strokeStyle = "#f2cd78"; c.lineWidth = 16;
+  [-1, 1].forEach((s) => { c.beginPath(); c.moveTo(cx + s * 80, bot - 60); c.bezierCurveTo(cx + s * 170, bot - 160, cx + s * 40, top + 120, cx + s * 120, top); c.stroke(); c.fillStyle = "#f6d68a"; c.beginPath(); c.arc(cx + s * 122, top - 4, 12, 0, Math.PI * 2); c.fill(); });
+  c.lineWidth = 10; c.beginPath(); c.moveTo(cx - 128, top + 26); c.quadraticCurveTo(cx, top + 6, cx + 128, top + 26); c.stroke();
+  c.shadowBlur = 0;
+  c.fillStyle = "#3a230e"; c.beginPath(); c.ellipse(cx, bot - 20, 22, 14, 0, 0, Math.PI * 2); c.fill();
+  // teller: titreşir
+  for (let i = 0; i < 7; i++) {
+    const x0 = cx - 54 + i * 18, y0 = top + 26 - Math.abs(i - 3) * -1 + 4, amp = Math.sin(t * (9 + i)) * (2 + (i % 3)) * Math.min(1, t);
+    c.strokeStyle = "rgba(255,246,220,.85)"; c.lineWidth = 1.3; c.shadowColor = "rgba(255,240,200,.8)"; c.shadowBlur = 6;
+    c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + amp, (y0 + bot - 60) / 2, x0, bot - 60); c.stroke();
+  }
+  c.shadowBlur = 0;
+}
+
+/* Athena'nın Baykuşu: dolunayın önünde zeytin dalında bilge baykuş */
+function sceneOwl(c, t, R) {
+  c.fillStyle = grad(c, 0, 960, [[0, "#061224"], [0.55, "#123050"], [1, "#050b14"]]); c.fillRect(0, 0, 540, 960);
+  stars(c, t, 70, 71, 700, 0.5);
+  const mx = 270, my = 380;
+  const mg = c.createRadialGradient(mx, my, 120, mx, my, 280); mg.addColorStop(0, "rgba(220,235,255,.22)"); mg.addColorStop(1, "rgba(220,235,255,0)"); c.fillStyle = mg; c.beginPath(); c.arc(mx, my, 280, 0, Math.PI * 2); c.fill();
+  c.fillStyle = grad(c, my - 160, my + 160, [[0, "#f4f1e4"], [1, "#cfd6dc"]]); c.beginPath(); c.arc(mx, my, 158, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "rgba(150,160,175,.25)"; [[-50, -40, 26], [40, 30, 34], [-20, 70, 18], [70, -70, 14]].forEach(([dx, dy, r]) => { c.beginPath(); c.arc(mx + dx, my + dy, r, 0, Math.PI * 2); c.fill(); });
+  // zeytin dalı
+  const BY = 556;
+  c.strokeStyle = "#2a1c12"; c.lineWidth = 12; c.lineCap = "round"; c.beginPath(); c.moveTo(-10, BY + 20); c.quadraticCurveTo(270, BY - 14, 560, BY + 30); c.stroke();
+  for (let i = 0; i < 22; i++) { const x = 10 + i * 25, y = BY + 3 + Math.pow((x - 270) / 270, 2) * 18 - 4; if (Math.abs(x - 270) < 70) continue; const th = (i % 2 ? -0.75 : 0.65) + Math.sin(t * 0.8 + i) * 0.05, L = 18 + (i % 3) * 3; c.fillStyle = i % 3 ? "#6f9a78" : "#a9c2ab"; c.beginPath(); c.ellipse(x + Math.cos(th) * L, y + Math.sin(th) * L, L, 5, th, 0, Math.PI * 2); c.fill(); if (i % 5 === 2) { c.fillStyle = "#3c2448"; c.beginPath(); c.ellipse(x + 4, y + 12, 6, 8, 0, 0, Math.PI * 2); c.fill(); } }
+  // baykuş
+  const ox = 270, oy = 440, blink = t > 0 && (t % 5) < 0.18 ? 0.15 : 1;
+  c.fillStyle = grad(c, oy - 120, oy + 110, [[0, "#9a7a5c"], [1, "#4a3424"]]);
+  c.beginPath(); c.moveTo(ox, oy - 110); c.bezierCurveTo(ox + 70, oy - 112, ox + 92, oy - 40, ox + 80, oy + 40); c.bezierCurveTo(ox + 72, oy + 96, ox + 30, oy + 116, ox, oy + 116); c.bezierCurveTo(ox - 30, oy + 116, ox - 72, oy + 96, ox - 80, oy + 40); c.bezierCurveTo(ox - 92, oy - 40, ox - 70, oy - 112, ox, oy - 110); c.fill();
+  c.fillStyle = "#5c4130"; [-1, 1].forEach((s) => { c.beginPath(); c.moveTo(ox + s * 34, oy - 104); c.lineTo(ox + s * 62, oy - 140); c.lineTo(ox + s * 64, oy - 96); c.fill(); });
+  // kanat
+  c.fillStyle = "#5a3f2c"; [-1, 1].forEach((s) => { c.beginPath(); c.moveTo(ox + s * 70, oy - 30); c.bezierCurveTo(ox + s * 92, oy + 30, ox + s * 74, oy + 90, ox + s * 40, oy + 110); c.bezierCurveTo(ox + s * 56, oy + 50, ox + s * 60, oy, ox + s * 70, oy - 30); c.fill(); });
+  // göğüs tüyleri
+  c.strokeStyle = "rgba(240,225,200,.55)"; c.lineWidth = 1.6; for (let r = 0; r < 5; r++) for (let k = -2; k <= 2; k++) { const x = ox + k * 16 + (r % 2) * 8, y = oy + 14 + r * 16; if (Math.abs(x - ox) > 44 - r * 2) continue; c.beginPath(); c.moveTo(x - 5, y); c.lineTo(x, y + 5); c.lineTo(x + 5, y); c.stroke(); }
+  // yüz diski ve gözler
+  c.fillStyle = "#e8dcc4"; [-1, 1].forEach((s) => { c.beginPath(); c.arc(ox + s * 28, oy - 54, 32, 0, Math.PI * 2); c.fill(); });
+  [-1, 1].forEach((s) => {
+    const ex = ox + s * 28, ey = oy - 54;
+    const eg = c.createRadialGradient(ex, ey, 2, ex, ey, 20); eg.addColorStop(0, "#ffe28a"); eg.addColorStop(1, "#e59a2a"); c.fillStyle = eg; c.shadowColor = "rgba(255,200,90,.9)"; c.shadowBlur = 14;
+    c.beginPath(); c.ellipse(ex, ey, 19, 19 * blink, 0, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+    c.fillStyle = "#120b06"; c.beginPath(); c.ellipse(ex, ey, 9, 9 * blink, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "rgba(255,255,255,.85)"; if (blink > 0.5) { c.beginPath(); c.arc(ex - 4, ey - 5, 3, 0, Math.PI * 2); c.fill(); }
+  });
+  c.fillStyle = "#3a2a1a"; c.beginPath(); c.moveTo(ox - 7, oy - 36); c.lineTo(ox + 7, oy - 36); c.lineTo(ox, oy - 20); c.closePath(); c.fill();
+  // pençeler
+  c.strokeStyle = "#c9a060"; c.lineWidth = 3; [-1, 1].forEach((s) => { for (let k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(ox + s * 22, oy + 112); c.lineTo(ox + s * 22 + k * 7, oy + 124); c.stroke(); } });
+}
+
+/* Kızılelma: ufkun ötesinde parlayan kızıl elma, ona uzanan yol */
+function sceneKizilelma(c, t, R) {
+  const HY = 560;
+  c.fillStyle = grad(c, 0, HY, [[0, "#2b1a5c"], [0.45, "#b2477a"], [0.8, "#ffb47a"], [1, "#ffe0a8"]]); c.fillRect(0, 0, 540, HY);
+  stars(c, t, 30, 81, 180, 0.5);
+  const ax = 270, ay = 380;
+  // dönen ışınlar
+  c.save(); c.translate(ax, ay); c.rotate(t * 0.04);
+  for (let i = 0; i < 24; i++) { c.rotate(Math.PI / 12); const g = c.createLinearGradient(0, 0, 0, -300); g.addColorStop(0, "rgba(255,230,170,.28)"); g.addColorStop(1, "rgba(255,230,170,0)"); c.fillStyle = g; c.beginPath(); c.moveTo(-6, 0); c.lineTo(-22, -300); c.lineTo(22, -300); c.lineTo(6, 0); c.fill(); }
+  c.restore();
+  const halo = c.createRadialGradient(ax, ay, 30, ax, ay, 170); halo.addColorStop(0, "rgba(255,120,90,.55)"); halo.addColorStop(1, "rgba(255,120,90,0)"); c.fillStyle = halo; c.beginPath(); c.arc(ax, ay, 170, 0, Math.PI * 2); c.fill();
+  // tepeler ve yol
+  c.fillStyle = "#6b2c50"; c.beginPath(); c.moveTo(0, HY); c.quadraticCurveTo(140, HY - 60, 270, HY - 20); c.quadraticCurveTo(400, HY - 64, 540, HY - 10); c.lineTo(540, 960); c.lineTo(0, 960); c.fill();
+  c.fillStyle = grad(c, HY, 960, [[0, "#3c1838"], [1, "#12081a"]]); c.beginPath(); c.moveTo(0, HY + 40); c.quadraticCurveTo(270, HY - 10, 540, HY + 50); c.lineTo(540, 960); c.lineTo(0, 960); c.fill();
+  c.fillStyle = "rgba(255,210,150,.35)"; c.beginPath(); c.moveTo(220, 960); c.bezierCurveTo(250, 800, 340, 700, 280, HY + 14); c.lineTo(262, HY + 14); c.bezierCurveTo(300, 700, 180, 800, 120, 960); c.closePath(); c.fill();
+  // elma
+  const by = ay + Math.sin(t * 0.9) * 5;
+  c.shadowColor = "rgba(255,90,70,.9)"; c.shadowBlur = 40;
+  c.fillStyle = (() => { const g = c.createRadialGradient(ax - 22, by - 20, 6, ax, by, 70); g.addColorStop(0, "#ff8a7a"); g.addColorStop(0.5, "#e0242e"); g.addColorStop(1, "#7a0c1e"); return g; })();
+  c.beginPath(); c.moveTo(ax, by - 40); c.bezierCurveTo(ax + 30, by - 62, ax + 74, by - 40, ax + 66, by + 8); c.bezierCurveTo(ax + 60, by + 52, ax + 26, by + 66, ax, by + 54); c.bezierCurveTo(ax - 26, by + 66, ax - 60, by + 52, ax - 66, by + 8); c.bezierCurveTo(ax - 74, by - 40, ax - 30, by - 62, ax, by - 40); c.fill();
+  c.shadowBlur = 0;
+  c.fillStyle = "rgba(255,255,255,.35)"; c.beginPath(); c.ellipse(ax - 32, by - 18, 10, 18, -0.5, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = "#4a2a14"; c.lineWidth = 4; c.lineCap = "round"; c.beginPath(); c.moveTo(ax, by - 38); c.quadraticCurveTo(ax + 2, by - 56, ax + 8, by - 66); c.stroke();
+  c.fillStyle = "#4fae5a"; c.beginPath(); c.moveTo(ax + 6, by - 56); c.quadraticCurveTo(ax + 30, by - 80, ax + 46, by - 62); c.quadraticCurveTo(ax + 26, by - 48, ax + 6, by - 56); c.fill();
+  // yükselen altın tozları
+  for (let i = 0; i < 30; i++) { const ph = (t * 0.08 + i / 30) % 1, x = 140 + ((i * 83) % 260) + Math.sin(t + i) * 8, y = 700 - ph * 420, a = Math.sin(ph * Math.PI) * 0.7; c.fillStyle = `rgba(255,224,150,${a})`; c.beginPath(); c.arc(x, y, i % 4 ? 1.4 : 2.4, 0, Math.PI * 2); c.fill(); }
+}
+
+const SCENES = { scenePandora, sceneSisyphus, sceneOrpheus, sceneOwl, sceneKizilelma, sceneKintsugi, scenePhoenix, sceneAriadne, scenePolaris, sceneSimurg, sceneOuroboros, sceneTree, scenePrometheus, sceneLotus, sceneBifrost };
 
 function wrapText(c, text, maxW) { const ws = text.split(" "), out = []; let l = ""; ws.forEach((w) => { const tt = l ? l + " " + w : w; if (c.measureText(tt).width > maxW && l) { out.push(l); l = w; } else l = tt; }); out.push(l); return out; }
 

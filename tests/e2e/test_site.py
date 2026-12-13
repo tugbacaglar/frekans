@@ -520,3 +520,9 @@ def test_aura_karti_duyguya_gore_secilir(site):
     assert pick(400, ["enerjik", "heyecan"]) == "Prometheus'un Ateşi"
     assert pick(600, ["huzur"]) == "Nilüfer"
     assert pick(600, ["mutluluk", "arkadaşlarla vakit"]) == "Bifröst"
+    assert pick(80, ["umutsuzluk"]) == "Pandora'nın Kutusu"
+    assert pick(150, ["yorgunluk", "stres"]) == "Sisifos"
+    assert pick(250, ["özlem"]) == "Orpheus'un Lirı"
+    assert pick(400, ["merak"]) == "Athena'nın Baykuşu"
+    assert pick(600, ["başarı", "gurur"]) == "Kızılelma"
+    assert p.evaluate("ARCANA.length") == 15

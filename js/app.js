@@ -227,23 +227,32 @@ $("wipe").addEventListener("click",()=>{
 /* nefes */
 const PH=[["Nefes al",5000,1],["Yavaşça ver",5000,.55]]; // rezonans nefesi: 5 sn al, 5 sn ver (dakikada 6 nefes)
 const BDUR=90000;
-let bTimer=null,bTick=null,bEnd=0,bi=0,bPh=null;
+// durum: idle (başlamadı) → run → pause → run … → done; "Sıfırla" her zaman başa döndürür
+let bTimer=null,bTick=null,bLeft=BDUR,bi=0,bPh=null,bState="idle",bLast=0;
 const mmss=ms=>{const l=Math.max(0,Math.ceil(ms/1000));return Math.floor(l/60)+":"+String(l%60).padStart(2,"0")};
-// her çeyrek saniye: kürenin içindeki sayaç (kaç saniye kaldı) ve toplam süre
-function bDraw(){if(!bPh)return;const now=Date.now(),sec=Math.max(1,Math.ceil((bPh.end-now)/1000));$("orbT").innerHTML=`${bPh.txt} · ${sec}<small>${mmss(bEnd-now)}</small>`}
-function bStep(){
- if(Date.now()>=bEnd-300){bStop("Tamamlandı ✓");return}
- const [txt,ms,sc]=PH[bi%PH.length],orb=$("orbI");
- orb.style.transitionDuration=ms+"ms";orb.style.transform=`scale(${sc})`;
- bPh={txt,end:Date.now()+ms};bDraw();
- bi++;bTimer=setTimeout(bStep,ms);
+const bBtns=()=>{const st=$("bStart");st.disabled=bState==="run";st.textContent=bState==="pause"?"Devam et":bState==="done"?"Yeniden başlat":"Başlat";$("bStop").disabled=bState!=="run";$("bReset").disabled=bState==="idle"};
+function bTickFn(){const now=Date.now();bLeft-=now-bLast;bLast=now;if(!bPh)return;
+$("orbT").innerHTML=`${bPh.txt} · ${Math.max(1,Math.ceil((bPh.rem-(now-bPh.t0))/1000))}<small>${mmss(bLeft)}</small>`}
+// bir evreyi (al/ver) kalan süresiyle oynat; duraklatmadan dönüşte yarım kalan evre kaldığı yerden sürer
+function bRun(rem){
+ if(bLeft<=300){bFinish();return}
+ const [txt,ms,sc]=PH[bi%PH.length],orb=$("orbI");rem=rem||ms;
+ orb.style.transitionDuration=rem+"ms";orb.style.transform=`scale(${sc})`;
+ bPh={txt,rem,t0:Date.now()};bTickFn();
+ bTimer=setTimeout(()=>{bTickFn();bi++;bRun()},rem);
 }
-function bStop(msg){clearTimeout(bTimer);clearInterval(bTick);bTimer=bTick=null;bPh=null;$("orbI").style.transitionDuration="1s";$("orbI").style.transform="scale(.55)";$("orbT").innerHTML=`${msg||"Başlamaya hazır"}<small>1:30</small>`;$("bStart").disabled=false;$("bStop").disabled=true}
-$("bStart").addEventListener("click",()=>{bEnd=Date.now()+BDUR;bi=0;$("bStart").disabled=true;$("bStop").disabled=false;
- // telefonda küre düğmelerin altında kalıyor: başlayınca küreyi ekrana getir
+function bFinish(){clearTimeout(bTimer);clearInterval(bTick);bPh=null;bState="done";const o=$("orbI");o.style.transitionDuration="1s";o.style.transform="scale(.55)";$("orbT").innerHTML=`Tamamlandı ✓<small>Kendine ayırdığın 1,5 dakika için teşekkürler</small>`;bBtns()}
+$("bStart").addEventListener("click",()=>{
+ if(bState==="idle"||bState==="done"){bLeft=BDUR;bi=0;bPh=null}
+ const rem=bState==="pause"&&bPh?Math.max(50,bPh.rem-(bPh.pausedAt-bPh.t0)):0;
+ bState="run";bLast=Date.now();bBtns();
  if(matchMedia("(max-width:700px)").matches)document.querySelector("#nefes .orb").scrollIntoView({behavior:"smooth",block:"center"});
- bStep();bTick=setInterval(bDraw,250)});
-$("bStop").addEventListener("click",()=>bStop());
+ bRun(rem);bTick=setInterval(bTickFn,250)});
+$("bStop").addEventListener("click",()=>{ // duraklat: küre olduğu boyutta donar, süre durur
+ if(bState!=="run")return;bTickFn();clearTimeout(bTimer);clearInterval(bTick);
+ const o=$("orbI"),cs=getComputedStyle(o).transform;o.style.transitionDuration="0ms";o.style.transform=cs==="none"?"scale(.55)":cs;
+ bPh.pausedAt=Date.now();bState="pause";$("orbT").innerHTML=`Duraklatıldı<small>${mmss(bLeft)}</small>`;bBtns()});
+$("bReset").addEventListener("click",()=>{clearTimeout(bTimer);clearInterval(bTick);bState="idle";bLeft=BDUR;bi=0;bPh=null;const o=$("orbI");o.style.transitionDuration="1s";o.style.transform="scale(.55)";$("orbT").innerHTML=`Başlamaya hazır<small>${mmss(BDUR)}</small>`;bBtns()});
 
 // Telefonda yazı kutusunu üst bölüme taşı: ilk ekranda görünür, aşağı kaydırmak gerekmez
 {const mq=matchMedia("(max-width:700px)"),w=$("writer"),home=w.previousElementSibling,top=document.querySelector("#olc > .wrap");

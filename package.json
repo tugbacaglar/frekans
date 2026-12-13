@@ -8,6 +8,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test --test-reporter=spec tests/analyzer.test.js tests/stats.test.js tests/api.test.js tests/insight.test.js tests/polarity.test.js"
+    "test": "node scripts/stamp.mjs --check && node --test --test-reporter=spec tests/analyzer.test.js tests/stats.test.js tests/api.test.js tests/insight.test.js tests/polarity.test.js",
+    "stamp": "node scripts/stamp.mjs"
   }
 }

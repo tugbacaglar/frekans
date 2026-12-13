@@ -28,6 +28,7 @@ function person(c,x,y,pose,sc){
  c.fill();c.stroke();c.restore();
 }
 function drawAura(ctx,W,H,time,m){
+ if(typeof drawArcana==="function"){drawArcana(ctx,W,H,time,m);return} // beş sembollü kartlar: js/ui/aura-arcana.js
  const t=time,v=m.mid,R=rng(hash(m.items.map(i=>i.n).join("|"))+1);
  const syms={};m.items.forEach(it=>{const s=symOf(it);syms[s]=Math.max(syms[s]||0,it.w)});
  const has=s=>syms[s]||0;
@@ -97,7 +98,7 @@ const acv=$("auraCv"),actx=acv.getContext("2d");
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let aVis=false;new IntersectionObserver(e=>{aVis=e[0].isIntersecting}).observe(acv);
 (function loop(ts){if(aVis||still)drawAura(actx,540,960,still?0:ts/1000,auraModel());if(!still)requestAnimationFrame(loop)})(0);
-function auraBlob(){return new Promise(res=>{const c=document.createElement("canvas");c.width=1080;c.height=1920;drawAura(c.getContext("2d"),1080,1920,performance.now()/1000,auraModel());c.toBlob(res,"image/png")})}
+function auraBlob(){return arcanaFonts.then(()=>new Promise(res=>{const c=document.createElement("canvas");c.width=1080;c.height=1920;drawAura(c.getContext("2d"),1080,1920,0,auraModel());c.toBlob(res,"image/png")}))}
 $("auraDl").addEventListener("click",async()=>{
  const b=await auraBlob();if(!b)return;
  try{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=`frekans-aura-${cur?cur.mid:"ornek"}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$("auraMsg").textContent="Kart indirildi. Instagram hikâyene ekleyebilirsin."}catch(e){showImg(b)}
@@ -117,7 +118,7 @@ function auraUI(){const on=!!cur;$("auraLock").hidden=on;$("auraH").textContent=
 function homeAura(){const cv=$("hAura"),img=$("hAuraImg");if(!cv)return;
  if(!cur){cv.hidden=true;img.hidden=false;$("hs3").textContent="Ruh hâlin bir manzaraya dönüşsün";$("hAuraP").textContent="Her ölçüm, iç dünyanı anlatan kendine özgü bir kart üretir. Ölçüm yaptığında kartın burada belirir.";$("hAuraL").textContent="Aura kartını gör →";return}
  drawAura(cv.getContext("2d"),540,960,0,auraModel());cv.hidden=false;img.hidden=true;
- $("hs3").textContent="Bu senin bugünkü auran";$("hAuraP").textContent="Az önceki ölçümünden üretildi; gökyüzü frekansını, semboller duygularını anlatıyor.";$("hAuraL").textContent="Kartı indir ve paylaş →"}
+ $("hs3").textContent="Bu senin bugünkü auran";$("hAuraP").textContent="Frekansın kadim bir sembole dönüştü: Kintsugi, Ariadne’nin ipi, Simurg, Hayat Ağacı ya da Nilüfer. Her kartın bir hikâyesi var.";$("hAuraL").textContent="Kartı indir ve paylaş →"}
 
 
 $("auraGo").addEventListener("click",e=>{e.preventDefault();go("olc");setTimeout(()=>{$("txt").focus();$("txt").scrollIntoView({behavior:"smooth",block:"center"})},150)});

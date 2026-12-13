@@ -492,3 +492,16 @@ def test_aura_olcum_yokken_kilitli(site):
     site.measure(POS)
     p.evaluate("go('aura')")
     assert p.locator("#auraLock").is_hidden()
+
+
+def test_kapatip_acinca_son_kayit_gorunur(site):
+    p = site.open()
+    assert p.locator("#lastLog").is_hidden()
+    site.measure(NEG)
+    p.click("#saveTop")
+    p.wait_for_timeout(300)
+    p.reload()
+    expect(p.locator("#lastLog")).to_be_visible()
+    expect(p.locator("#lastLog")).to_contain_text("Son kaydın")
+    p.click("#lastLog")
+    p.wait_for_url("**/gunluk")

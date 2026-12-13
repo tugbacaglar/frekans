@@ -69,7 +69,7 @@ function render(){
 function calc(){
  const it=[...picked.values()],r=score(it);cur=r;
  const band=$("band"),pin=$("pin"),you=$("you");
- $("saveBtn").disabled=!r;$("cta").hidden=!r;$("cta").classList.remove("done");$("ctaT").textContent="Henüz kaydedilmedi";rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet →";$("saveHer").textContent="Ölçümümü topluluğa ekle";
+ $("saveBtn").disabled=!r;$("cta").hidden=!r;lastLogUI();$("cta").classList.remove("done");$("ctaT").textContent="Henüz kaydedilmedi";rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet →";$("saveHer").textContent="Ölçümümü topluluğa ekle";
  $("olc").classList.toggle("nores",!r);
  // elle değiştirilen sonuçta düşünce tuzakları eski metne ait kalmasın
  if($("traps")&&(!r||+$("traps").dataset.mid!==r.mid))$("traps").hidden=true;
@@ -160,7 +160,14 @@ $("rst").addEventListener("click",()=>{data=clone();picked.clear();save();say(""
 
 /* günlük */
 const fmt=ts=>{const d=new Date(ts);return d.toLocaleDateString("tr-TR",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})};
-function drawLog(){
+// Ana sayfada, henüz yeni ölçüm yokken son kaydı hatırlat: kişi kapatıp açınca kaydını nerede bulacağını bilsin
+function lastLogUI(){const el=$("lastLog");if(!el)return;const l=logs[logs.length-1];
+ if(!l||cur){el.hidden=true;return}
+ const d=new Date(l.t),now=new Date(),day=(a)=>new Date(a.getFullYear(),a.getMonth(),a.getDate()).getTime(),diff=Math.round((day(now)-day(d))/864e5);
+ const when=(diff===0?"Bugün":diff===1?"Dün":d.toLocaleDateString("tr-TR",{day:"numeric",month:"long"}))+" "+d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+ el.innerHTML=`<span class="ll1">Son kaydın · ${when}</span><span class="ll2"><b>${l.mid}</b> ${esc(lvOf(l.mid))}${l.items&&l.items.length?` <small>${l.items.slice(0,3).map(esc).join(" · ")}</small>`:""}</span><span class="ll3">Günlüğünde gör →</span>`;
+ el.hidden=false}
+function drawLog(){lastLogUI();
  const L=[...logs].sort((a,b)=>a.t-b.t);
  $("log").innerHTML=[...L].reverse().slice(0,30).map(x=>`<div><span class="dt">${esc(fmt(x.t))}</span><b>${+x.mid}</b><span class="it">${esc(lvOf(+x.mid))} · ${esc((x.items||[]).join(", "))}</span><button data-del="${+x.t}" aria-label="Kaydı sil">×</button></div>`).join("");
  if(L.length){

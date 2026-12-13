@@ -16,7 +16,7 @@ function drawHerkes(){
  $("hours").innerHTML=hrs.map((x,i)=>`<i class="${i===hn?"on":""}" style="height:${x.n?Math.max(4,(+x.m)/700*100):2}%" title="${String(i).padStart(2,"0")}:00 · ${x.n?(+x.m):"veri yok"}"></i>`).join("");
 }
 async function loadPulse(){try{const r=await fetch("/api/pulse",{cache:"no-store"});if(r.ok){PS=await r.json();drawHerkes()}}catch(e){}}
-const setSave=t=>{$("cta").classList.add("done");$("ctaT").textContent="Kaydedildi · Günlük'te izleyebilirsin";["saveBtn","saveTop","saveHer"].forEach(id=>{const b=$(id);if(b)b.textContent=t});$("saveBar").textContent=/eklendi$/.test(t)?"Kaydedildi ✓":"Kaydedildi · topluluk ✗"};
+const setSave=t=>{$("cta").classList.add("done");$("ctaT").innerHTML='Kaydedildi · <a href="/gunluk">Günlüğünde gör</a>';["saveBtn","saveTop","saveHer"].forEach(id=>{const b=$(id);if(b)b.textContent=t});$("saveBar").textContent=/eklendi$/.test(t)?"Kaydedildi ✓":"Kaydedildi · topluluk ✗"};
 async function pushPulse(c){
  if(!$("shareCk").checked)return;
  const msg=t=>{$("hSub").textContent=t};

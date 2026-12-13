@@ -539,3 +539,42 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .rtx .go{display:inline-block;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;color:#fff}
 @media(prefers-reduced-motion:reduce){.rs-sun,.rs-stars,.rise::before{transition:none}.rs-rays,.rs-cloud{animation:none}}
 .rise{padding:0!important}
+
+/* Ana sayfa vitrini: her bölüm tek fikir; bol boşluk; bölümler sırayla açık/pembe/koyu zeminde */
+.hs{padding:clamp(64px,9vw,120px) 0}
+.hs-alt{background:var(--alt)}
+.hs-dark{background:var(--plum);color:#fff;text-align:center}
+.hs .wrap.narrow{max-width:760px}
+.hs .tag{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.hs h2{font-size:clamp(30px,4.4vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+.hs .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:44ch;margin:0 0 22px}
+.hs-dark h2{color:#fff}.hs-dark .lead{color:#f0cfe0;margin-left:auto;margin-right:auto}.hs-dark .tag{color:#ff8fbb}
+.hs .more{font-weight:700;color:var(--pink);text-decoration:none}.hs .more:hover{text-decoration:underline}
+.hs-dark .more{color:#ff8fbb}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.split.rev>.sv{order:2}
+.sv{display:flex;justify-content:center}
+.sv img.phone{width:min(300px,70vw);height:auto;border-radius:28px;box-shadow:0 30px 60px -30px #3d103399}
+.sv img.map{width:min(440px,84vw);height:auto;border-radius:50%;box-shadow:0 30px 60px -34px #3d103366}
+.hsteps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.hsteps li{display:flex;gap:16px;align-items:flex-start}
+.hsteps b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:18px}
+.hsteps strong{display:block;font-size:19px;margin:8px 0 6px}.hsteps span{color:var(--mute);line-height:1.5}
+.hcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.hcards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.hcards a:hover{transform:translateY(-3px);border-color:var(--pink)}
+.hcards strong{display:flex;justify-content:space-between;font-size:20px;margin-bottom:6px}.hcards strong::after{content:"→";color:var(--pink)}
+.hcards span{color:var(--mute);line-height:1.45}
+.hfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:30px 0 26px}
+.hfacts b{display:block;font-size:clamp(44px,5.4vw,64px);line-height:1;color:var(--pink);letter-spacing:-.03em;margin-bottom:10px}
+.hfacts>div>span{color:var(--mute);line-height:1.5}.hfacts b span{color:inherit}
+.hs .links{display:flex;gap:24px;flex-wrap:wrap;margin:0}
+.faq{margin-top:26px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--pink);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--mute);line-height:1.6}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split.rev>.sv{order:0}.hsteps,.hfacts{grid-template-columns:1fr;gap:22px}.hcards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.hcards{grid-template-columns:1fr}}

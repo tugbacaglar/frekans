@@ -699,3 +699,24 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 @media(max-width:600px){.pickT{gap:10px;font-size:12px}.pickT::before,.pickT::after{max-width:40px}}
 /* Duygu arama kutusu: içindeki yazı kadar geniş, sağda boş beyaz alan kalmasın */
 .pks{max-width:470px}
+/* Bilgisayar: mor üst bölüm biraz daha kısa, yazı kutusu ilk ekranda daha çok görünsün */
+@media(min-width:701px){.hero{padding-top:34px}:root .hero{padding-bottom:58px!important}.hero::after{height:56px!important}.input{padding-top:30px}}
+/* Menü: beş başlık, üçü açılır grup */
+nav .dd{position:relative;display:flex;align-items:center}
+nav .dd .ddl{padding-right:4px}
+nav .ddb{flex:none;display:inline-grid;place-items:center;width:26px;height:34px;padding:0;margin-left:-2px;border:0;border-radius:999px;background:none;color:#f3d6e4;cursor:pointer}
+nav .ddb svg{transition:transform .2s}nav .dd.open .ddb svg,nav .dd:hover .ddb svg{transform:rotate(180deg)}
+nav .ddb:hover{background:#ffffff1a;color:#fff}
+nav .dd.on>.ddl{background:#ffffff22;color:#fff}nav .dd .ddl.on{background:none}nav .dd.on>.ddl.on{background:#ffffff22}
+nav .ddm{position:absolute;top:calc(100% + 6px);left:0;min-width:190px;display:none;flex-direction:column;gap:2px;padding:8px;border-radius:16px;background:#3a1a3c;border:1px solid #ffffff1f;box-shadow:0 24px 48px -18px #0009}
+nav .ddm::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+nav .ddm a{border-radius:10px;padding:10px 12px}
+@media(min-width:901px){nav .dd:hover .ddm,nav .dd.open .ddm,nav .dd:focus-within .ddm{display:flex}}
+@media(max-width:900px){
+ nav .dd{flex-direction:column;align-items:stretch}nav .ddb{display:none}
+ nav .dd>.ddl{pointer-events:none;padding:16px 6px 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffffff80;border-bottom:0}
+ nav .dd>.ddl::after{content:none}nav .dd.on>.ddl,nav .dd>.ddl.on{background:none;color:#ffffff80}
+ nav .ddm{position:static;display:flex;min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}nav .ddm::before{content:none}
+ nav .ddm a{border-radius:0;padding:14px 6px 14px 14px}}
+@media(min-width:901px){nav .scroll{overflow:visible}}
+@media(max-width:900px){nav .dd.on>.ddl.on,nav .dd>.ddl.on{background:none;color:#ffffff80}}

@@ -37,7 +37,7 @@
 <meta name="theme-color" content="#3d1033">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=b83b28f1">
+<link rel="stylesheet" href="/css/style.css?v=bbf26c17">
 <script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -47,7 +47,11 @@
   <a class="logo" href="/" id="logo" title="Ana sayfa"><b>frekans<span>.</span></b></a>
   <button class="mnu" id="mnu" aria-expanded="false" aria-controls="navlinks">☰ Menü</button>
   <div class="scroll" id="navlinks">
-   <a href="/">Ölç</a><a href="/aura">Aura</a><a href="/kiyasla">Kıyasla</a><a href="/herkes">Herkes</a><a href="/oneriler">Öneriler</a><a href="/bilim">Bilim</a><a href="/gunluk">Günlük</a><a href="/mektup">Mektup</a><a href="/21-gun">21 gün</a><a href="/nefes">Nefes</a><a href="/yontem">Yöntem</a><a href="/kaynakca">Kaynakça</a><a href="/hakkinda">Hakkında</a>
+   <div class="dd"><a class="ddl" href="/">Ölç</a><button class="ddb" type="button" aria-expanded="false" aria-label="Ölç alt menüsü"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="/">Frekansını ölç</a><a href="/kiyasla">Kıyasla</a><a href="/herkes">Herkes</a></div></div>
+   <a href="/aura">Aura</a>
+   <a href="/gunluk">Günlük</a>
+   <div class="dd"><a class="ddl" href="/oneriler">Kendine iyi bak</a><button class="ddb" type="button" aria-expanded="false" aria-label="Kendine iyi bak alt menüsü"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="/oneriler">Öneriler</a><a href="/nefes">Nefes</a><a href="/mektup">Mektup</a><a href="/21-gun">21 gün</a></div></div>
+   <div class="dd"><a class="ddl" href="/hakkinda">Hakkında</a><button class="ddb" type="button" aria-expanded="false" aria-label="Hakkında alt menüsü"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="/hakkinda">Hakkında</a><a href="/bilim">Bilim</a><a href="/yontem">Yöntem</a><a href="/kaynakca">Kaynakça</a></div></div>
   </div>
   <button class="thm" id="thm" aria-label="Koyu / açık tema"><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
  </div>
@@ -605,7 +609,7 @@
 <script src="/js/ui/community.js?v=843fd26d"></script>
 <script src="/js/ui/speech.js?v=305ffa75"></script>
 <script src="/js/ui/feedback.js?v=21360038"></script>
-<script src="/js/ui/router.js?v=60c7ca14"></script>
+<script src="/js/ui/router.js?v=0a5e130a"></script>
 <script src="/js/ui/result-bar.js?v=0361fa65"></script>
 <script src="/js/ui/motion.js?v=8ca9a9b5"></script>
 <script src="/js/ui/insight.js?v=ea4c4dbf"></script>

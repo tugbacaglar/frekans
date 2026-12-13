@@ -411,8 +411,6 @@ footer p{margin:8px 0 0}
 
 /* "Yazmak yerine listeden seç": yazı kutusunun altında küçük bir bağlantı; dokununca arama ve sade liste açılır */
 .pick{margin-top:14px}
-.pickT{margin:0;font-size:15px;font-weight:600;color:var(--pink)}
-#cats2{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink)}
 @media(max-width:700px){.input>.wrap>h2,.input>.wrap>.lead{display:none}.input{padding-top:28px}.hero .pickT{color:#ff8fbb}.hero.day .pickT{color:#c22a63}}
 
 /* bilgisayarda, henüz ölçüm yokken üst bölüm daha kısa: büyük "–" yer kaplamasın, yazı kutusu ilk ekranda daha çok görünsün */
@@ -627,3 +625,23 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 @media(prefers-reduced-motion:reduce){.input .tw textarea{animation:none}}
 /* Telefonda yazı kutusu üst bölüme taşındığı için giriş bölümü, sonuç yokken boş kalıyordu: o zaman tamamen gizlenir */
 @media(max-width:700px){body:has(.hero.nores) section.input{display:none}}
+
+/* Liste, yazı kutusuyla aynı türden bir kutu gibi görünmesin: çerçevesiz, zemine oturan ikincil bir seçenek;
+   üstünde "ya da" ayırıcısı */
+.pick{margin-top:30px}
+.pickT{display:flex;align-items:center;gap:16px;margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.pickT::before,.pickT::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+#cats2{margin-top:18px;background:none;border:0;padding:0;color:var(--ink)}
+.pks input{background:color-mix(in srgb,var(--card) 55%,transparent);border-color:color-mix(in srgb,var(--ink) 14%,transparent)}
+.pks input:focus{background:var(--card)}
+.hero .pickT{color:#f0cfe0b3}.hero .pickT::before,.hero .pickT::after{background:#ffffff26}
+.hero #cats2{color:#fff}.hero .pkg h5{color:#f0cfe0b3}.hero .pks input{background:#ffffff14;border-color:#ffffff2e;color:#fff}.hero .pks input::placeholder{color:#f0cfe099}.hero .pkm{color:#f0cfe0b3}
+.pickT{max-width:none}
+.hero #cats2 .chip{background:#ffffff1a;color:#fff;border-color:#ffffff24}.hero #cats2 .chip.on{background:var(--pink);color:#fff}
+
+/* Ölçüm yokken aura kartının üstünde: örnek kart bulanıklaşır, ortada "önce frekansını ölç" çağrısı */
+.cv{position:relative}
+.alock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center;border-radius:28px;background:#2a0b2e8c;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
+.alock[hidden]{display:none}
+.alock p{margin:0;color:#f6dbe8;line-height:1.5;font-size:15px;max-width:28ch}.alock b{display:block;color:#fff;font-size:21px;line-height:1.25;margin-bottom:8px}
+.alock .go{text-decoration:none;color:#fff;padding:13px 26px;border-radius:999px;font-weight:700}

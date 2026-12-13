@@ -112,10 +112,12 @@ $("auraShare").addEventListener("click",async()=>{
  try{await navigator.share({files:[f],title:"Şu an frekansım kaç?",text:`Bugünkü frekansım ${cur?cur.mid:""} · ${cur?lvOf(cur.mid):""}. Seninki kaç? https://frekans-sandy.vercel.app`})}catch(e){if(e&&e.name!=="AbortError")showImg(b)}
 });
 $("auraImg").addEventListener("click",async()=>{const b=await auraBlob();if(b)showImg(b)});
-function auraUI(){const on=!!cur;$("auraDl").disabled=$("auraImg").disabled=$("auraShare").disabled=!on;$("auraMsg").textContent=on?"Bu aura şu anki ölçümünden üretildi. Kart 1080×1920, hikâye boyutunda.":"Ölçüm yaptığında auran burada oluşur. Şu an örnek bir aura görüyorsun.";if(on)auraSeed=Date.now();homeAura()}
+function auraUI(){const on=!!cur;$("auraLock").hidden=on;$("auraH").textContent=on?"Bugünkü auran":"Aura kartın";$("auraDl").disabled=$("auraImg").disabled=$("auraShare").disabled=!on;$("auraMsg").textContent=on?"Bu aura şu anki ölçümünden üretildi. Kart 1080×1920, hikâye boyutunda.":"Aura kartını görmek için önce frekansını ölçmen gerekiyor.";if(on)auraSeed=Date.now();homeAura()}
 // Ana sayfadaki aura bölümü: ölçüm yapılmışsa kişinin kendi kartı doğrudan görünür; yoksa örnek kart ve bağlantı kalır
 function homeAura(){const cv=$("hAura"),img=$("hAuraImg");if(!cv)return;
  if(!cur){cv.hidden=true;img.hidden=false;$("hs3").textContent="Ruh hâlin bir manzaraya dönüşsün";$("hAuraP").textContent="Her ölçüm, iç dünyanı anlatan kendine özgü bir kart üretir. Ölçüm yaptığında kartın burada belirir.";$("hAuraL").textContent="Aura kartını gör →";return}
  drawAura(cv.getContext("2d"),540,960,0,auraModel());cv.hidden=false;img.hidden=true;
  $("hs3").textContent="Bu senin bugünkü auran";$("hAuraP").textContent="Az önceki ölçümünden üretildi; gökyüzü frekansını, semboller duygularını anlatıyor.";$("hAuraL").textContent="Kartı indir ve paylaş →"}
 
+
+$("auraGo").addEventListener("click",e=>{e.preventDefault();go("olc");setTimeout(()=>{$("txt").focus();$("txt").scrollIntoView({behavior:"smooth",block:"center"})},150)});

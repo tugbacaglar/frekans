@@ -37,7 +37,7 @@
 <meta name="theme-color" content="#3d1033">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=7abe0876">
+<link rel="stylesheet" href="/css/style.css?v=6567485d">
 <script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -95,7 +95,7 @@
    <button class="go" id="go">Analiz et</button>
   </form>
   <p class="cnt" id="cnt" aria-live="polite"></p>
-  <div class="pick open" id="pick"><p class="pickT" id="pickT">Yazmak istemiyorsan listeden seç</p><div class="cats" id="cats2"></div></div>
+  <div class="pick open" id="pick"><p class="pickT" id="pickT"><span>ya da yazmak yerine listeden seç</span></p><div class="cats" id="cats2"></div></div>
   <p class="hint" id="mode">Yapay zekâ hazırlanıyor…</p>
   </div>
   <script>if(matchMedia("(max-width:700px)").matches)document.querySelector("#olc > .wrap").appendChild(document.getElementById("writer"))</script>
@@ -191,9 +191,10 @@
 
 <section id="aura" data-view="aura">
  <div class="wrap agrid">
-  <div class="cv"><canvas id="auraCv" width="540" height="960" aria-label="Duygu aurası görseli"></canvas></div>
+  <div class="cv"><canvas id="auraCv" width="540" height="960" aria-label="Duygu aurası görseli"></canvas>
+   <div class="alock" id="auraLock"><p><b>Aura kartını görmek için önce frekansını ölç.</b>Arkadaki kart yalnızca bir örnek; ölçüm yaptığında burada senin kartın oluşur.</p><a class="go" href="/" id="auraGo">Frekansını ölç</a></div></div>
   <div>
-   <h2>Bugünkü auran</h2>
+   <h2 id="auraH">Bugünkü auran</h2>
    <p class="lead">Her ölçüm, iç dünyanı anlatan bir manzaraya dönüşür. Ekran görüntüsünü al ya da kartı indir, arkadaşına “bugün böyleyim” diye gönder.</p>
    <div class="alist">
     <div><i style="--c:linear-gradient(180deg,#232458,#a65d8a,#f2a27f)"></i><span><b>Gökyüzü</b> frekansındır: fırtınalı geceden gün doğumuna, oradan altın bir öğleye.</span></div>
@@ -201,7 +202,7 @@
     <div><i style="--c:#0c050b"></i><span><b>Tepedeki sen:</b> ağır bir günde başın önde, iyi bir günde kolların havada. Arkadaşlarınla vakit geçirdiysen yanında biri oturur.</span></div>
    </div>
    <div class="acts"><button class="go" id="auraDl" disabled>Hikâye kartını indir</button><button class="ghost" id="auraShare" hidden>Paylaş</button><button class="ghost" id="auraImg" disabled>Görsel olarak aç</button></div>
-   <p class="hint" id="auraMsg">Ölçüm yaptığında auran burada oluşur. Şu an örnek bir aura görüyorsun.</p>
+   <p class="hint" id="auraMsg">Aura kartını görmek için önce frekansını ölçmen gerekiyor.</p>
    <div class="aimg" id="aimg"></div>
   </div>
  </div>
@@ -597,7 +598,7 @@
 <script src="/js/app.js?v=1d72a2c2"></script>
 <script src="/js/ui/picker.js?v=80c9cc1e"></script>
 <script src="/js/ui/cards.js?v=0b744084"></script>
-<script src="/js/ui/aura.js?v=5e8af54e"></script>
+<script src="/js/ui/aura.js?v=f384c7f5"></script>
 <script src="/js/ui/patterns.js?v=70d2e5ba"></script>
 <script src="/js/ui/letters.js?v=93be5646"></script>
 <script src="/js/ui/weather.js?v=2f0d7c7c"></script>

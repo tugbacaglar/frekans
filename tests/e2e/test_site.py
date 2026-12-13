@@ -480,3 +480,15 @@ def test_telefonda_bos_pembe_bolum_yok(phone):
     assert p.locator("section.input").is_hidden(), "sonuç yokken telefonda boş giriş bölümü görünmemeli"
     phone.measure(NEG)
     expect(p.locator("section.input")).to_be_visible()
+
+
+def test_aura_olcum_yokken_kilitli(site):
+    p = site.open("/aura")
+    expect(p.locator("#auraLock")).to_be_visible()
+    expect(p.locator("#auraLock")).to_contain_text("önce frekansını ölç")
+    p.click("#auraGo")
+    p.wait_for_timeout(500)
+    assert p.evaluate("document.activeElement.id") == "txt"
+    site.measure(POS)
+    p.evaluate("go('aura')")
+    assert p.locator("#auraLock").is_hidden()

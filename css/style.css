@@ -503,7 +503,7 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 
 /* "Nasıl hissediyorsun?" sorusunun yanında değişen duygu: farklı yazı tipi (eğik tırnaklı), farklı renk, arka plan yok.
    Kelime aşağı doğru kayarak çıkar, yenisi yukarıdan iner. Genişlik en uzun kelimeye sabit; yazı oynamaz. */
-.rw{display:inline-block;text-align:left;white-space:nowrap;font-family:"New York",ui-serif,Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;color:var(--pink);letter-spacing:0}
+.rw{display:inline-block;text-align:left;white-space:nowrap;font-family:"New York",ui-serif,Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;color:#ff1f8f;letter-spacing:0}
 .rw>i{display:inline-block;font-style:inherit;transition:opacity .4s ease,transform .4s ease}
 .rw.out>i{opacity:0;transform:translateY(.45em)}
 .rw.in>i{opacity:0;transform:translateY(-.45em);transition:none}

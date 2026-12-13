@@ -165,7 +165,7 @@ nav a.on{background:#ffffff22;color:#fff}
 .flinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px!important}.flinks a{color:#fff;opacity:.85;text-decoration:none}.flinks a:hover{opacity:1;text-decoration:underline}
 .fbf .fbok{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.5;font-weight:500;color:var(--mute);min-height:0}.fbf .fbok input{width:18px!important;height:18px;min-height:0!important;flex:none;margin:2px 0 0;padding:0;accent-color:var(--pink)}
 
-.input{background:var(--alt)}
+.input{background:light-dark(#f8dbe8,#2b1328)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:20px}
 textarea{width:100%;min-height:120px;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card);font-size:16px;resize:vertical}
 .row .go{align-self:end}
@@ -542,7 +542,9 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 
 /* Ana sayfa vitrini: her bölüm tek fikir; bol boşluk; bölümler sırayla açık/pembe/koyu zeminde */
 .hs{padding:clamp(64px,9vw,120px) 0}
-.hs-alt{background:var(--alt)}
+.hs-alt{background:light-dark(#f8dbe8,#2b1328)}
+.hs-lilac{background:light-dark(#ece4fb,#201a35)}
+.hs-steps{background:var(--bg)}
 .hs-dark{background:var(--plum);color:#fff;text-align:center}
 .hs .wrap.narrow{max-width:760px}
 .hs .tag{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
@@ -554,7 +556,7 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
 .split.rev>.sv{order:2}
 .sv{display:flex;justify-content:center}
-.sv img.phone{width:min(300px,70vw);height:auto;border-radius:28px;box-shadow:0 30px 60px -30px #3d103399}
+.sv .phone{width:min(300px,70vw);height:auto;border-radius:28px;box-shadow:0 30px 60px -30px #3d103399}
 .sv img.map{width:min(440px,84vw);height:auto;border-radius:50%;box-shadow:0 30px 60px -34px #3d103366}
 .hsteps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .hsteps li{display:flex;gap:16px;align-items:flex-start}

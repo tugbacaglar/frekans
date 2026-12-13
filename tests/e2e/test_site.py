@@ -464,3 +464,11 @@ def test_gun_dogumu_sahnesi(site):
     assert p.evaluate("document.activeElement.id") == "txt"
     p.goto(BASE + "/bilim")
     assert p.locator("#rise").is_hidden()
+
+
+def test_ana_sayfa_aura_olcumle_gorunur(site):
+    p = site.open()
+    assert p.locator("#hAura").is_hidden() and p.locator("#hAuraImg").is_visible() is not None
+    site.measure(POS)
+    expect(p.locator("#hAura")).to_be_visible()
+    expect(p.locator("#hs3")).to_have_text("Bu senin bugünkü auran")

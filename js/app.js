@@ -62,8 +62,8 @@ function calc(){
  const band=$("band"),pin=$("pin"),you=$("you");
  $("saveBtn").disabled=!r;$("cta").hidden=!r;$("cta").classList.remove("done");$("ctaT").textContent="Henüz kaydedilmedi";rbUpdate(r);$("saveHer").disabled=!r;$("saveTop").textContent="Ölçümümü kaydet →";$("saveHer").textContent="Ölçümümü topluluğa ekle";
  $("olc").classList.toggle("nores",!r);
- // elle değiştirilen sonuçta "Neden bu sonuç?" eski metne ait kalmasın
- if(typeof $==="function"&&$("why")&&(!r||+$("why").dataset.mid!==r.mid)){$("why").hidden=true;$("traps").hidden=true}
+ // elle değiştirilen sonuçta düşünce tuzakları eski metne ait kalmasın
+ if($("traps")&&(!r||+$("traps").dataset.mid!==r.mid))$("traps").hidden=true;
  if(!r){meanUI(null);guideUI();$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
  countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);

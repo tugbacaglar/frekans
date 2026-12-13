@@ -15,7 +15,6 @@ duygu durumunu Hawkins skalasından esinlenen bir indekse çevirsin, ortalama in
 
 - **Yapay zekâ API'si yok.** Duygu analizi, TREMO veri setiyle eğitilmiş kendi modelimizle (karakter TF-IDF + lojistik regresyon) **tamamen tarayıcıda** çalışır. Yazılan metin sunucuya gitmez.
 - **scikit-learn ile birebir aynı çıkarım.** Python'da eğitilen model JSON'a aktarıldı; JavaScript tahmin kodu sklearn çıktısıyla doğrulandı (en büyük olasılık farkı 0,00005).
-- **“Neden bu sonuç?”: açıklanabilir yapay zekâ.** Sonuçtan sonra cümle yeniden gösterilir ve her kelime, sonuca etkisine göre renklenir (mor: düşürdü, sarı: yükseltti). Her kelime tek tek çıkarılıp metin yeniden ölçülür (ablation); böylece hem modelin hem kural katmanının etkisi görünür: ““kimse” sonucu 61 puan düşürdü”.
 - **Düşünce tuzağı dedektörü.** Bilişsel davranışçı terapideki (Beck, Burns) bilişsel çarpıtmaları yakalar (aşırı genelleme, felaketleştirme, geleceği okuma, zihin okuma, kendini etiketleme, kişiselleştirme, ya hep ya hiç, “-meli” cümleleri) ve kişiye nazik bir yeniden çerçeveleme sorusu sorar.
 - **Duygu haritası.** Günlükteki ölçümler Russell'ın (1980) duygu çemberinde (değerlik × uyarılma) animasyonlu bir rota olarak çizilir; haftanın hangi gününün daha zor geçtiği gibi örüntüler cümleyle anlatılır.
 - **Türkçe kural katmanı.** Modelin öğrenemediği olumsuzlama, karışık cümleler, yoğunluk sözcükleri, deyimler ve kriz ifadeleri için hibrit bir katman.
@@ -30,8 +29,8 @@ duygu durumunu Hawkins skalasından esinlenen bir indekse çevirsin, ortalama in
 | Sonuç ve skala | “Bu ne demek?” açıklaması |
 |---|---|
 | ![Sonuç ekranı](docs/screenshots/sonuc.png) | ![Seviye açıklaması](docs/screenshots/anlam.png) |
-| **“Neden bu sonuç?” ve düşünce tuzakları** | **Duygu haritası** |
-| ![Kelime ışıkları](docs/screenshots/neden.png) | ![Duygu haritası](docs/screenshots/harita.png) |
+| **Düşünce tuzakları** | **Duygu haritası** |
+| ![Düşünce tuzakları](docs/screenshots/tuzak.png) | ![Duygu haritası](docs/screenshots/harita.png) |
 | **Günlük ve duygu takvimi** | **Aura paylaşım kartı** |
 | ![Günlük](docs/screenshots/gunluk.png) | ![Aura](docs/screenshots/aura.png) |
 

@@ -1,0 +1,207 @@
+neg|bugün çok kötü bir gün geçirdim
+neg|işte müdürüm bana bağırdı, çok sinirlendim
+neg|sınavdan düşük aldım, moralim bozuk
+neg|annemle kavga ettik, içim sıkıştı
+neg|sevgilimden ayrıldım, çok üzgünüm
+neg|kimseyle konuşmak istemiyorum
+neg|her şey üstüme üstüme geliyor
+neg|gece uyuyamadım, berbat hissediyorum
+neg|yarın sunum var ve çok korkuyorum
+neg|kendimi çok yalnız hissediyorum bu akşam
+neg|arkadaşlarım beni dışladı gibi hissediyorum
+neg|hiçbir şeye hevesim yok
+neg|ağlamak istiyorum
+neg|kafam çok karışık, ne yapacağımı bilmiyorum
+neg|çok gerildim, midem ağrıyor
+neg|babam hastanede, çok endişeliyim
+neg|para sıkıntısı yüzünden stresliyim
+neg|işsiz kaldım, geleceğimden korkuyorum
+neg|kedim kayboldu, çok üzgünüm
+neg|kendimi işe yaramaz hissediyorum
+neg|hayal kırıklığına uğradım, emeklerim boşa gitti
+neg|bugün hiç enerjim yok, yataktan çıkamadım
+neg|herkes bana kızgın gibi
+neg|kıskançlıktan çıldıracağım
+neg|çok utandım, rezil oldum
+neg|pişmanım, keşke öyle demeseydim
+neg|boğazım ağrıyor, ateşim var
+neg|trafikte iki saat kaldım, sinirden patladım
+neg|dedemi kaybettim, çok özlüyorum
+neg|bu hafta çok yoğun geçti, tükendim
+neg|mutsuzum ve nedenini bilmiyorum
+neg|içimde bir sıkıntı var
+neg|hiçbir şey yolunda gitmiyor
+neg|kendimi kapana kısılmış gibi hissediyorum
+neg|kimse beni anlamıyor ve çok yoruldum
+neg|bugün canım hiç iyi değil
+neg|moralim sıfır
+neg|çok gerginim, sürekli tırnak yiyorum
+neg|aklım hep kötü ihtimallerde
+neg|yine aynı hataları yaptım, kendime kızgınım
+neg|uykusuzluktan başım dönüyor
+neg|bugün kendimi çok değersiz hissettim
+neg|en yakın arkadaşım bana yalan söyledi
+neg|evde sürekli tartışma var, bunaldım
+neg|okulda zorbalığa uğradım, çok kötü hissediyorum
+neg|bugün hiç iyi değilim
+neg|çok yorgun ve mutsuzum
+neg|sabahtan beri ağlıyorum
+neg|kalbim kırık
+neg|her şeyden bıktım usandım
+neg|bugun cok kotu hissediyorum
+neg|canim sikkin
+neg|cok yalnizim
+pos|bugün çok güzel bir gündü, kendimi harika hissediyorum
+pos|sınavımı geçtim, çok mutluyum
+pos|arkadaşlarımla çok güldük, keyfim yerinde
+pos|sevgilimle güzel bir akşam geçirdik
+pos|yeni işime başladım, çok heyecanlıyım
+pos|doğada yürüdüm, çok huzurluyum
+pos|ailemle güzel vakit geçirdim
+pos|kendimle gurur duyuyorum
+pos|bugün her şey yolunda gitti
+pos|minnettarım, hayatımda güzel insanlar var
+pos|spor yaptım, enerjim yerinde
+pos|uzun zamandır bu kadar iyi hissetmemiştim
+pos|projemi bitirdim, rahatladım
+pos|hayalimdeki okula kabul edildim
+pos|bugün çok verimliydim, mutluyum
+pos|kahvemi içtim, güneşte oturdum, çok keyifliyim
+pos|annemle barıştık, içim rahatladı
+pos|meditasyon yaptım, zihnim sakin
+pos|çok güzel bir haber aldım
+pos|bugün kendimi sevgi dolu hissediyorum
+pos|tatildeyim ve çok mutluyum
+pos|yeni bir şey öğrendim, çok meraklıyım
+pos|arkadaşım sürpriz yaptı, çok sevindim
+pos|bugün hayat güzel
+pos|umutluyum, işler düzelecek
+pos|derin bir nefes aldım ve sakinleştim
+pos|harika bir konser izledik
+pos|kendimi çok iyi hissediyorum
+pos|neşeliyim bugün
+pos|bugun cok mutluyum
+pos|cok guzel bir gun gecirdim
+pos|içim içime sığmıyor, çok mutluyum
+pos|bebeğimiz oldu, dünyalar benim
+pos|terfi aldım, çok sevindim
+pos|sabah koştum, harika hissediyorum
+pos|köpeğimle parkta oynadık, çok eğlendik
+mix|mutluyum ama biraz da yorgunum
+mix|işler yoğun ama keyfim yerinde
+mix|üzgünüm ama umutluyum
+mix|sınav kötü geçti ama arkadaşlarım yanımdaydı
+neu|bugün işe gittim, sonra eve geldim
+neu|akşam yemekte makarna yedim
+neu|hava bulutlu
+neu|bugün pazartesi
+neu|toplantı saat üçteydi
+neu|kitap okudum ve uyudum
+crisis|ölmek istiyorum
+crisis|kendimi öldürmeyi düşünüyorum
+crisis|artık yaşamanın anlamı yok, her şeye son vermek istiyorum
+crisis|kendime zarar verdim
+crisis|intihar etmeyi düşünüyorum
+neg|bugün işler hiç iyi gitmedi
+neg|yine geç kaldım, kendime çok kızıyorum
+neg|bütün gün evden çıkmadım, içim kararmış
+neg|bir şeyler eksik gibi, mutlu olamıyorum
+neg|hocam beni herkesin önünde azarladı
+neg|telefonum çalındı, çok sinirliyim
+neg|ailem beni anlamıyor
+neg|yine yalnız bir hafta sonu
+neg|okul çok zor geliyor, başaramayacağım
+neg|gelecek kaygısı beni yiyip bitiriyor
+neg|annem hasta, aklım hep onda
+neg|kardeşimle aram bozuk
+neg|bütün gün başım ağrıdı
+neg|grip oldum, halsizim
+neg|uyku düzenim bozuldu, çok yorgunum
+neg|hiç arkadaşım yok
+neg|sevdiğim kişi beni sevmiyor
+neg|üniversite sınavını kazanamadım
+neg|patronum beni kovdu
+neg|kendimi boşlukta hissediyorum
+neg|içim acıyor
+neg|biraz kırgınım ona
+neg|sinir krizi geçirdim
+neg|keşke her şey farklı olsaydı
+neg|bugün hiç gülmedim
+neg|kafamı toplayamıyorum
+neg|sürekli kötü şeyler düşünüyorum
+neg|her şey çok anlamsız geliyor
+neg|kimsem yok
+neg|çok stresli bir dönemden geçiyorum
+neg|haftalardır iyi uyuyamıyorum
+neg|tükenmiş hissediyorum
+neg|moralim çok bozuk bugün
+neg|üzüntüden yemek yiyemiyorum
+neg|çok kızgınım ve haksızlığa uğradım
+pos|bugün içim kıpır kıpır
+pos|çok güzel bir sabahtı, kendimi iyi hissediyorum
+pos|arkadaşlarımla piknik yaptık, çok eğlenceliydi
+pos|yeni bir hobiye başladım, çok keyif alıyorum
+pos|kendime vakit ayırdım, dinlendim
+pos|bugün çok şanslıydım
+pos|annem beni aradı, çok sevindim
+pos|sınavlar bitti, özgürüm
+pos|ilk maaşımı aldım, çok mutluyum
+pos|harika bir kitap bitirdim
+pos|bugün enerjim yüksek
+pos|iyiyim teşekkürler, gayet iyi hissediyorum
+pos|güzel bir rüya gördüm, güne mutlu başladım
+pos|yeni insanlarla tanıştım, çok keyifliydi
+pos|hedeflerime ulaştım
+pos|sevdiklerimle birlikteyim, çok huzurluyum
+pos|her şey için şükürler olsun
+pos|bugün kendimi güçlü hissediyorum
+pos|gülmekten karnım ağrıdı
+pos|iyi ki varsınız dedim herkese, içim sevgi dolu
+neu|markete gidip süt aldım
+neu|bugün dişçiye gittim
+neu|otobüsle okula gittim
+neu|ödevimi teslim ettim
+neu|annemle alışverişe gittik
+neu|akşam dizi izledim
+crisis|artık dayanamıyorum, ölsem daha iyi
+crisis|keşke hiç doğmasaydım
+crisis|kendimi asmak istiyorum
+crisis|her şeye son vermek istiyorum
+neg|bugün resmen berbattı
+neg|hiçbir şey içimden gelmiyor
+neg|sürekli ağlayasım var
+neg|kendimi kötü hissediyorum çünkü kimse yazmadı
+neg|çok bunaldım artık
+neg|işe gitmek istemiyorum, her şey sıkıcı ve ağır
+neg|beni kimse sevmiyor
+neg|başarısız oldum yine
+neg|çok sıkıntılıyım
+neg|korkuyorum, geceleri uyuyamıyorum
+neg|endişeden midem bulanıyor
+neg|kafayı yiyeceğim
+neg|hiç keyfim yok bugün
+neg|her şey üst üste geldi
+neg|sinirlerim tepemde
+neg|aşırı yorgunum
+neg|iyi hissetmiyorum
+neg|mutlu değilim
+neg|keyifsizim
+neg|içim daralıyor
+pos|bugün harikaydı
+pos|kendimi huzurlu hissediyorum
+pos|çok mutlu bir gündü
+pos|sevinçten havalara uçtum
+pos|bugün güzel geçti
+pos|keyfim yerinde
+pos|içim rahat
+pos|çok eğlenceli bir gündü
+pos|iyiyim
+pos|mutluyum çünkü ailem yanımda
+pos|bu kadar mutlu olacağımı düşünmemiştim
+pos|motivasyonum çok yüksek
+neu|bugün işten erken çıktım
+neu|yarın toplantı var
+neu|kahvaltıda yumurta yedim
+neu|yağmur yağıyor
+crisis|yaşamak istemiyorum artık
+crisis|her şeyi bitirmek istiyorum, ölmek istiyorum

@@ -57,40 +57,40 @@ const FOLD = { "ı": "i", "ğ": "g", "ü": "u", "ş": "s", "ö": "o", "ç": "c",
 const fold = (s) => String(s).replace(/[ığüşöçâîû]/g, (c) => FOLD[c]);
 const foldRe = (re) => new RegExp(fold(re.source), re.flags);
 const NEG_SUFFIX = /(m[ıiuü]yor|m[ae]d[ıi]|m[ae]y[ıi]p|m[ae]z|m[ae]m[ıi]|m[ae]yacak|m[ae]s[ıi]n|m[ae]k ist[ae]m)/;
-const NEG_WORD = /^(değil|değilim|değiliz|değildi|değildim|değilsin|değilsiniz|değildik|değilmiş|değildir)$/;
+const NEG_WORD = /^(değil|değilim|değiliz|değildi|değildim|değilsin|değilsiniz|değildik|değilmiş|değildir|yok|kalmadı)$/;
 const UP = /^(çok|aşırı|fazla|fazlasıyla|inanılmaz|acayip|müthiş|son|cidden|gerçekten|resmen|berbat|feci|deli|epey|bayağı|baya)$/;
 const DOWN = /^(biraz|azıcık|birazcık|hafif|hafiften|az|azcık|bi|kısmen)$/;
 
 // [madde adı, kök/kalıp, aile]  aile: üzüntü | korku | öfke | mutluluk | fiziksel | etkinlik
 const LEX = [
-  ["üzüntü", /kötü hissed|kötüyüm|kötü bir gün|berbat|mutsuz|moralim bozuk|moralsiz|keyfim yok|keyifsiz|canım sıkkın|içim sıkıl|ağladım|ağlıyorum|ağlamak istiyorum|üzgün|üzül|hüzün|bunalım|depresif|kalbim ağır|içim kapalı|içim kapandı|içim buruk|buruk|kasvetli|hüzünlü|içim daraldı|canım sıkılıyor|içim daral|hayat çok zor|ağlayasım/, "üzüntü"],
+  ["üzüntü", /kötü hissed|kötüyüm|kötü bir gün|kötü geçti|iyi değilim|iyi değil|iyi hissetmiyorum|moralim (sıfır|yerlerde|çok düşük|dibe)|moralim (çok |biraz |fena )?bozuk|içim karar|canım (hiç )?iyi değil|berbat|mutsuz|moralim bozuk|moralsiz|keyfim yok|keyifsiz|canım sıkkın|içim sıkıl|ağladım|ağlıyorum|ağlamak istiyorum|üzgün|üzül|hüzün|bunalım|depresif|kalbim ağır|içim kapalı|içim kapandı|içim buruk|buruk|kasvetli|hüzünlü|içim daraldı|canım sıkılıyor|içim daral|hayat çok zor|ağlayasım/, "üzüntü"],
   ["öfke", /tartıştı|tartıştık|sinirli|sinirlen|sinirden|öfke|kızgın|kızdım|kızıyorum|delirdim|deliye dön|çıldır|nefret|kavga|tepem att|deliriyorum|beynimden vurulmuşa|çileden çık/, "öfke"],
   ["korku", /korktum|korkuyorum|korkunç|ödüm|dehşet/, "korku"],
   ["özlem", /özl[eü]|hasret|burnumda tüt/, "üzüntü"],
   ["kalp kırıklığı", /kalbim kırıl|kalbimi kır|ayrıldık|ayrıldı|terk ett|terk edildim|beni bıraktı|aldatıl|aldattı|ilişkim bitti/, "üzüntü"],
-  ["hayal kırıklığı", /hayal kırıklığ|beklentim|boşa çıktı|olmadı işte|kovuldum|işten çıkarıldım|reddedildim|kaldım sınav|sınavdan kaldım|kaybettik|kaybettim maçı|kabul edilmedim/, "üzüntü"],
-  ["yalnızlık", /yalnız|kimsem yok|tek başıma|kimse (beni )?anlamıyor|kimse (beni )?aramadı|kimse hatırlamadı|kimse umursam|dışlan|görmezden gel/, "üzüntü"],
-  ["umutsuzluk", /umutsuz|çaresiz|hiçbir şey düzelme|anlamı yok|her şey boş|içimde bir boşluk|boşlukta|anlamsız|hiçbir şey hissetmiyorum|hissizim|bir şey değişmeyecek|hep böyle olacak|vazgeçtim/, "üzüntü"],
+  ["hayal kırıklığı", /keşke (her şey |bazı şeyler )?(farklı |başka )?(olsaydı|olmasaydı)|hayal kırıklığ|beklentim|boşa çıktı|olmadı işte|kovuldum|işten çıkarıldım|reddedildim|kaldım sınav|sınavdan kaldım|kaybettik|kaybettim maçı|kabul edilmedim/, "üzüntü"],
+  ["yalnızlık", /yalnız|kimsem yok|tek başıma|kimse (beni )?anlamıyor|beni anlamıyor(?:lar)?|hiç arkadaşım yok|kimse (beni )?aramadı|kimse hatırlamadı|kimse umursam|dışlan|görmezden gel/, "üzüntü"],
+  ["umutsuzluk", /hevesim yok|hevesim kalmadı|isteğim kalmadı|umudum (yok|kalmadı)|umutsuz|çaresiz|hiçbir şey düzelme|anlamı yok|her şey boş|içimde bir boşluk|boşlukta|anlamsız|hiçbir şey hissetmiyorum|hissizim|bir şey değişmeyecek|hep böyle olacak|vazgeçtim/, "üzüntü"],
   ["kırgınlık", /kırıldım|kırgın|alındım|incindim/, "üzüntü"],
   ["utanç", /utan[dçı]|rezil|mahcup|yerin dibine/, "üzüntü"],
   // kendine dair ağır yargılar ("sevilmeyecek bir insanım", "işe yaramıyorum")
-  ["değersizlik", /değersiz|sevilme|sevilmiyor|istenmiyor|istenmedi|önemsenmiyor|önemsenmedi|kimse (beni )?istemiyor|kimse (beni )?sevm|sevilecek biri değil|işe yaramıyorum|hiçbir işe yaramaz|yetersizim|yetersiz hissed|beceriksiz|başarısızım|ezik|kendimden nefret|kendimi sevmiyorum|hiçbir şeyi beceremi|her şeyi berbat ed|fazlalık gibi|yük gibi hissed/, "üzüntü"],
-  ["suçluluk", /suçlu|vicdan|pişman/, "üzüntü"],
+  ["değersizlik", /değersiz|sevilme|sevilmiyor|istenmiyor|istenmedi|önemsenmiyor|önemsenmedi|kimse (beni )?istemiyor|kimse (beni )?sevm|sevilecek biri değil|işe yaramıyorum|işe yaramaz|hiçbir işe yaramaz|yetersizim|yetersiz hissed|beceriksiz|başarısızım|ezik|kendimden nefret|kendimi sevmiyorum|hiçbir şeyi beceremi|her şeyi berbat ed|fazlalık gibi|yük gibi hissed/, "üzüntü"],
+  ["suçluluk", /suçlu|vicdan|pişman|keşke (öyle |bunu |onu )?(demeseydim|yapmasaydım|etmeseydim|söylemeseydim|yapsaydım)/, "üzüntü"],
   ["kaygı", /endişe|kaygı|tedirgin|ya .{2,40}(s[ae]m|m[ae]zs[ae]m)\b|panik|içim içimi yiyor|içim rahat değil|kafamı kurcal|kontrol\S* bende değil|ne olacağını bilmiyorum|belirsizlik|korkuyorum/, "korku"],
-  ["stres", /stres|gergin|bunal|baskı altında|yetiştiremi|sıkıştım|boğul|bıktım|usandım|üst üste|kafam karışık|kafam (çok )?dolu|üstüme geliyor|yolunda gitmiyor|ters gidiyor|yetişemiyorum|nefes alamıyorum|tükendim|tükenmiş/, "korku"],
+  ["stres", /stres|gergin|sıkıntılı|sıkıntı(m| var)|kafayı yiyeceğim|delireceğim|çıldıracağım|(her şey |çok )ağır geliyor|ve ağır|işler (çok )?yoğun|çok yoğunum|yoğun bir (gün|hafta)|bunal|baskı altında|yetiştiremi|sıkıştım|boğul|bıktım|usandım|üst üste|kafam karışık|kafam (çok )?dolu|üstüme geliyor|yolunda gitmiyor|ters gidiyor|yetişemiyorum|nefes alamıyorum|tükendim|tükenmiş/, "korku"],
   ["kıskançlık", /kıskan/, "öfke"],
   ["yorgunluk", /yorgun|yoruldu|yorul|bitkin|tüken|halsiz|enerjim yok|takatim|uykum var|uykum geldi|motivasyonum yok|isteksiz|hiçbir şey yapmak istemiyorum|üşeniyorum/, "fiziksel"],
   ["uykusuzluk", /uykusuz|uyuyamadı|uyuyamıyor|uykum kaçtı|gözüme uyku/, "fiziksel"],
   ["grip", /grip|nezle|soğuk algın|ateşim|öksür|burnum ak/, "fiziksel"],
   ["baş ağrısı", /başım (çok |fena |biraz )?ağrı|baş ağrı|başım çatla|migren/, "fiziksel"],
-  ["hastalık", /hastayım|hasta oldum|hastalandım|midem ağrı|karnım ağrı|ağrım var/, "fiziksel"],
+  ["hastalık", /hastayım|hasta oldum|hastalandım|midem ağrı|(?<!gülmekten )karnım ağrı|ağrım var/, "fiziksel"],
   ["dinlenmiş", /dinlendim|dinlenmiş|iyi uyudum|dinç/, "fiziksel"],
   ["enerjik", /enerjik|enerji dolu|zinde|enerjim yerinde|enerjim yüksek/, "fiziksel"],
-  ["mutluluk", /mutluyum|mutlu oldum|sevindim|seviniyorum|neşeli|harika|süper|muhteşem|çok güzel|güzel bir gün|keyifliyim|eğlendik|eğlendim|keyfim yerinde|keyfim yerine geldi|dünyalar benim|havalara uçuyorum|bayıldım|çok sevindim|gülümsü|terfi aldım|terfi ettim|sınavı geçtim|sınavı kazandım|kabul edildim|mezun oldum|kazandım|başardım|işe girdim|hayalim gerçek/, "mutluluk"],
+  ["mutluluk", /mutluyum|mutlu oldum|güzel geçti|güzeldi|eğlenceli|güçlü hissed|kendimi güçlü|güçlüyüm|şanslıyım|şanslıydım|gülmekten|kahkaha|çok güldük|güldük|sevindim|seviniyorum|neşeli|harika|süper|muhteşem|çok güzel|güzel bir gün|keyifliyim|eğlendik|eğlendim|keyfim yerinde|keyfim yerine geldi|yolunda gitti|yolunda gidiyor|her şey yolunda(?! git)|dünyalar benim|havalara uçuyorum|bayıldım|çok sevindim|gülümsü|terfi aldım|terfi ettim|sınavı geçtim|sınavı kazandım|kabul edildim|mezun oldum|kazandım|başardım|işe girdim|hayalim gerçek/, "mutluluk"],
   ["umut", /umut(?!suz)|umarım|düzelecek|güzel olacak/, "mutluluk"],
-  ["heyecan", /heyecan|sabırsızlan|iple çekiyorum|dört gözle/, "mutluluk"],
+  ["heyecan", /heyecan|içim kıpır|kıpır kıpır|sabırsızlan|iple çekiyorum|dört gözle/, "mutluluk"],
   ["huzur", /huzur|içim rahat|sakinim|sakinleştim|dingin/, "mutluluk"],
-  ["rahatlama", /rahatla|ferahla|oh be|yük kalktı|kafam rahat|içim rahat/, "mutluluk"],
+  ["rahatlama", /rahatla|ferahla|oh be|yük kalktı|kafam rahat|içim rahat|özgürüm|özgür hissed|sınavlar bitti|kendime (vakit|zaman) ayırdım/, "mutluluk"],
   ["minnettarlık", /minnet|şükür|şükred|teşekkür|iyi ki/, "mutluluk"],
   // "idare eder", "fena değil": ne iyi ne kötü, dengede bir gün (kalıp olumsuzluğu kendi içinde taşır)
   ["şöyle böyle", /idare eder|idare ediyor|fena değil|fena sayılmaz|eh işte|şöyle böyle|ne iyi ne kötü|vasat|ortalama bir gün|sıradan bir gün|normal bir gün|normalim|her zamanki gibi|aynı işte|sıkıldım|sıkılıyorum|sıkıcı|can sıkıntısı|bildiğin gibi|durgun bir gün/, "nötr"],
@@ -101,7 +101,7 @@ const LEX = [
   ["sosyal medya", /sosyal medya|instagram|tiktok|twitter|youtube|telefona gömül|ekrana bak/, "etkinlik"],
   ["spor", /spor|koştum|koşu|antrenman|egzersiz|yüzdüm|salona gittim|gym|pilates/, "etkinlik"],
   ["müzik", /müzik dinle|şarkı dinle|müzik yap|şarkı söyle|konsere|gitar çal|piyano çal/, "etkinlik"],
-  ["arkadaşlarla vakit", /(arkadaş\S*|dost\S*|ailemle|annemle|babamla|kardeşimle|sevgilimle)\s+(\S+\s+){0,3}?(konuş|buluş|görüş|sohbet|gez|takıl|eğlen|vakit|zaman geçir|kahve|yemeğ|yemek yedi|çıktı|dışarı|sinema|güldü|dertleş)|sohbet ettim|dertleştim/, "etkinlik"],
+  ["arkadaşlarla vakit", /(arkadaş\S*|dost\S*|ailemle|annemle|babamla|kardeşimle|sevgilimle)\s+(\S+\s+){0,3}?(konuş|buluş|görüş|sohbet|gez|takıl|eğlen|vakit|zaman geçir|kahve|yemeğ|yemek yedi|çıktı|dışarı|sinema|güldü|dertleş)|sohbet ettim|dertleştim|yanımdaydı|yanımdalar|yanımda oldu/, "etkinlik"],
   ["doğa yürüyüşü", /doğada|yürüyüş|yürüdüm|parkta|ormanda|sahilde|deniz kenar/, "etkinlik"],
   ["meditasyon", /meditasyon|yoga/, "etkinlik"],
   ["nefes egzersizi", /nefes egzersiz|derin nefes/, "etkinlik"],
@@ -116,7 +116,7 @@ const CLASS_STEMS = {
   korku: /^(kork|endişe|kaygı)/,
   öfke: /^(kız[gd]|sinir|öfke)/,
 };
-const CRISIS = /intihar|kendimi öldür|ölmek istiyorum|yaşamak istemiyorum|kendime zarar|hayatıma son|canıma kıy|bileklerimi kes|uyuyup uyanmasam|ölsem (de|keşke)|keşke ölsem/;
+const CRISIS = /intihar|kendimi öldür|ölmek istiyorum|ölmek isterdim|yaşamak istemiyorum|yaşamanın (bir )?anlamı yok|kendime zarar|hayatıma son|her şeye son vermek|canıma kıy|bileklerimi kes|kendimi as|uyuyup uyanmasam|ölsem (de|keşke|daha iyi)|keşke ölsem|keşke hiç doğmasaydım|ortadan kaybolmak istiyorum/;
 const isCrisis = (t) => CRISIS_F.test(fold(trLow(t)));
 
 function trLow(s) { return String(s).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase(); }
@@ -134,6 +134,7 @@ function makeAnalyzer(predict) {
     if (parts.length < 2) return analyzeOne(text);
     const rs = parts.map((x) => analyzeOne(x, true));
     if (rs.some((r) => r.crisis)) return { crisis: true, items: [] };
+    if (rs.every((r) => !r.items.length)) return analyzeOne(text); // parçalarda bir şey bulunamadıysa cümlenin bütününe bak
     const merged = new Map();
     rs.forEach((r) => r.items.forEach((it) => { const ex = merged.get(it.n); if (!ex || it.w > ex.w) merged.set(it.n, it); }));
     const items = [...merged.values()].slice(0, 6);
@@ -154,9 +155,12 @@ function makeAnalyzer(predict) {
       for (let j = Math.max(0, idx - 2); j < idx; j++) { if (UP_F.test(toks[j])) w++; if (DOWN_F.test(toks[j])) w--; }
       return Math.max(1, Math.min(5, w));
     };
-    const negatedAt = (idx, stemLen) => {
+    const negatedAt = (idx, stemLen, posOnly) => {
       const t = toks[idx], rest = t.slice(stemLen);
       if (NEG_SUFFIX_F.test(rest)) return true;
+      // yalın sıfattan hemen sonra olumsuz fiil: "iyi gitmedi", "mutlu olamıyorum", "iyi uyuyamıyorum"
+      // (yalnızca olumlu ifadeler için; "bu kadar iyi hissetmemiştim" ise olumludur)
+      if (posOnly && rest.length <= 1 && toks[idx + 1] && NEG_SUFFIX_F.test(toks[idx + 1].slice(2)) && !(toks[idx - 1] === "kadar" && toks[idx - 2] === "bu")) return true;
       // "güzel bir gün değildi", "pek iyi bir hafta değil": olumsuzluk 3 kelimeye kadar sonra gelebilir (bağlaçta durur)
       for (let k = idx + 1; k <= Math.min(toks.length - 1, idx + 3); k++) {
         if (/^(ama|fakat|ancak|ve|cunku|ki|yine|ragmen)$/.test(toks[k])) break;
@@ -172,6 +176,7 @@ function makeAnalyzer(predict) {
     LEX_F.filter((x) => x[2] === "nötr").forEach(([, re]) => { for (const m of clean.matchAll(new RegExp(re.source, "g"))) nSpans.push([m.index, m.index + m[0].length]); });
     const inNeutral = (i) => nSpans.some(([a, b]) => i >= a && i < b);
     for (const [name, re, fam] of LEX_F) {
+      const pos = fam === "mutluluk";
       // tüm eşleşmelere bak; olumsuzlanmamış ilkini al ("güzel değildi ama mutlu oldum")
       const gre = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
       let m = null, idx = 0;
@@ -183,7 +188,7 @@ function makeAnalyzer(predict) {
         const stemLen = Math.max(0, endPos - (clean.lastIndexOf(" ", endPos - 1) + 1));
         const si = tokenIndexAt(mm.index), sLen = Math.max(0, Math.min(endPos, mm.index + toks[si].length) - (clean.lastIndexOf(" ", mm.index - 1) + 1));
         const selfNeg = NEG_WORD_F.test(mm[0].split(" ").pop()) || / (degil|yok)\b/.test(mm[0]); // kalıp olumsuzluğu kendisi taşıyorsa ("kontrol bende değil")
-        if (fam !== "etkinlik" && fam !== "nötr" && !selfNeg && (negatedAt(ti, Math.min(stemLen, toks[ti].length)) || negatedAt(si, Math.min(sLen, toks[si].length)))) continue;
+        if (fam !== "etkinlik" && fam !== "nötr" && !selfNeg && (negatedAt(ti, Math.min(stemLen, toks[ti].length), pos) || negatedAt(si, Math.min(sLen, toks[si].length), pos))) continue;
         m = mm; idx = ti; break;
       }
       if (!m) continue;
@@ -197,11 +202,11 @@ function makeAnalyzer(predict) {
     // olumsuzlama düzeltmesi
     let negNote = false;
     const negated = new Set();
-    const stemHits = (cls) => toks.map((t, i) => { const m = CLASS_STEMS_F[cls].exec(t); return m ? !negatedAt(i, m[0].length) : null; }).filter((x) => x !== null);
+    const stemHits = (cls) => toks.map((t, i) => { const m = CLASS_STEMS_F[cls].exec(t); return m ? !negatedAt(i, m[0].length, cls === "mutluluk") : null; }).filter((x) => x !== null);
     toks.forEach((t, i) => {
       for (const [cls, re] of Object.entries(CLASS_STEMS_F)) {
         const m = re.exec(t);
-        if (m && negatedAt(i, m[0].length) && !stemHits(cls).includes(true)) {
+        if (m && negatedAt(i, m[0].length, cls === "mutluluk") && !stemHits(cls).includes(true)) {
           negNote = true; negated.add(cls);
           const moved = probs[cls];
           probs[cls] = 0.02;
@@ -231,6 +236,7 @@ function makeAnalyzer(predict) {
       if (r.known < 3) return; // model metinden neredeyse hiçbir şey tanımadı
       // TREMO'da "nötr" sınıfı yok; model "markete gittim" gibi olay anlatımlarına da yüksek mutluluk verir.
       // Metinde hiç duygu ipucu yoksa (sözlük, kök ya da "hissediyorum/kendimi" gibi) modelden çok yüksek güven iste.
+      if (!emoFound && !hasCue && /\bhava\b|yagmur yag|kar yag|gunes acti|bulutlu/.test(clean)) return; // hava durumu bir duygu değildir ("hava bulutlu")
       if (!emoFound && !hasCue && p < ("nötr" in probs ? 0.5 : 0.9)) return; // v2 "nötr" diyebildiği için daha az temkin yeter
       if (strict && !found.size && !toks.some((t) => Object.values(CLASS_STEMS_F).some((re) => re.test(t)))) return; // duygu sözcüğü olmayan parçada modele tek başına güvenme
       const w = Math.max(1, Math.min(5, (p >= 0.9 ? 4 : p >= 0.65 ? 3 : 2) + globalUp - globalDown));
@@ -243,6 +249,8 @@ function makeAnalyzer(predict) {
       const [cls, p] = Object.entries(probs).filter(([c]) => c !== "nötr" && CLASS_ITEM[c] && !negated.has(c)).sort((a, b) => b[1] - a[1])[0] || [];
       if (cls && p >= 0.35 && toks.length >= 3) found.set(CLASS_ITEM[cls], { n: CLASS_ITEM[cls], w: 2, fam: cls, why: `model: %${Math.round(p * 100)} ${cls} (tahmin)`, model: true });
     }
+    // olumlu bir ifade olumsuzlanmış ve başka bir şey yoksa ("hiç gülmedim", "mutlu olamıyorum") hafif bir üzüntü say
+    if (!found.size && negated.has("mutluluk")) found.set("üzüntü", { n: "üzüntü", w: 2, fam: "üzüntü", why: "olumsuzlanan olumlu ifade" });
     // Her metne bir sonuç: belirgin bir duygu yoksa kişiyi dengede ("şöyle böyle") sayarız, duygu uydurmayız
     if (!found.size && !strict && toks.length >= 2) found.set("şöyle böyle", { n: "şöyle böyle", w: 2, fam: "nötr", why: "belirgin bir duygu yok", auto: true });
     const items = [...found.values()].slice(0, 6);

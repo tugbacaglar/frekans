@@ -123,6 +123,11 @@ function trLow(s) { return String(s).replace(/I/g, "ı").replace(/İ/g, "i").toL
 // kural katmanı katlanmış metinle çalışır; model ise özgün metni görür
 const NEG_SUFFIX_F = foldRe(NEG_SUFFIX), NEG_WORD_F = foldRe(NEG_WORD), UP_F = foldRe(UP), DOWN_F = foldRe(DOWN), CRISIS_F = foldRe(CRISIS);
 const LEX_F = LEX.map(([n, re, fam]) => [n, foldRe(re), fam]);
+// Arama için: bir ifadenin sözlükte hangi duygulara karşılık geldiği ("canım sıkkın" → üzüntü). Olumsuzluk dikkate alınmaz.
+function lexNames(t) {
+  const c = " " + fold(trLow(t).replace(/[^a-zçğıöşüâîû0-9\s]/g, " ").replace(/\s+/g, " ").trim());
+  return [...new Set(LEX_F.filter(([, re]) => new RegExp("(^|\\s)(" + re.source + ")").test(c)).map(([n]) => n))];
+}
 const CLASS_STEMS_F = Object.fromEntries(Object.entries(CLASS_STEMS).map(([k, re]) => [k, foldRe(re)]));
 
 function makeAnalyzer(predict) {
@@ -386,5 +391,5 @@ function measureText(analyze, text) {
   return { crisis: false, items: picked.map((x) => x.n), mid: sc ? sc.mid : null, level: sc ? lvOf(sc.mid) : null };
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { DEF, LV, AVG, score, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, isCrisis, fold, measureText, detectTraps, VA, vaOf, VA_ZONE };
+  module.exports = { DEF, LV, AVG, score, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, isCrisis, fold, measureText, detectTraps, VA, vaOf, VA_ZONE, lexNames };
 }

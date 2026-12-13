@@ -51,7 +51,8 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-goto]");if
 {const s=$("spec");[0,200,400,600,800].forEach(v=>{const t=document.createElement("span");t.className="tick";t.style.left=pct(v)+"%";t.textContent=v;if(v===0)t.style.transform="none";if(v===800)t.style.transform="translateX(-100%)";s.appendChild(t)});$("avg").style.left=pct(AVG)+"%"}
 
 function render(){
- $("cats").innerHTML=$("cats2").innerHTML=data.map((g,gi)=>`<div class="cat"><h4>${esc(g.c)}</h4><div class="chips">${g.items.map((i,ii)=>`<button class="chip${picked.has(i.n)?" on":""}" data-g="${gi}" data-i="${ii}">${delMode?"✕ ":""}${esc(i.n)} <b>${i.a}–${i.b}</b></button>`).join("")}</div></div>`).join("");
+ $("cats").innerHTML=data.map((g,gi)=>`<div class="cat"><h4>${esc(g.c)}</h4><div class="chips">${g.items.map((i,ii)=>`<button class="chip${picked.has(i.n)?" on":""}" data-g="${gi}" data-i="${ii}">${delMode?"✕ ":""}${esc(i.n)} <b>${i.a}–${i.b}</b></button>`).join("")}</div></div>`).join("");
+ if(typeof pkDraw==="function")pkDraw(); // duygu seçici (arama + renkli bölgeler): js/ui/picker.js
  document.querySelectorAll("#pquick .qchip").forEach(q=>q.setAttribute("aria-pressed",picked.has(q.dataset.n)));
  $("ac").innerHTML=data.map((g,gi)=>`<option value="${gi}">${esc(g.c)}</option>`).join("");
  const it=[...picked.values()];

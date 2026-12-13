@@ -505,3 +505,18 @@ def test_kapatip_acinca_son_kayit_gorunur(site):
     expect(p.locator("#lastLog")).to_contain_text("Son kaydın")
     p.click("#lastLog")
     p.wait_for_url("**/gunluk")
+
+
+def test_aura_karti_duyguya_gore_secilir(site):
+    p = site.open("/aura")
+    pick = lambda v, ns: p.evaluate("([v,ns])=>arcOf(v, ns.map(n=>({n,w:1}))).name", [v, ns])
+    assert pick(80, ["kalp kırıklığı"]) == "Kintsugi"
+    assert pick(80, ["öfke", "stres"]) == "Anka"
+    assert pick(150, ["kaygı"]) == "Ariadne'nin İpi"
+    assert pick(150, ["yalnızlık"]) == "Demirkazık"
+    assert pick(250, []) == "Simurg"
+    assert pick(250, ["kabul", "merak"]) == "Ouroboros"
+    assert pick(400, ["sevgi"]) == "Hayat Ağacı"
+    assert pick(400, ["enerjik", "heyecan"]) == "Prometheus'un Ateşi"
+    assert pick(600, ["huzur"]) == "Nilüfer"
+    assert pick(600, ["mutluluk", "arkadaşlarla vakit"]) == "Bifröst"

@@ -1,25 +1,46 @@
-/* Aura kartları: frekans aralığına göre beş kadim sembol.
+/* Aura kartları: on kadim sembol. Frekans aralığı iki kartı belirler, baskın duygu hangisinin çıkacağını seçer.
    Her kart 540×960 koordinatlarında çizilir (indirmede 1080×1920'ye ölçeklenir).
    Aynı ölçüm hep aynı kartı üretir (tohum: ölçüm zamanı + duygular); her ölçümde ayrıntılar değişir.
    Semboller geleneksel ve mitolojik motiflerden esinlenen özgün çizimlerdir. */
 const ARCANA = [
-  { max: 125, no: "I", name: "Kintsugi",
+  { r: 0, no: "I", name: "Kintsugi", scene: "sceneKintsugi", keys: /üzüntü|umutsuz|kalp kırık|kırgın|yas|ağla|keder|hayal kırık/,
     motto: "Kırılan yerin, en çok parlayan yerin olacak.",
     about: "Japon kintsugi sanatında kırık çanak altınla onarılır; yara saklanmaz, onurlandırılır." },
-  { max: 200, no: "II", name: "Ariadne'nin İpi",
+  { r: 0, no: "II", name: "Anka", scene: "scenePhoenix", keys: /öfke|sinir|kız|stres|kıskanç|nefret|panik|korku|kork/,
+    motto: "Yanıp kül olduğunu sandığın yerden yeniden doğacaksın.",
+    about: "Doğu efsanelerinde Anka, ömrünün sonunda alevler içinde yanar ve kendi küllerinden yeniden doğar." },
+  { r: 1, no: "III", name: "Ariadne'nin İpi", scene: "sceneAriadne", keys: /kaygı|endişe|stres|korku|karmaşa|kafam karış|utanç|suçlu/,
     motto: "Labirent ne kadar karışık olsa da çıkışa giden ip senin elinde.",
     about: "Girit mitinde Ariadne'nin verdiği kırmızı ip, Theseus'u labirentten çıkarır." },
-  { max: 310, no: "III", name: "Simurg",
+  { r: 1, no: "IV", name: "Demirkazık", scene: "scenePolaris", keys: /yalnız|özle|hasret|yorgun|uyku|bitkin|tüken|hayal kırık/,
+    motto: "Yolunu kaybettiğinde, yerinden hiç oynamayan yıldıza bak.",
+    about: "Türk boyları Kutup Yıldızı'na Demirkazık derdi; gök onun çevresinde döner, yolcular yönünü onunla bulurdu." },
+  { r: 2, no: "V", name: "Simurg", scene: "sceneSimurg", keys: /umut|cesaret|özle|arkadaş|aile|yol/,
     motto: "Aradığın şey, yolun sonunda kendinsin.",
     about: "Attar'ın Mantıku't-Tayr'ında otuz kuş Kaf Dağı'nda Simurg'u arar ve kendilerini bulur." },
-  { max: 500, no: "IV", name: "Hayat Ağacı",
+  { r: 2, no: "VI", name: "Ouroboros", scene: "sceneOuroboros", keys: /kabul|rahatla|dinlen|merak|sakin|denge|yorgun|değişim/,
+    motto: "Her bitiş, yeni bir başlangıcın içinde saklı.",
+    about: "Antik Mısır ve Yunan'da kendi kuyruğunu ısıran yılan, sonsuz döngüyü ve yenilenmeyi simgeler." },
+  { r: 3, no: "VII", name: "Hayat Ağacı", scene: "sceneTree", keys: /sevgi|arkadaş|aile|kabul|huzur|doğa|minnet|şükür/,
     motto: "Köklerin derinde, dalların gökte; dengedesin.",
     about: "Türk mitolojisindeki Bayterek; yeraltını, yeryüzünü ve göğü birbirine bağlar." },
-  { max: 1e9, no: "V", name: "Nilüfer",
+  { r: 3, no: "VIII", name: "Prometheus'un Ateşi", scene: "scenePrometheus", keys: /enerji|heyecan|cesaret|merak|spor|koş|motivasyon|ilham|azim/,
+    motto: "İçindeki ateş bugün başkalarının yolunu da aydınlatıyor.",
+    about: "Yunan mitinde Prometheus, tanrılardan aldığı ateşi insanlara getirir; bilginin ve cesaretin simgesidir." },
+  { r: 4, no: "IX", name: "Nilüfer", scene: "sceneLotus", keys: /huzur|meditasyon|rahatla|minnet|şükür|sakin|nefes|kabul/,
     motto: "En saf çiçek, en karanlık sudan açar.",
     about: "Doğu geleneklerinde nilüfer, çamurdan doğup ışığa açılan ruhun simgesidir." },
+  { r: 4, no: "X", name: "Bifröst", scene: "sceneBifrost", keys: /mutlu|neşe|sevin|heyecan|sevgi|aşk|arkadaş|eğlen|coşku/,
+    motto: "Bugün iki dünya arasında bir köprüsün; ışık senden geçiyor.",
+    about: "İskandinav mitinde Bifröst, insanların dünyasını göğe bağlayan gökkuşağı köprüsüdür." },
 ];
-const arcOf = (v) => ARCANA.find((a) => v < a.max);
+const ARC_MAX = [125, 200, 310, 500, 1e9];
+/* Frekans aralığı iki kartı belirler; hangisinin çıkacağına yazılan duyguların ağırlığı karar verir. */
+function arcOf(v, items = []) {
+  const r = ARC_MAX.findIndex((x) => v < x), pair = ARCANA.filter((a) => a.r === r);
+  const score = (a) => items.reduce((s, it) => s + (a.keys.test(String(it.n).toLocaleLowerCase("tr")) ? (it.w || 1) : 0), 0);
+  return score(pair[1]) > score(pair[0]) ? pair[1] : pair[0];
+}
 const SERIF = '"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif';
 const SANS = "-apple-system, SF Pro Text, Inter, system-ui, sans-serif";
 
@@ -200,22 +221,187 @@ function sceneLotus(c, t, R) {
   for (let i = 0; i < 14; i++) { const ph = (t * 0.05 + i / 14) % 1, x = 110 + ((i * 89) % 320) + Math.sin(t * 0.7 + i) * 14, y = 520 - ph * 470, a = Math.sin(ph * Math.PI); const g = c.createRadialGradient(x, y, 0, x, y, 9); g.addColorStop(0, `rgba(255,226,160,${a})`); g.addColorStop(1, "rgba(255,226,160,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, 9, 0, Math.PI * 2); c.fill(); }
 }
 
-const SCENES = [sceneKintsugi, sceneAriadne, sceneSimurg, sceneTree, sceneLotus];
+
+/* I-b · Anka: küllerinden doğan ateş kuşu, yükselen kıvılcımlar */
+function scenePhoenix(c, t, R) {
+  c.fillStyle = grad(c, 0, 960, [[0, "#0d0507"], [0.45, "#2a0a0c"], [0.7, "#4a1208"], [1, "#0b0405"]]); c.fillRect(0, 0, 540, 960);
+  const halo = c.createRadialGradient(270, 400, 10, 270, 400, 330); halo.addColorStop(0, "rgba(255,140,60,.30)"); halo.addColorStop(0.5, "rgba(255,90,40,.10)"); halo.addColorStop(1, "rgba(255,90,40,0)"); c.fillStyle = halo; c.fillRect(0, 0, 540, 960);
+  // kül tepesi
+  const ash = c.createRadialGradient(270, 640, 6, 270, 640, 190); ash.addColorStop(0, "rgba(255,170,80,.55)"); ash.addColorStop(0.4, "rgba(150,50,20,.35)"); ash.addColorStop(1, "rgba(40,10,8,0)"); c.fillStyle = ash; c.beginPath(); c.ellipse(270, 640, 200, 40, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#1a0b09"; c.beginPath(); c.moveTo(90, 668); c.quadraticCurveTo(270, 600, 450, 668); c.closePath(); c.fill();
+  for (let i = 0; i < 40; i++) { const x = 130 + R() * 280, y = 640 + R() * 22, a = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i)); c.fillStyle = `rgba(255,${120 + (i % 5) * 20},60,${a * 0.8})`; c.fillRect(x, y, 2, 2); }
+  const flap = Math.sin(t * 1.6) * 0.09, cx = 270, cy = 390;
+  const feather = (x, y, ang, len, wid, c1, c2) => {
+    c.save(); c.translate(x, y); c.rotate(ang);
+    const g = c.createLinearGradient(0, 0, len, 0); g.addColorStop(0, c1); g.addColorStop(1, c2); c.fillStyle = g;
+    c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(len * 0.3, -wid, len * 0.75, -wid * 0.8, len, 0); c.bezierCurveTo(len * 0.75, wid * 0.35, len * 0.3, wid * 0.5, 0, 0); c.fill(); c.restore();
+  };
+  c.shadowColor = "rgba(255,150,60,.9)"; c.shadowBlur = 22;
+  // kuyruk: aşağı süzülen alev tüyleri
+  for (let i = 0; i < 7; i++) {
+    const k = i - 3, sw = Math.sin(t * 1.1 + i) * 6;
+    c.strokeStyle = i % 2 ? "rgba(255,196,90,.85)" : "rgba(255,110,50,.8)"; c.lineWidth = 3.2 - Math.abs(k) * 0.4; c.lineCap = "round";
+    c.beginPath(); c.moveTo(cx, cy + 70); c.bezierCurveTo(cx + k * 18, cy + 150, cx + k * 44 + sw, cy + 190, cx + k * 30 + sw, cy + 250 - Math.abs(k) * 10); c.stroke();
+    c.fillStyle = "rgba(255,226,150,.9)"; c.beginPath(); c.arc(cx + k * 30 + sw, cy + 250 - Math.abs(k) * 10, 3, 0, Math.PI * 2); c.fill();
+  }
+  // kanatlar: iki katmanlı alev tüyleri
+  [-1, 1].forEach((s) => {
+    for (let i = 0; i < 13; i++) {
+      const f = i / 12, ang = -Math.PI / 2 - s * (0.55 + f * 1.45) - s * flap * (1 - f * 0.5), len = 120 + Math.sin(f * Math.PI * 0.8) * 110 - f * 40;
+      feather(cx + s * 16, cy + 6, ang, len, 14 + f * 4, "#ff5a28", i % 3 ? "#ffd27a" : "#fff0c4");
+    }
+    for (let i = 0; i < 9; i++) { const f = i / 8, ang = -Math.PI / 2 - s * (0.7 + f * 1.2) - s * flap; feather(cx + s * 12, cy + 14, ang, 90 + Math.sin(f * Math.PI) * 30, 11, "#c22a1a", "#ff8a3c"); }
+  });
+  // gövde ve baş
+  c.fillStyle = grad(c, cy - 70, cy + 80, [[0, "#fff0c4"], [0.4, "#ffb04a"], [1, "#d8361c"]]);
+  c.beginPath(); c.moveTo(cx, cy - 46); c.bezierCurveTo(cx + 26, cy - 10, cx + 22, cy + 50, cx, cy + 80); c.bezierCurveTo(cx - 22, cy + 50, cx - 26, cy - 10, cx, cy - 46); c.fill();
+  c.beginPath(); c.arc(cx, cy - 58, 13, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#ffe7a6"; c.beginPath(); c.moveTo(cx - 4, cy - 56); c.lineTo(cx, cy - 44); c.lineTo(cx + 4, cy - 56); c.fill();
+  for (let i = -2; i <= 2; i++) { c.strokeStyle = "#ffd27a"; c.lineWidth = 2; c.beginPath(); c.moveTo(cx + i * 3, cy - 68); c.quadraticCurveTo(cx + i * 9, cy - 92, cx + i * 14 + Math.sin(t * 2 + i) * 2, cy - 100 + Math.abs(i) * 6); c.stroke(); }
+  c.shadowBlur = 0;
+  // yükselen kıvılcımlar
+  for (let i = 0; i < 46; i++) { const ph = (t * 0.09 + i / 46) % 1, x = 120 + ((i * 67) % 300) + Math.sin(t * 1.3 + i) * 16, y = 660 - ph * 620, a = Math.sin(ph * Math.PI) * 0.9; c.fillStyle = `rgba(255,${150 + (i % 4) * 25},80,${a})`; c.beginPath(); c.arc(x, y, i % 5 ? 1.5 : 2.6, 0, Math.PI * 2); c.fill(); }
+}
+
+/* II-b · Demirkazık: gök onun çevresinde döner; bozkırda ışığı yanan bir otağ */
+function scenePolaris(c, t, R) {
+  const GY = 590, px = 270, py = 250;
+  c.fillStyle = grad(c, 0, GY, [[0, "#04061a"], [0.6, "#0c1640"], [1, "#24306a"]]); c.fillRect(0, 0, 540, GY);
+  // yıldız izleri
+  c.lineCap = "round";
+  for (let i = 0; i < 110; i++) {
+    const r = 18 + R() * 520, a0 = R() * Math.PI * 2 + t * 0.03, span = 0.35 + R() * 0.5, b = 0.12 + R() * 0.4;
+    c.strokeStyle = R() < 0.15 ? `rgba(255,214,170,${b})` : `rgba(190,210,255,${b})`; c.lineWidth = R() < 0.1 ? 1.8 : 1;
+    c.beginPath(); c.arc(px, py, r, a0, a0 + span); c.stroke();
+  }
+  // Demirkazık
+  const tw = 0.85 + 0.15 * Math.sin(t * 2.2);
+  const g = c.createRadialGradient(px, py, 0, px, py, 60); g.addColorStop(0, `rgba(255,255,255,${tw})`); g.addColorStop(0.15, "rgba(200,220,255,.6)"); g.addColorStop(1, "rgba(200,220,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(px, py, 60, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = `rgba(235,242,255,${0.7 * tw})`; c.lineWidth = 1.4; [[0, 46], [Math.PI / 2, 46], [Math.PI / 4, 18], [-Math.PI / 4, 18]].forEach(([a, l]) => { c.beginPath(); c.moveTo(px - Math.cos(a) * l, py - Math.sin(a) * l); c.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); c.stroke(); });
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(px, py, 3.4, 0, Math.PI * 2); c.fill();
+  // ufuk ışığı ve bozkır tepeleri
+  const hz = c.createLinearGradient(0, GY - 90, 0, GY); hz.addColorStop(0, "rgba(120,140,220,0)"); hz.addColorStop(1, "rgba(150,160,230,.35)"); c.fillStyle = hz; c.fillRect(0, GY - 90, 540, 90);
+  c.fillStyle = "#0a0d22"; c.beginPath(); c.moveTo(0, GY - 30); c.bezierCurveTo(120, GY - 80, 200, GY - 20, 300, GY - 46); c.bezierCurveTo(390, GY - 70, 460, GY - 30, 540, GY - 56); c.lineTo(540, 960); c.lineTo(0, 960); c.fill();
+  c.fillStyle = grad(c, GY - 10, 960, [[0, "#0d1028"], [1, "#05060f"]]); c.beginPath(); c.moveTo(0, GY + 10); c.quadraticCurveTo(270, GY - 30, 540, GY + 14); c.lineTo(540, 960); c.lineTo(0, 960); c.fill();
+  // otağ (yurt)
+  const yx = 270, yy = GY + 2;
+  c.fillStyle = "#171a33"; c.beginPath(); c.moveTo(yx - 62, yy); c.lineTo(yx - 62, yy - 34); c.quadraticCurveTo(yx - 40, yy - 70, yx, yy - 80); c.quadraticCurveTo(yx + 40, yy - 70, yx + 62, yy - 34); c.lineTo(yx + 62, yy); c.closePath(); c.fill();
+  c.strokeStyle = "rgba(255,210,150,.18)"; c.lineWidth = 1; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(yx, yy - 80); c.quadraticCurveTo(yx + i * 18, yy - 56, yx + i * 26, yy - 34); c.stroke(); }
+  const fl = 0.85 + 0.15 * Math.sin(t * 5) * Math.sin(t * 3.1);
+  const dg = c.createRadialGradient(yx, yy - 14, 2, yx, yy - 14, 90); dg.addColorStop(0, `rgba(255,190,110,${0.55 * fl})`); dg.addColorStop(1, "rgba(255,190,110,0)"); c.fillStyle = dg; c.beginPath(); c.arc(yx, yy - 14, 90, 0, Math.PI * 2); c.fill();
+  c.fillStyle = `rgba(255,${196 + 20 * fl},130,1)`; c.beginPath(); c.moveTo(yx - 13, yy); c.lineTo(yx - 13, yy - 24); c.quadraticCurveTo(yx, yy - 34, yx + 13, yy - 24); c.lineTo(yx + 13, yy); c.fill();
+  c.fillStyle = "rgba(255,200,130,.22)"; c.beginPath(); c.moveTo(yx - 13, yy); c.lineTo(yx + 13, yy); c.lineTo(yx + 40, yy + 60); c.lineTo(yx - 40, yy + 60); c.fill();
+  // tütün duman
+  for (let i = 0; i < 8; i++) { const ph = (t * 0.08 + i / 8) % 1, x = yx + Math.sin(ph * 6 + i) * (6 + ph * 22), y = yy - 84 - ph * 120; c.fillStyle = `rgba(200,210,240,${0.14 * (1 - ph)})`; c.beginPath(); c.arc(x, y, 6 + ph * 14, 0, Math.PI * 2); c.fill(); }
+}
+
+/* III-b · Ouroboros: kendi kuyruğunu ısıran yılan, ortada ay evreleri */
+function sceneOuroboros(c, t, R) {
+  c.fillStyle = grad(c, 0, 960, [[0, "#05141a"], [0.5, "#0b2a33"], [1, "#04100f"]]); c.fillRect(0, 0, 540, 960);
+  stars(c, t, 70, 13, 960, 0.4);
+  const cx = 270, cy = 410, Rr = 158, rot = t * 0.12;
+  const halo = c.createRadialGradient(cx, cy, 60, cx, cy, 260); halo.addColorStop(0, "rgba(120,230,200,.0)"); halo.addColorStop(0.6, "rgba(120,230,200,.10)"); halo.addColorStop(1, "rgba(120,230,200,0)"); c.fillStyle = halo; c.beginPath(); c.arc(cx, cy, 260, 0, Math.PI * 2); c.fill();
+  // ince altın daire ve rün işaretleri
+  c.strokeStyle = "rgba(232,200,120,.35)"; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, Rr + 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.arc(cx, cy, Rr - 40, 0, Math.PI * 2); c.stroke();
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 - rot * 0.5; c.beginPath(); c.moveTo(cx + Math.cos(a) * (Rr + 32), cy + Math.sin(a) * (Rr + 32)); c.lineTo(cx + Math.cos(a) * (Rr + (i % 2 ? 38 : 44)), cy + Math.sin(a) * (Rr + (i % 2 ? 38 : 44))); c.stroke(); }
+  // gövde: kuyruktan başa doğru kalınlaşan pullar
+  const head = -Math.PI / 2 + rot, N = 240;
+  c.shadowColor = "rgba(140,240,190,.5)"; c.shadowBlur = 10;
+  for (let i = 0; i < N; i++) {
+    const f = i / N, a = head + 0.22 + f * (Math.PI * 2 - 0.16), w = 36 - f * 26, x = cx + Math.cos(a) * Rr, y = cy + Math.sin(a) * Rr;
+    const gg = c.createRadialGradient(x - w * 0.3, y - w * 0.3, 1, x, y, w); gg.addColorStop(0, i % 6 < 3 ? "#d9f7c8" : "#f3d98a"); gg.addColorStop(0.5, i % 6 < 3 ? "#3fae86" : "#b8903a"); gg.addColorStop(1, "#0e3b33"); c.fillStyle = gg;
+    c.beginPath(); c.arc(x, y, w * 0.62, 0, Math.PI * 2); c.fill();
+  }
+  c.shadowBlur = 0;
+  // baş: kuyruğu ısıran
+  const hx = cx + Math.cos(head + 0.1) * Rr, hy = cy + Math.sin(head + 0.1) * Rr;
+  c.save(); c.translate(hx, hy); c.rotate(head + 0.1 - Math.PI / 2 + Math.PI);
+  c.fillStyle = grad(c, -30, 30, [[0, "#cfeeb8"], [0.5, "#3fae86"], [1, "#0e3b33"]]);
+  c.beginPath(); c.ellipse(0, 0, 27, 40, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#06201b"; c.beginPath(); c.moveTo(-18, 30); c.lineTo(0, 52); c.lineTo(18, 30); c.closePath(); c.fill();
+  c.fillStyle = "#ffe07a"; c.shadowColor = "#ffe07a"; c.shadowBlur = 10; [-11, 11].forEach((ex) => { c.beginPath(); c.ellipse(ex, 4, 4.6, 6.5, 0, 0, Math.PI * 2); c.fill(); }); c.shadowBlur = 0;
+  c.restore();
+  // ortada ay evreleri
+  const ph = [[-80, 0.25], [-40, 0.55], [0, 1], [40, 0.55], [80, 0.25]];
+  ph.forEach(([dx, k], i) => {
+    const x = cx + dx, y = cy, r = i === 2 ? 26 : 13;
+    const mg = c.createRadialGradient(x, y, 0, x, y, r * 2.2); mg.addColorStop(0, `rgba(240,250,230,${i === 2 ? 0.35 : 0.15})`); mg.addColorStop(1, "rgba(240,250,230,0)"); c.fillStyle = mg; c.beginPath(); c.arc(x, y, r * 2.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#eef6e2"; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    if (i !== 2) { c.fillStyle = "#0b2a33"; c.beginPath(); c.arc(x + (dx < 0 ? 1 : -1) * r * 2 * k, y, r, 0, Math.PI * 2); c.fill(); }
+  });
+}
+
+/* IV-b · Prometheus'un Ateşi: dağın tepesindeki meşaleden vadiye inen kıvılcımlar */
+function scenePrometheus(c, t, R) {
+  c.fillStyle = grad(c, 0, 960, [[0, "#1a0f3a"], [0.35, "#6b2c5e"], [0.55, "#e0704a"], [0.62, "#f6b064"], [0.63, "#2a1530"], [1, "#0d0714"]]); c.fillRect(0, 0, 540, 960);
+  stars(c, t, 40, 21, 260, 0.6);
+  // uzak dağlar
+  c.fillStyle = "#4a2142"; c.beginPath(); c.moveTo(0, 560); c.lineTo(90, 500); c.lineTo(160, 540); c.lineTo(250, 470); c.lineTo(340, 530); c.lineTo(440, 480); c.lineTo(540, 540); c.lineTo(540, 620); c.lineTo(0, 620); c.fill();
+  // ana dağ
+  c.fillStyle = grad(c, 300, 700, [[0, "#2e1430"], [1, "#140a18"]]); c.beginPath(); c.moveTo(40, 700); c.lineTo(200, 420); c.lineTo(250, 352); c.lineTo(290, 352); c.lineTo(350, 440); c.lineTo(520, 700); c.closePath(); c.fill();
+  c.strokeStyle = "rgba(255,170,110,.25)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(250, 352); c.lineTo(200, 420); c.lineTo(40, 700); c.stroke();
+  // vadide köy ışıkları
+  c.fillStyle = "#0e0812"; c.fillRect(0, 640, 540, 320);
+  for (let i = 0; i < 16; i++) { const x = 30 + i * 32 + (R() - 0.5) * 10, h = 16 + R() * 18, w = 20 + R() * 10, y = 672 + (i % 3) * 8; c.fillStyle = "#1c1020"; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h); c.lineTo(x + w / 2, y - h - 10); c.lineTo(x + w, y - h); c.lineTo(x + w, y); c.fill(); const lit = 0.6 + 0.4 * Math.sin(t * 1.5 + i * 2); c.fillStyle = `rgba(255,200,110,${lit})`; c.fillRect(x + w / 2 - 3, y - h + 6, 6, 7); }
+  // meşale
+  const fx = 270, fy = 330;
+  c.strokeStyle = "#3a2216"; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(fx, fy + 30); c.lineTo(fx, fy - 6); c.stroke();
+  const big = c.createRadialGradient(fx, fy - 30, 4, fx, fy - 30, 160); big.addColorStop(0, "rgba(255,210,120,.55)"); big.addColorStop(1, "rgba(255,120,60,0)"); c.fillStyle = big; c.beginPath(); c.arc(fx, fy - 30, 160, 0, Math.PI * 2); c.fill();
+  const flame = (s, col, k) => { const w1 = Math.sin(t * 6 + k) * 4, w2 = Math.sin(t * 4.3 + k) * 6; c.fillStyle = col; c.beginPath(); c.moveTo(fx - 16 * s, fy - 6); c.bezierCurveTo(fx - 26 * s, fy - 40 * s, fx - 4 + w1, fy - 60 * s, fx + w2, fy - 96 * s); c.bezierCurveTo(fx + 8 + w1, fy - 58 * s, fx + 26 * s, fy - 40 * s, fx + 16 * s, fy - 6); c.closePath(); c.fill(); };
+  c.shadowColor = "rgba(255,160,60,.9)"; c.shadowBlur = 30; flame(1.6, "#ff5a28", 0); flame(1.2, "#ffa63c", 1); flame(0.75, "#fff0b0", 2); c.shadowBlur = 0;
+  // vadiye akan kıvılcım yolu
+  for (let i = 0; i < 60; i++) {
+    const ph = (t * 0.06 + i / 60) % 1, side = i % 2 ? 1 : -1, tx = 60 + ((i * 97) % 420);
+    const x = fx + (tx - fx) * ph + Math.sin(ph * 8 + i) * 10 * side, y = fy - 40 + (ph * ph) * 360 - Math.sin(ph * Math.PI) * 90, a = Math.sin(ph * Math.PI) * 0.95;
+    c.fillStyle = `rgba(255,${180 + (i % 3) * 25},90,${a})`; c.beginPath(); c.arc(x, y, i % 6 ? 1.6 : 2.8, 0, Math.PI * 2); c.fill();
+  }
+}
+
+/* V-b · Bifröst: denizin üstünde iki dünyayı bağlayan gökkuşağı köprüsü, kuzey ışıkları */
+function sceneBifrost(c, t, R) {
+  const SY = 600;
+  c.fillStyle = grad(c, 0, SY, [[0, "#06092a"], [0.55, "#1d2a6a"], [1, "#5a7bc0"]]); c.fillRect(0, 0, 540, SY);
+  stars(c, t, 80, 31, 420, 0.7);
+  // kuzey ışıkları perdeleri
+  for (let k = 0; k < 3; k++) {
+    for (let x = 0; x < 540; x += 3) {
+      const y0 = 140 + k * 40 + Math.sin(x * 0.012 + t * 0.4 + k * 2) * 40 + Math.sin(x * 0.031 + k) * 14, h = 120 + Math.sin(x * 0.02 + t * 0.6 + k) * 40;
+      const g = c.createLinearGradient(0, y0, 0, y0 + h); const col = k === 1 ? "160,120,255" : "110,255,190"; g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(0.7, `rgba(${col},.16)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x, y0, 3, h);
+    }
+  }
+  // dağlar
+  c.fillStyle = "#121a3e"; c.beginPath(); c.moveTo(0, SY); c.lineTo(0, 470); c.lineTo(60, 420); c.lineTo(110, 480); c.lineTo(160, 520); c.lineTo(540, SY); c.fill();
+  c.beginPath(); c.moveTo(540, SY); c.lineTo(540, 430); c.lineTo(490, 390); c.lineTo(440, 450); c.lineTo(380, 520); c.lineTo(300, SY); c.fill();
+  // köprü: gökkuşağı yayı
+  const bx = 300, by = 760, br = 380, cols = ["#ff5f7a", "#ff9a5a", "#ffd86a", "#7be38f", "#5ac8ff", "#8a7bff", "#d07bff"];
+  c.save(); c.globalCompositeOperation = "lighter"; c.lineCap = "round";
+  cols.forEach((col, i) => { c.strokeStyle = col; c.globalAlpha = 0.34; c.lineWidth = 9; c.shadowColor = col; c.shadowBlur = 18; c.beginPath(); c.arc(bx, by, br - i * 9, Math.PI * 1.06, Math.PI * 1.78); c.stroke(); });
+  c.shadowBlur = 0;
+  // köprü boyunca akan ışık
+  for (let i = 0; i < 18; i++) { const ph = (t * 0.07 + i / 18) % 1, a = Math.PI * 1.06 + ph * (Math.PI * 0.72), rr = br - 27 + Math.sin(i * 3) * 20, x = bx + Math.cos(a) * rr, y = by + Math.sin(a) * rr; const g = c.createRadialGradient(x, y, 0, x, y, 12); g.addColorStop(0, `rgba(255,255,255,${0.9 * Math.sin(ph * Math.PI)})`); g.addColorStop(1, "rgba(255,255,255,0)"); c.globalAlpha = 1; c.fillStyle = g; c.beginPath(); c.arc(x, y, 12, 0, Math.PI * 2); c.fill(); }
+  c.restore();
+  // deniz ve yansıma
+  c.fillStyle = grad(c, SY, 960, [[0, "#2a3f80"], [0.25, "#121a3e"], [1, "#05071a"]]); c.fillRect(0, SY, 540, 360);
+  for (let i = 0; i < 40; i++) { const y = SY + 6 + i * 6 + (i * i) * 0.2, w = 40 + (i % 5) * 30, x = ((i * 131 + t * 20 * (i % 3 + 1)) % 620) - 60, col = cols[i % cols.length]; c.fillStyle = col; c.globalAlpha = 0.16 * (1 - i / 40); c.fillRect(x, y, w, 2); }
+  c.globalAlpha = 1;
+}
+
+const SCENES = { sceneKintsugi, scenePhoenix, sceneAriadne, scenePolaris, sceneSimurg, sceneOuroboros, sceneTree, scenePrometheus, sceneLotus, sceneBifrost };
 
 function wrapText(c, text, maxW) { const ws = text.split(" "), out = []; let l = ""; ws.forEach((w) => { const tt = l ? l + " " + w : w; if (c.measureText(tt).width > maxW && l) { out.push(l); l = w; } else l = tt; }); out.push(l); return out; }
 
 function drawArcana(ctx, W, H, time, m) {
-  const v = m.mid, A = arcOf(v), idx = ARCANA.indexOf(A);
+  const v = m.mid, A = arcOf(v, m.items);
   const R = rng(hash(m.t + "|" + m.items.map((i) => i.n).join("|")) + 1);
   ctx.save(); ctx.scale(W / 540, H / 960); const c = ctx;
-  SCENES[idx](c, time, R);
+  SCENES[A.scene](c, time, R);
   grain(c, 99);
   // üst: marka, tarih, kartın adı
   const top = c.createLinearGradient(0, 0, 0, 220); top.addColorStop(0, "rgba(8,4,10,.55)"); top.addColorStop(1, "rgba(8,4,10,0)"); c.fillStyle = top; c.fillRect(0, 0, 540, 220);
   c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `700 24px ${SANS}`; c.fillText("frekans", 32, 52); c.fillStyle = "#e8457f"; c.fillText(".", 32 + c.measureText("frekans").width, 52);
   c.textAlign = "right"; c.fillStyle = "rgba(255,255,255,.75)"; c.font = `500 14px ${SANS}`; c.fillText(m.sample ? "örnek" : new Date(m.t).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }), 508, 50);
   c.textAlign = "center"; c.fillStyle = "rgba(255,226,170,.9)"; c.font = `600 17px ${SERIF}`; c.fillText(`—  ${A.no}  —`, 270, 100);
-  c.fillStyle = "#fff"; c.font = `600 40px ${SERIF}`; c.fillText(A.name, 270, 144);
+  c.fillStyle = "#fff"; c.font = `600 ${A.name.length > 16 ? 34 : 40}px ${SERIF}`; c.fillText(A.name, 270, 144);
   // alt: anlamı, frekans
   const bot = c.createLinearGradient(0, 600, 0, 960); bot.addColorStop(0, "rgba(8,4,10,0)"); bot.addColorStop(0.35, "rgba(8,4,10,.72)"); bot.addColorStop(1, "rgba(8,4,10,.92)"); c.fillStyle = bot; c.fillRect(0, 600, 540, 360);
   c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `500 italic 22px ${SERIF}`;

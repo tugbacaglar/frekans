@@ -90,8 +90,8 @@ function recs(r){
   return{...x,to,rel,gain:to==null?0:to-r.mid};
  });
  if(r){const o=order||[];list.sort((a,b)=>{const ai=o.indexOf(a.id),bi=o.indexOf(b.id);if(ai!==bi)return(ai<0?99:ai)-(bi<0?99:bi);return b.rel-a.rel||b.gain-a.gain})}
- $("recLead").textContent=r?"Sana en uygun olandan başlayarak sıraladık. Her kartta, o alışkanlığı eklersen tahmini indeksinin nereye çıkacağı yazıyor.":"Her öneri araştırmalarla desteklenen bir alışkanlık. Ölçüm yaptığında öneriler sana göre sıralanır ve her birini uygularsan tahmini indeksinin nereye çıkacağı hesaplanır.";
- $("recs").innerHTML=list.map((x,i)=>`<div class="rec${r&&i===0?" top":""}">${r&&i<3?`<span class="tag">${i===0?"Senin için ilk adım":"Sana uygun"}</span>`:""}<h3>${x.t}</h3><p class="why">${x.why}</p>${r&&x.to!=null?`<div class="jump"><small>tahmini</small>${r.mid} → <b>${x.to}</b><small>${lvOf(x.to)}</small></div>`:""}<span class="src">Kaynak: <a href="#r${x.src}" style="color:inherit">[${x.src}]</a></span></div>`).join("");
+ $("recLead").textContent=r?"Sana en uygun olandan başlayarak sıraladık. Her kartta, o alışkanlığı eklersen tahmini indeksinin nereye çıkacağı ya da seviyeni korumana nasıl yardım edeceği yazıyor.":"Her öneri araştırmalarla desteklenen bir alışkanlık. Ölçüm yaptığında öneriler sana göre sıralanır ve her birini uygularsan tahmini indeksinin nereye çıkacağı hesaplanır.";
+ $("recs").innerHTML=list.map((x,i)=>`<div class="rec${r&&i===0?" top":""}">${r&&i<3?`<span class="tag">${i===0?"Senin için ilk adım":"Sana uygun"}</span>`:""}<h3>${x.t}</h3><p class="why">${x.why}</p>${r&&x.to!=null&&x.to>r.mid?`<div class="jump"><small>tahmini</small>${r.mid} → <b>${x.to}</b><small>${lvOf(x.to)}</small></div>`:r&&x.to!=null?`<div class="jump keep"><small>Zaten yüksek bir seviyedesin; bu alışkanlık bu seviyeyi korumana yardım eder.</small></div>`:""}<span class="src">Kaynak: <a href="#r${x.src}" style="color:inherit">[${x.src}]</a></span></div>`).join("");
 }
 function say(t,warn){const s=$("say");s.hidden=!t;s.textContent=t||"";s.classList.toggle("warn",!!warn)}
 

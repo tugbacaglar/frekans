@@ -471,3 +471,5 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 @media(max-width:600px){#emap .qz{font-size:17px}}
 
 .rbn{flex:none;letter-spacing:-.02em}
+
+.jump.keep small{font-size:14px;opacity:.9;line-height:1.5}

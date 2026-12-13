@@ -625,3 +625,5 @@ body.rbon footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!import
 .input .row .go{min-height:58px;padding:0 30px;font-size:17px;box-shadow:0 16px 36px -14px #e8457fcc,0 0 30px -8px #e8457f99}
 @keyframes twGlow{0%,100%{box-shadow:0 0 0 6px #e8457f1a,0 26px 60px -26px #e8457fb3,0 0 40px -16px #e8457f80}50%{box-shadow:0 0 0 8px #e8457f2b,0 26px 60px -24px #e8457fdd,0 0 60px -10px #e8457fb3}}
 @media(prefers-reduced-motion:reduce){.input .tw textarea{animation:none}}
+/* Telefonda yazı kutusu üst bölüme taşındığı için giriş bölümü, sonuç yokken boş kalıyordu: o zaman tamamen gizlenir */
+@media(max-width:700px){body:has(.hero.nores) section.input{display:none}}

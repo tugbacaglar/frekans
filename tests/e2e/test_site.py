@@ -473,3 +473,10 @@ def test_ana_sayfa_aura_olcumle_gorunur(site):
     site.measure(POS)
     expect(p.locator("#hAura")).to_be_visible()
     expect(p.locator("#hs3")).to_have_text("Bu senin bugünkü auran")
+
+
+def test_telefonda_bos_pembe_bolum_yok(phone):
+    p = phone.open()
+    assert p.locator("section.input").is_hidden(), "sonuç yokken telefonda boş giriş bölümü görünmemeli"
+    phone.measure(NEG)
+    expect(p.locator("section.input")).to_be_visible()

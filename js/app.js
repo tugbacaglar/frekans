@@ -245,6 +245,7 @@ $("bStop").addEventListener("click",()=>bStop());
  place();mq.addEventListener("change",place)}
 
 // telefonda duygu listesi isteğe bağlı: dokununca açılır
+{const n=DEF.reduce((a,c)=>a+c.items.length,0)-4;if(n>0)$("pMore").textContent="+"+n}
 $("pickT").addEventListener("click",()=>{const p=$("pick"),o=!p.classList.contains("open");p.classList.toggle("open",o);$("pickT").setAttribute("aria-expanded",o)});
 
 function noFeeling(){const c=$("cnt"),w=$("txt").closest(".tw");

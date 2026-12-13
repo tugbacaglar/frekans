@@ -25,10 +25,12 @@ function drawEmap(){
  const path=svg.querySelector(".route");if(path&&!matchMedia("(prefers-reduced-motion: reduce)").matches){path.style.animation="none";void path.getBoundingClientRect();path.style.animation=""}
  $("emapTxt").textContent=demo?"Ölçümlerini kaydettikçe burada kendi rotan çizilecek. Bu gördüğün bir örnek.":emapSentence(pts);
 }
+// Sayıya gelen iyelik eki, sayının okunuşuna göre: 1'i, 2'si, 3'ü, 4'ü, 5'i, 6'sı, 7'si, 8'i, 9'u, 10'u, 20'si, 30'u, 40'ı, 50'si, 60'ı, 70'i, 80'i, 90'ı, 100'ü
+function iyelik(n){n=Math.abs(n);const d=n%10,t=Math.floor(n/10)%10;const E={1:"i",2:"si",3:"ü",4:"ü",5:"i",6:"sı",7:"si",8:"i",9:"u"},T={1:"u",2:"si",3:"u",4:"ı",5:"si",6:"ı",7:"i",8:"i",9:"ı"};if(d)return E[d];if(t)return T[t];return n%1000===0&&n?"i":"ü"}
 function emapSentence(pts){
  const last=pts.slice(-7),zones={};last.forEach(p=>{const z=VA_ZONE(p.va);zones[z]=(zones[z]||0)+1});
  const [topZ,topN]=Object.entries(zones).sort((a,b)=>b[1]-a[1])[0];
- let s=`Son ${last.length} ölçümünün ${topN}'${topN===1?"i":"ü"} “${topZ}” bölgesinde.`;
+ let s=topN===last.length?`Son ${last.length} ölçümünün hepsi “${topZ}” bölgesinde.`:`Son ${last.length} ölçümünün ${topN}'${iyelik(topN)} “${topZ}” bölgesinde.`;
  const cur=pts[pts.length-1].va,prev=pts[pts.length-2].va,dv=cur[0]-prev[0];
  if(Math.abs(dv)>=.25)s+=dv>0?" Son ölçümünde olumlu tarafa doğru ilerledin.":" Son ölçümünde olumsuz tarafa kaydın; bu da geçecek.";
  if(pts.length>=6){const by={};pts.forEach(p=>{const d=new Date(p.l.t).getDay();(by[d]=by[d]||[]).push(p.va[0])});

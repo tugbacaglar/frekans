@@ -7,7 +7,7 @@ const CARD = {
   min: { time: "5 dakika", do: "Bugün minnet duyduğun üç şeyi yaz; küçük şeyler de sayılır.", why: "Minnetini düzenli yazan insanların iyi oluşu artıyor." },
   bag: { time: "10 dakika", do: "Sevdiğin birine bugün bir mesaj at ya da onu ara.", why: "Güçlü ilişkiler, sağlığımızı en çok koruyan şeylerden biri." },
   uyku: { time: "Bu gece", do: "Bu gece ekranı erken bırak ve her zamankinden biraz erken uyu.", why: "Uyku, günün duygularını işler ve yarına daha dengeli başlamanı sağlar." },
-  yaz: { time: "3 dakika", do: "Seni zorlayan duyguyu birkaç cümleyle yaz; adını koy.", why: "Duyguyu kelimelere dökmek, beynin alarm tepkisini azaltıyor.", go: ["/", "Yazmaya başla"] },
+  yaz: { time: "5 dakika", do: "Bir kâğıt kalem al; seni zorlayan duyguyu birkaç cümleyle yaz ve ona bir ad koy.", why: "Duyguyu kelimelere dökmek, beynin alarm tepkisini azaltıyor." },
   med: { time: "10 dakika", do: "Sessiz bir köşede 10 dakika otur ve yalnızca nefesini izle.", why: "Düzenli farkındalık pratiği, duyguları düzenleme becerisini güçlendiriyor." },
 };
 let kDeck = [], kShown = new Set(), kKey = null;

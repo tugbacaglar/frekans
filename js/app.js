@@ -6,7 +6,7 @@ const REC=[
  {id:"min",t:"Minnettarlık listesi",add:"minnettarlık",why:"Minnet duyduğu şeyleri düzenli yazanların iyi oluşu, yüklerini yazanlara göre arttı; en tutarlı etki olumlu duyguda görüldü.",src:9,for:["umutsuzluk","hayal kırıklığı","kıskançlık","üzüntü"]},
  {id:"bag",t:"Birini ara, birlikte vakit geçir",add:"arkadaşlarla vakit",why:"148 çalışmanın meta-analizinde güçlü sosyal ilişkiler, hayatta kalma şansında sigara gibi bilinen risk faktörleriyle kıyaslanabilir bir etki gösterdi.",src:12,for:["yalnızlık","özlem","kalp kırıklığı","kırgınlık"]},
  {id:"uyku",t:"Bu gece erken ve düzenli uyu",add:"dinlenmiş",why:"Uyku, özellikle REM evresi, günün duygusal deneyimlerini işler ve ertesi gün duygusal tepkiselliği dengeler.",src:11,for:["yorgunluk","uykusuzluk","öfke","kaygı","grip","hastalık"]},
- {id:"yaz",t:"Hissettiğini adlandır ve yaz",add:"duyguyu yazmak",why:"Duyguyu kelimeye dökmek amigdalanın tepkisini azaltıp prefrontal düzenleme bölgelerini çalıştırıyor.",src:3,for:["öfke","korku","kaygı","kırgınlık","utanç","suçluluk"]},
+ {id:"yaz",t:"Hissettiğini kâğıda dök",add:"duyguyu yazmak",why:"Duyguyu kelimeye dökmek amigdalanın tepkisini azaltıp prefrontal düzenleme bölgelerini çalıştırıyor.",src:3,for:["öfke","korku","kaygı","kırgınlık","utanç","suçluluk"]},
  {id:"med",t:"8 hafta farkındalık pratiği",add:"meditasyon",why:"8 haftalık programdan sonra hafıza ve duygu düzenlemeyle ilgili bölgelerde gri madde yoğunluğu arttı.",src:4,for:["stres","kaygı","umutsuzluk"]}
 ];
 const W=["çok az","az","orta","yoğun","çok yoğun"];

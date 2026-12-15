@@ -1,0 +1,349 @@
+# Nötr tarama seti: içinde duygu olmayan gündelik cümleler. Eğitimde KULLANILMAZ (data/notr_cumleler.txt ile çakışmaz).
+AVM'ye gittim
+aidat yatırdım
+akşam annemi aradım
+akşam annemlere gideceğim
+akşam araba sürdüm
+akşam aşı oldum
+akşam bahçeyi suladım
+akşam bankaya gittik
+akşam bebeği uyuttum
+akşam bulaşık yıkadım
+akşam dişlerimi fırçaladım
+akşam dişçiye gidiyorum
+akşam düğüne gittim
+akşam eczaneye gittim
+akşam eve gittim
+akşam faturayı ödedim
+akşam film izledim
+akşam kahvaltı ettim
+akşam kahve içtim
+akşam kampüse gidiyorum
+akşam kardeşimi okuldan aldım
+akşam kitap okuyorum
+akşam köpeği gezdirdim
+akşam köye gittim
+akşam mail attım
+akşam odamı topladım
+akşam oyun oynuyorum
+akşam randevu aldım
+akşam saçımı kestirdim
+akşam staja gideceğim
+akşam staja gidiyoruz
+akşam sunum hazırlıyorum
+akşam tatile gittik
+akşam toplantıya girdim
+akşam uyandım
+akşam yemek yapıyorum
+akşam yürüyüşe çıktım
+akşam üniversiteye gittim
+alışveriş yaptım
+ameliyat randevusu aldım
+annem yemek yaptı
+arkadaşım bize geldi
+az önce aşı oldum
+az önce bilgisayarı güncelledim
+az önce bulaşık yıkadım
+az önce derse gittik
+az önce dizi izliyorum
+az önce doğum günü için pasta aldım
+az önce durağa gideceğim
+az önce duş aldım
+az önce düğüne gidiyoruz
+az önce ekmek aldım
+az önce faturayı ödedim
+az önce film izledim
+az önce havalimanına gideceğim
+az önce havalimanına gidiyorum
+az önce ilaçlarımı aldım
+az önce işe gidiyorum
+az önce kampüse gideceğim
+az önce kargo geldi
+az önce kod yazıyorum
+az önce konsere gidiyoruz
+az önce kuaföre gideceğim
+az önce köpeği gezdirdim
+az önce kütüphaneye gittik
+az önce markete gittik
+az önce otobüse bindim
+az önce parka gidiyorum
+az önce postaneye gidiyorum
+az önce postaneye gidiyoruz
+az önce sevgilimle buluştuk
+az önce sinemaya gidiyorum
+az önce sinemaya gittik
+az önce sinemaya gittim
+az önce spor salonuna gideceğim
+az önce staj başvurusu yaptım
+az önce sınava girdim
+az önce tatile gidiyorum
+az önce toplantıya girdim
+az önce yürüyüşe çıktım
+az önce çay demledim
+babam eve geldi
+bahçeyi suladım
+bayram geldi
+bilgisayar güncelleniyor
+bugün AVM'ye gittik
+bugün annemi aradım
+bugün annemlere gittik
+bugün arkadaşlarla buluştuk
+bugün aşı oldum
+bugün bebeği uyuttum
+bugün cuma
+bugün denize gidiyoruz
+bugün ders notlarını düzenledim
+bugün ders çalışıyorum
+bugün dişlerimi fırçaladım
+bugün doktora gidiyoruz
+bugün ekmek aldım
+bugün hastaneye gittik
+bugün hastaneye gittim
+bugün hediye paketledim
+bugün işe gittik
+bugün kardeşimi okuldan aldım
+bugün kargo geldi
+bugün kitap okuyorum
+bugün kod yazıyorum
+bugün kursa gittik
+bugün kütüphaneye gideceğim
+bugün kütüphaneye gidiyoruz
+bugün maaş günü
+bugün metroya gidiyoruz
+bugün müzik dinliyorum
+bugün ofise gittik
+bugün okula gidiyoruz
+bugün otobüse bindim
+bugün plaja gittim
+bugün proje teslim ettim
+bugün saçımı kestirdim
+bugün sevgilimle buluştuk
+bugün staj başvurusu yaptım
+bugün su içtim
+bugün tahlil verdim
+bugün taksi çağırdım
+bugün taşınıyoruz
+bugün uyandım
+bugün yurda gidiyoruz
+bugün çay demledim
+bugün ödev yapıyorum
+bugün üniversiteye gideceğim
+cenazeye gittik
+denize gittik
+derse gidiyorum
+derse gidiyoruz
+dersten sonra kütüphaneye geçtim
+dizi izliyorum
+diş çektirdim
+dişlerimi fırçaladım
+doktor kontrolüne gittim
+durağa gittim
+duş aldım
+dönem bitti
+düğünden geldik
+ehliyet sınavına girdim
+faturayı ödedim
+final haftası başladı
+fotoğraf çektim
+göz muayenesi oldum
+güneş açtı
+hafta sonu AVM'ye gidiyorum
+hafta sonu annemi aradım
+hafta sonu annemlerdeyiz
+hafta sonu araba sürdüm
+hafta sonu arkadaşlarla buluştuk
+hafta sonu bahçeyi suladım
+hafta sonu berbere gittik
+hafta sonu bilet aldım
+hafta sonu ders çalışıyorum
+hafta sonu dişçiye gittim
+hafta sonu eczaneye gidiyorum
+hafta sonu ekmek aldım
+hafta sonu eve gidiyorum
+hafta sonu eve gidiyoruz
+hafta sonu ilaçlarımı aldım
+hafta sonu kafeye gideceğim
+hafta sonu kafeye gittim
+hafta sonu kahvaltı ettim
+hafta sonu kardeşimi okuldan aldım
+hafta sonu kod yazıyorum
+hafta sonu köpeği gezdirdim
+hafta sonu köye gittik
+hafta sonu markete gidiyoruz
+hafta sonu maç izliyorum
+hafta sonu metroya gideceğim
+hafta sonu misafir geldi
+hafta sonu odamı topladım
+hafta sonu otobüse bindim
+hafta sonu postaneye gideceğim
+hafta sonu randevu aldım
+hafta sonu spor salonuna gittim
+hafta sonu staja gidiyorum
+hafta sonu stüdyoya gidiyoruz
+hafta sonu sınava girdim
+hafta sonu sınava gittim
+hafta sonu tatil planı yapıyoruz
+hafta sonu tatile gidiyoruz
+hafta sonu toplantıya gideceğim
+hafta sonu yurda gittik
+hafta sonu yürüyüşe çıktım
+hafta sonu çamaşır astım
+hastanede refakatçiyim
+hastaneden eve döndüm
+hastaneye gidiyoruz
+hava yağmurlu
+internet yavaş
+işte toplantı var
+işten çıktım markete uğradım
+kahve içtim
+kar yağıyor
+kardeşim okula gitti
+kargo geldi
+karne günü
+kira ödedim
+konsere gidiyorum
+kuzenlerle oturduk
+memlekete gidiyoruz
+metro kalabalık
+metroya gidiyorum
+mezuniyet töreni yarın
+nişana gittik
+not ortalamamı hesapladım
+ofise gidiyorum
+ofiste öğle yemeği yedik
+okul tatil oldu
+okula gideceğim
+okula gidiyorum ofise
+okuldan çıktım eve geçtim
+otobüs geç geldi
+oyun oynuyorum
+pazartesi okul var
+randevu aldım
+sabah arkadaşlarla buluştuk
+sabah babaanneme gideceğim
+sabah babaanneme gidiyorum
+sabah bankaya gidiyoruz
+sabah bebeği uyuttum
+sabah berbere gidiyorum
+sabah bilet aldım
+sabah bilgisayarı güncelledim
+sabah doğum günü için pasta aldım
+sabah ehliyet sınavına girdim
+sabah fotoğraf çektim
+sabah havalimanına gittim
+sabah işe gidiyoruz
+sabah kediyi besledim
+sabah konsere gittim
+sabah mail attım
+sabah maç izliyorum
+sabah müzik dinliyorum
+sabah ofise gideceğim
+sabah okula sonra kursa gittim
+sabah parka gideceğim
+sabah proje teslim ettim
+sabah sevgilimle buluştuk
+sabah staj başvurusu yaptım
+sabah sınava gidiyorum
+sabah tahlil verdim
+sabah telefonla konuştum
+sabah toplantıya gidiyoruz
+sabah toplantıya girdim
+sabah toplantıya gittim
+sabah valiz hazırlıyorum
+sabah yemek yapıyorum
+sabah yeni telefon aldım
+sevgilim aradı
+spor salonuna gidiyorum
+stüdyoya gittim
+su içtim
+sınava girdim
+sınavdan çıktım
+tatil planı yapıyoruz
+tatilden döndük
+taşınıyoruz
+telefonla konuştum
+telefonum şarjda
+trafik var
+uçağım rötar yaptı
+yarın alışveriş yaptım
+yarın bankaya gittim
+yarın berbere gittim
+yarın bilgisayarı güncelledim
+yarın bulaşık yıkadım
+yarın denize gidiyorum
+yarın ders notlarını düzenledim
+yarın dizi izliyorum
+yarın dişçiye gittik
+yarın doktora gidiyorum
+yarın doktora gittim
+yarın doğum günü için pasta aldım
+yarın ehliyet sınavına girdim
+yarın erken kalkacağım
+yarın film izledim
+yarın fotoğraf çektim
+yarın hediye paketledim
+yarın kahve içtim
+yarın kampüse gittim
+yarın kediyi besledim
+yarın mail attım
+yarın memlekete gidiyorum
+yarın misafir geldi
+yarın müzik dinliyorum
+yarın oyun oynuyorum
+yarın parka gidiyoruz
+yarın plaja gidiyorum
+yarın proje teslim ettim
+yarın su içtim
+yarın sunum hazırlıyorum
+yarın tahlil verdim
+yarın taksi çağırdım
+yarın tatil başlıyor
+yarın taşınıyoruz
+yarın telefonla konuştum
+yarın uyandım
+yarın valiz hazırlıyorum
+yarın yemek yapıyorum
+yarın yeni telefon aldım
+yarın çamaşır astım
+yarın çay demledim
+yarın ödev yapıyorum
+yarın üniversiteye gidiyorum
+yaz tatili başladı
+yeni bir işe başladım
+yeğenim doğum günü kutladı
+ödev yapıyorum
+şimdi alışveriş yaptım
+şimdi annemlere gidiyoruz
+şimdi araba sürdüm
+şimdi babaanneme gittim
+şimdi ders notlarını düzenledim
+şimdi ders çalışıyorum
+şimdi durağa gidiyoruz
+şimdi düğüne gideceğim
+şimdi eczaneye gideceğim
+şimdi hediye paketledim
+şimdi ilaçlarımı aldım
+şimdi kafeye gidiyorum
+şimdi kahvaltı ettim
+şimdi kediyi besledim
+şimdi kitap okuyorum
+şimdi kuaföre gidiyorum
+şimdi kuaföre gidiyoruz
+şimdi kursa gideceğim
+şimdi kursa gittim
+şimdi köye gidiyorum
+şimdi markete gittim
+şimdi maç izliyorum
+şimdi memlekete gittim
+şimdi misafir geldi
+şimdi odamı topladım
+şimdi plaja gidiyoruz
+şimdi stüdyoya gideceğim
+şimdi sunum hazırlıyorum
+şimdi sınava gidiyoruz
+şimdi taksi çağırdım
+şimdi tatil planı yapıyoruz
+şimdi valiz hazırlıyorum
+şimdi yeni telefon aldım
+şimdi yurda gideceğim
+şimdi çamaşır astım

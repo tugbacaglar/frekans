@@ -414,3 +414,639 @@ saat üçte tabloyu teslim ettim
 valizimi hazırladım
 akşam ev arkadaşımla yemek yedim
 geçen hafta kampüse gittim
+
+# --- 2026-12 eki: gündelik olay cümleleri (zaman ifadeleri, okul/iş/sağlık/tatil/ulaşım/ev, başka kişiler).
+# Site taramasında modelin "az önce" -> korku, "okul/tatil" -> mutluluk, "hastane" -> üzüntü gibi yanlış bağları bulundu.
+# tests/notr_tarama.txt bu dosyadan bilerek ayrı tutuldu (model onu hiç görmez, dürüst ölçüm için).
+ablam hastanede nöbette
+akşam yemeğini ısıttım
+annem yemek pişiriyor
+ay sonunda film başlamak üzere
+ay sonunda okulda veli toplantısı var
+ay sonunda su kesintisi var
+ay sonunda vize sınavına çalışıyorum
+az önce bankada sıra numarası aldım
+az önce bisikletle işe gittim
+az önce düğün davetiyesini aldım
+az önce hastanenin otoparkına girdim
+az önce internet kesildi modemi kapattım açtım
+az önce kodu derledim
+az önce kuaförden randevu aldım
+az önce okula yürüdüm
+az önce okulun kantinine uğradım
+az önce oyunu kaydettim
+az önce pazardan domates aldım
+az önce perdeleri yıkadım
+az önce projeyi teslim ettim
+az önce saçlarımı kestirdim
+az önce sınav sonuçlarına baktım
+az önce tatil bavulunu kapattım
+az önce telefonumu şarja taktım
+az önce tırnaklarımı kestim
+az önce uçak biletimi yazdırdım
+az önce vitaminlerimi aldım
+az önce ödevimi sisteme yükledim
+bankada sıra numarası aldım
+başvuru formunu doldurdum
+bilgisayarı yeniden başlattım
+biraz önce annemle telefonda konuştum
+biraz önce babama mesaj attım
+biraz önce bulaşık makinesini çalıştırdım
+biraz önce giyindim ve çıktım
+biraz önce grup ödevini paylaştık
+biraz önce gözlüğümü yaptırdım
+biraz önce ilacımı içtim
+biraz önce kardeşim sınava girdi
+biraz önce kitapları iade ettim
+biraz önce komşuya anahtar bıraktım
+biraz önce maaş bordromu indirdim
+biraz önce salata yaptım
+biraz önce tırnaklarımı kestim
+biraz önce yeni eşyalar teslim edildi
+birazdan eczane nöbetçi
+birazdan okulun bahçesinde tören var
+bu akşam annem markete gitti
+bu akşam aşı kartımı buldum
+bu akşam elektrik kesildi
+bu akşam esneme hareketleri yaptım
+bu akşam film başlamak üzere
+bu akşam grup ödevini paylaştık
+bu akşam gözlüğümü yaptırdım
+bu akşam kimlik kartımı yeniledim
+bu akşam laboratuvara geçtim
+bu akşam mutfağı boyadık
+bu akşam okula yürüdüm
+bu akşam resim için boya aldım
+bu akşam staj başvuruları açıldı
+bu akşam yazıcıya kâğıt koydum
+bu akşam öğle yemeğini yedim
+bu sabah arkadaşım yeni eve taşındı
+bu sabah asansör bozuk merdivenden çıktım
+bu sabah bisikletimi tamir ettirdim
+bu sabah elektrik kesildi
+bu sabah göz doktoruna gittim
+bu sabah haberleri izledim
+bu sabah hocama e-posta attım
+bu sabah iş ilanı yayınlandı
+bu sabah kar yağdığı için evden çıkmadım
+bu sabah kuzenimle yazıştım
+bu sabah maaşlar ayın on beşinde yatıyor
+bu sabah misafirler için çay demledim
+bu sabah mutfağı boyadık
+bu sabah nakliye kamyonu geldi
+bu sabah raporu yazdırdım
+bu sabah vapura bindim
+bu sabah vardiyam başladı
+bu sabah yazıcıya kâğıt koydum
+bu sabah yol çalışması var
+bu sabah ödevimi sisteme yükledim
+camı açtım havalandırdım
+cuma akşamı aidatlar toplandı
+cuma akşamı annemle telefonda konuştum
+cuma akşamı bisikletle işe gittim
+cuma akşamı faturaları otomatik ödemeye bağladım
+cuma akşamı hocanın odasına uğradım
+cuma akşamı kedinin mamasını koydum
+cuma akşamı kimlik kartımı yeniledim
+cuma akşamı kütüphaneden kitap ödünç aldım
+cuma akşamı laboratuvara geçtim
+cuma akşamı maaş bordromu indirdim
+cuma akşamı montumu giydim
+cuma akşamı nakliyeciyle konuştum
+cuma akşamı okul servisi geldi
+cuma akşamı otobüs durağa yaklaştı
+cuma akşamı pasaportumu çantaya koydum
+cuma akşamı tatil bavulunu kapattım
+cuma akşamı tramvay durağındayım
+cuma akşamı tırnaklarımı kestim
+cuma akşamı yazıcıya kâğıt koydum
+cuma akşamı yağmur yağdığı için şemsiye aldım
+cuma akşamı yemek siparişi verdim
+cumartesi alarmı yediye ayarladım
+cumartesi arabayı yıkattım
+cumartesi arkadaşıma not gönderdim
+cumartesi direksiyon dersine gittim
+cumartesi diziye devam ediyorum
+cumartesi dişçide sıramı bekliyorum
+cumartesi doktorumla görüştüm
+cumartesi dosyaları yedekledim
+cumartesi hastaneye vardım
+cumartesi havalimanında check-in yaptım
+cumartesi hocanın odasına uğradım
+cumartesi kedinin mamasını koydum
+cumartesi marketten süt aldım
+cumartesi metro aktarmasını yaptım
+cumartesi otoparka park ettim
+cumartesi sunum slaytlarını düzenledim
+cumartesi sınav salonları belli oldu
+cumartesi trafik yoğunluğu arttı
+cumartesi vergi dairesine uğradım
+cumartesi yeni eve eşyaları taşıdık
+cumartesi çocuklar parkta oynuyor
+cumartesi ütü yaptım
+demin abim askerden izne geldi
+demin bahçedeki otları biçtim
+demin direksiyon dersine gittim
+demin dolmuşa bindim
+demin ehliyet kursuna kaydoldum
+demin giyindim ve çıktım
+demin hastane kafeteryasında çay içtim
+demin hocam sınav tarihini açıkladı
+demin kargo dağıtıma çıktı
+demin kitapları iade ettim
+demin köpeği veterinere götürdüm
+demin sokak lambaları yandı
+demin telefon hattımı yeniledim
+demin toplantı notlarını yazdım
+demin yemek siparişi verdim
+ders saat onda başlıyor
+derse yetiştim
+dersten sonra annemle telefonda konuştum
+dersten sonra filtre kahve yaptım
+dersten sonra fırından simit aldım
+dersten sonra hastanenin otoparkına girdim
+dersten sonra kan tahlili sonucunu aldım
+dersten sonra kardeşimi kursa bıraktım
+dersten sonra konser bileti satışa çıktı
+dersten sonra kontrol randevusuna gidiyorum
+dersten sonra köprü trafiğe kapandı
+dersten sonra maaş bordromu indirdim
+dersten sonra maaşlar ayın on beşinde yatıyor
+dersten sonra maçın ilk yarısı bitti
+dersten sonra mülakata gidiyorum
+dersten sonra müşteriyle görüştüm
+dersten sonra okulun kantinine uğradım
+dersten sonra otel rezervasyonu onaylandı
+dersten sonra otelden çıkış yaptık
+dersten sonra pazar kuruldu
+dersten sonra podcast dinliyorum
+dersten sonra projeyi teslim ettim
+dersten sonra reçeteyi eczaneye götürdüm
+dersten sonra trafik ışığında bekliyorum
+dersten sonra vergi dairesine uğradım
+dersten sonra yağmur yağdığı için şemsiye aldım
+dizi yeni bölümüyle yayında
+diziye devam ediyorum
+doktor yarın izinde
+dolmuşa bindim
+dosyaları yedekledim
+doğum günü için masa ayırttım
+duş alıp çıktım
+dönem sonu notları girildi
+dün akşam aşı kartımı buldum
+dün akşam babama mesaj attım
+dün akşam balkonu temizledim
+dün akşam faturaları otomatik ödemeye bağladım
+dün akşam hastane randevu sistemi açıldı
+dün akşam kar yağdığı için evden çıkmadım
+dün akşam komşuya anahtar bıraktım
+dün akşam kuaförden randevu aldım
+dün akşam marketten süt aldım
+dün akşam maç başladı
+dün akşam misafirler için çay demledim
+dün akşam nişan için kıyafet baktım
+dün akşam not defterimi çantaya koydum
+dün akşam otobüs terminaline vardım
+dün akşam otoparka park ettim
+dün akşam reçeteyi eczaneye götürdüm
+dün akşam testleri çalıştırdım
+dün akşam vapura bindim
+dışarıda rüzgar var
+film iki saat sürüyor
+filtre kahve yaptım
+final haftası takvimi açıklandı
+final sınavının yerini öğrendim
+gece asansör bozuk merdivenden çıktım
+gece bulaşık makinesini çalıştırdım
+gece camı açtım havalandırdım
+gece e-postaları kontrol ettim
+gece fırından simit aldım
+gece haberleri izledim
+gece hastane randevu sistemi açıldı
+gece hastanenin otoparkına girdim
+gece hava kapalı
+gece havuza gittim
+gece hocama e-posta attım
+gece kahvaltıyı hazırladım
+gece kardeşimi kursa bıraktım
+gece komşumuz tatile gitti
+gece kütüphaneden kitap ödünç aldım
+gece maçın ilk yarısı bitti
+gece metrobüse bindim
+gece müdürüm toplantıya çağırdı
+gece nakliyeciyle konuştum
+gece saçlarımı kestirdim
+gece sınav salonuna girdim
+gece sınıf başkanı duyuru yaptı
+gece tatil köyüne vardık
+geçen hafta bisikletimi tamir ettirdim
+geçen hafta düğün davetiyesini aldım
+geçen hafta elektrik kesildi
+geçen hafta halıları süpürdüm
+geçen hafta havalimanında check-in yaptım
+geçen hafta kedinin mamasını koydum
+geçen hafta kombiyi yaktım
+geçen hafta konser bileti satışa çıktı
+geçen hafta köprüden geçtik
+geçen hafta müşteriyle görüştüm
+geçen hafta noter randevusu aldım
+geçen hafta otoparka park ettim
+geçen hafta pasaportumu çantaya koydum
+geçen hafta piyano dersine gittim
+geçen hafta raporu yazdırdım
+geçen hafta sokak lambaları yandı
+geçen hafta tatil için otel baktım
+geçen hafta tatil köyüne vardık
+göz doktoruna gittim
+güneş batıyor
+hafta sonu alarmı yediye ayarladım
+hafta sonu arkadaşıma not gönderdim
+hafta sonu benzin aldım
+hafta sonu derse yetiştim
+hafta sonu e-postaları kontrol ettim
+hafta sonu elektrikçi geldi
+hafta sonu evin kirasını yatırdım
+hafta sonu filtre kahve yaptım
+hafta sonu final sınavının yerini öğrendim
+hafta sonu gitarımın telini değiştirdim
+hafta sonu grup ödevini paylaştık
+hafta sonu halıları süpürdüm
+hafta sonu havuza gittim
+hafta sonu indirimli ürünlere baktım
+hafta sonu kafede masa boş
+hafta sonu mutfağı boyadık
+hafta sonu pasaportumu çantaya koydum
+hafta sonu podcast dinliyorum
+hafta sonu sunum slaytlarını düzenledim
+hafta sonu tesisatçı musluğu değiştirdi
+hafta sonu trafikte ilerliyoruz
+hafta sonu vardiyam başladı
+hafta sonu çöpü çıkardım
+hafta sonu öğle yemeğini yedim
+hastane kafeteryasında çay içtim
+hava bugün serin
+iki gün önce banka hesap özeti geldi
+iki gün önce derse yetiştim
+iki gün önce göz doktoruna gittim
+iki gün önce hastane kafeteryasında çay içtim
+iki gün önce hocama e-posta attım
+iki gün önce kargomu teslim aldım
+iki gün önce klimayı açtım
+iki gün önce kolileri bantladım
+iki gün önce projeyi teslim ettim
+iki gün önce sınav takvimine baktım
+iki gün önce vapura bindim
+iki gün önce yeni eve eşyaları taşıdık
+iki gün önce çay koydum
+iki gün önce ödevimi sisteme yükledim
+iki gün önce ütü yaptım
+iki gün önce şifremi değiştirdim
+indirimli ürünlere baktım
+izin dilekçesi verdim
+iş ilanı yayınlandı
+işten sonra bahçedeki otları biçtim
+işten sonra başvuru formunu doldurdum
+işten sonra bisikletle işe gittim
+işten sonra camı açtım havalandırdım
+işten sonra eczane nöbetçi
+işten sonra fatura geldi
+işten sonra hava kapalı
+işten sonra hocanın odasına uğradım
+işten sonra kan tahlili sonucunu aldım
+işten sonra köpeği veterinere götürdüm
+işten sonra marketten süt aldım
+işten sonra maçın ilk yarısı bitti
+işten sonra metro aktarmasını yaptım
+işten sonra mülakata gidiyorum
+işten sonra ofisin anahtarını aldım
+işten sonra otelden çıkış yaptık
+işten sonra spor salonunun üyeliğini yeniledim
+işten sonra sınıfa girdim
+işten sonra tatil bavulunu kapattım
+işten sonra telefonumu şarja taktım
+işten sonra toplantı notlarını yazdım
+işten sonra uçak biletimi yazdırdım
+işten sonra çiçekleri suladım
+kahvaltıdan sonra arabayı yıkattım
+kahvaltıdan sonra doktorumla görüştüm
+kahvaltıdan sonra gazete okudum
+kahvaltıdan sonra gözlüğümü yaptırdım
+kahvaltıdan sonra havalimanında check-in yaptım
+kahvaltıdan sonra internet kesildi modemi kapattım açtım
+kahvaltıdan sonra internetten ayakkabı sipariş ettim
+kahvaltıdan sonra kargo dağıtıma çıktı
+kahvaltıdan sonra kitapları iade ettim
+kahvaltıdan sonra kolileri bantladım
+kahvaltıdan sonra lastikleri değiştirdim
+kahvaltıdan sonra montumu giydim
+kahvaltıdan sonra nüfus müdürlüğüne gittim
+kahvaltıdan sonra ofisteki masama oturdum
+kahvaltıdan sonra perdeleri yıkadım
+kahvaltıdan sonra yürüyüş bandında yürüdüm
+kahvaltıdan sonra çay koydum
+kahvaltıdan sonra çorba pişirdim
+kahvaltıdan sonra çöpü çıkardım
+kahvaltıdan sonra örgü örüyorum
+kardeşim okula gidiyor
+kargomu teslim aldım
+kasada sıra bekliyorum
+kira ödeme günü yaklaştı
+kolileri bantladım
+kombiyi yaktım
+komşumuz tatile gitti
+kontrol randevusuna gidiyorum
+kuzenimle yazıştım
+köpek kapının önünde bekliyor
+köpeği veterinere götürdüm
+kütüphane saat sekizde kapanıyor
+kütüphaneden kitap ödünç aldım
+makarna haşladım
+market hafta sonu kapalı
+maç başladı
+maç saat dokuzda başlıyor
+mesai bitti çıkıyorum
+mesaiye başladım
+metro sefer saatleri değişti
+mülakat saat ikide
+müşteriyle görüştüm
+ofisin anahtarını aldım
+okul yarın tatil
+okullar pazartesi açılıyor
+on dakika önce aidatlar toplandı
+on dakika önce belgesel izledim
+on dakika önce benzin aldım
+on dakika önce gazete okudum
+on dakika önce halıları süpürdüm
+on dakika önce iade paketini gönderdim
+on dakika önce ilacımı içtim
+on dakika önce internet kesildi modemi kapattım açtım
+on dakika önce kodu derledim
+on dakika önce kombi bakımı yapıldı
+on dakika önce kuaförden randevu aldım
+on dakika önce metro aktarmasını yaptım
+on dakika önce ofisteki masama oturdum
+on dakika önce perdeleri yıkadım
+on dakika önce polikliniğe sıra aldım
+on dakika önce sınav kağıdını teslim ettim
+on dakika önce testleri çalıştırdım
+on dakika önce uyandım ve yüzümü yıkadım
+on dakika önce yeni eve eşyaları taşıdık
+on dakika önce çiçekleri suladım
+otobüs durağa yaklaştı
+oyunu kaydettim
+pazar günü abim askerden izne geldi
+pazar günü akvaryumu temizledim
+pazar günü arabayı yıkattım
+pazar günü balkonu temizledim
+pazar günü belgesel izledim
+pazar günü bisikletimi tamir ettirdim
+pazar günü ders iptal edildi
+pazar günü dosyaları yedekledim
+pazar günü evin kirasını yatırdım
+pazar günü haberleri izledim
+pazar günü iş yerine vardım
+pazar günü kahvaltıyı hazırladım
+pazar günü kasada sıra bekliyorum
+pazar günü kodu derledim
+pazar günü köprü trafiğe kapandı
+pazar günü köprüden geçtik
+pazar günü montumu giydim
+pazar günü okula geç kalmadan çıktım
+pazar günü okula yürüdüm
+pazar günü polikliniğe sıra aldım
+pazar günü reçeteyi eczaneye götürdüm
+pazar günü sunum slaytlarını düzenledim
+pazar günü tatil için otel baktım
+pazar günü testleri çalıştırdım
+pazar günü vitaminlerimi aldım
+pazar günü çiçekleri suladım
+pazartesi ATM'den para çektim
+pazartesi apartman toplantısı var
+pazartesi babam işe gitti
+pazartesi banka hesap özeti geldi
+pazartesi dişçide sıramı bekliyorum
+pazartesi ehliyet kursuna kaydoldum
+pazartesi hastaneye vardım
+pazartesi internetten ayakkabı sipariş ettim
+pazartesi kardeşimi kursa bıraktım
+pazartesi kedi pencerede uyuyor
+pazartesi kombi bakımı yapıldı
+pazartesi makarna haşladım
+pazartesi nakliyeciyle konuştum
+pazartesi nişan için kıyafet baktım
+pazartesi otobüs terminaline vardım
+pazartesi sınav kağıdını teslim ettim
+pazartesi sınav salonları belli oldu
+pazartesi sınav salonuna girdim
+pazartesi vardiyam başladı
+pazartesi vize sınavına çalışıyorum
+pazartesi yemek siparişi verdim
+pazartesi çay koydum
+perşembe akvaryumu temizledim
+perşembe arkadaşım yeni eve taşındı
+perşembe bayram için annemlere gidiyoruz
+perşembe dişçide sıramı bekliyorum
+perşembe gitarımın telini değiştirdim
+perşembe köprüden geçtik
+perşembe mesaiye başladım
+perşembe okula geç kalmadan çıktım
+perşembe otel rezervasyonu onaylandı
+perşembe piyano dersine gittim
+perşembe salata yaptım
+perşembe su ısıttım
+perşembe telefon hattımı yeniledim
+perşembe tesisatçı musluğu değiştirdi
+perşembe toplantı notlarını yazdım
+perşembe uçak biletimi yazdırdım
+perşembe vitaminlerimi aldım
+perşembe vize sınavına çalışıyorum
+perşembe yatağı topladım
+perşembe çorba pişirdim
+perşembe örgü örüyorum
+saat dokuzda ATM'den para çektim
+saat dokuzda annemi hastaneye götürdüm
+saat dokuzda arkadaşıma not gönderdim
+saat dokuzda asansör bozuk merdivenden çıktım
+saat dokuzda duş alıp çıktım
+saat dokuzda evin kirasını yatırdım
+saat dokuzda faturaları otomatik ödemeye bağladım
+saat dokuzda nişan için kıyafet baktım
+saat dokuzda nüfus müdürlüğüne gittim
+saat dokuzda polikliniğe sıra aldım
+saat dokuzda resim için boya aldım
+saat dokuzda su ısıttım
+saat dokuzda sınav takvimine baktım
+saat dokuzda sınıf başkanı duyuru yaptı
+saat üçte bulmaca çözüyorum
+saat üçte fatura geldi
+saat üçte fırından simit aldım
+saat üçte ilacımı içtim
+saat üçte iş yerine vardım
+saat üçte kombiyi yaktım
+saat üçte mesaiye başladım
+saat üçte noter randevusu aldım
+saat üçte sınav takvimine baktım
+saat üçte trafikte ilerliyoruz
+saat üçte yol çalışması var
+saat üçte ütü yaptım
+saatimi kurdum
+salata yaptım
+salı günü annem markete gitti
+salı günü annemi hastaneye götürdüm
+salı günü aşı kartımı buldum
+salı günü direksiyon dersine gittim
+salı günü gazete okudum
+salı günü giyindim ve çıktım
+salı günü hastaneye vardım
+salı günü hocam sınav tarihini açıkladı
+salı günü internetten ayakkabı sipariş ettim
+salı günü kontrol randevusuna gidiyorum
+salı günü misafirler için çay demledim
+salı günü nakliye kamyonu geldi
+salı günü nüfus müdürlüğüne gittim
+salı günü raporu yazdırdım
+salı günü sınav kağıdını teslim ettim
+salı günü uyandım ve yüzümü yıkadım
+spor salonu bugün tadilatta
+staj defterimi doldurdum
+sınav sonuçlarına baktım
+tatil sezonu başladı
+tatilin son günü bugün
+toplantı yarına ertelendi
+trafik yoğunluğu arttı
+tren yarım saat sonra kalkıyor
+uçak kalkış saati değişti
+yarım saat sonra bayram için annemlere gidiyoruz
+yarım saat sonra kardeşim ödev yapıyor
+yarım saat sonra su kesintisi var
+yarım saat sonra sunum on beş dakika sürecek
+yarın sabah babam arabayı yıkıyor
+yarın sabah bayram için annemlere gidiyoruz
+yarın yağmur bekleniyor
+yatağı topladım
+yemekten önce ATM'den para çektim
+yemekten önce alarmı yediye ayarladım
+yemekten önce annem yemek pişiriyor
+yemekten önce apartman toplantısı var
+yemekten önce babam işe gitti
+yemekten önce bahçedeki otları biçtim
+yemekten önce balkonu temizledim
+yemekten önce başvuru formunu doldurdum
+yemekten önce benzin aldım
+yemekten önce bilgisayarı yeniden başlattım
+yemekten önce bulaşık makinesini çalıştırdım
+yemekten önce ders iptal edildi
+yemekten önce dizi yeni bölümüyle yayında
+yemekten önce film başlamak üzere
+yemekten önce izin dilekçesi verdim
+yemekten önce klimayı açtım
+yemekten önce köpek kapının önünde bekliyor
+yemekten önce noter randevusu aldım
+yemekten önce okula geç kalmadan çıktım
+yemekten önce okulun kantinine uğradım
+yemekten önce otobüs terminaline vardım
+yemekten önce saçlarımı kestirdim
+yemekten önce spor salonunun üyeliğini yeniledim
+yemekten önce tatil için otel baktım
+yemekten önce tramvay durağındayım
+yemekten önce vergi dairesine uğradım
+yemekten önce yatağı topladım
+yemekten önce çöpü çıkardım
+yürüyüş bandında yürüdüm
+çarşamba arkadaşım bize uğradı
+çarşamba bankada sıra numarası aldım
+çarşamba düğün davetiyesini aldım
+çarşamba esneme hareketleri yaptım
+çarşamba gitarımın telini değiştirdim
+çarşamba havuza gittim
+çarşamba kafede masa boş
+çarşamba kan tahlili sonucunu aldım
+çarşamba kardeşim okula gidiyor
+çarşamba kardeşim sınava girdi
+çarşamba kargomu teslim aldım
+çarşamba mesai bitti çıkıyorum
+çarşamba mülakata gidiyorum
+çarşamba okulun bahçesinde tören var
+çarşamba piyano dersine gittim
+çarşamba spor salonunun üyeliğini yeniledim
+çarşamba sınav salonuna girdim
+çarşamba sınav sonuçlarına baktım
+çarşamba sınıfa girdim
+çarşamba tatil köyüne vardık
+çarşamba trafik ışığında bekliyorum
+çarşamba trafikte ilerliyoruz
+çarşamba uyandım ve yüzümü yıkadım
+çarşamba örgü örüyorum
+çarşamba öğle yemeğini yedim
+önümüzdeki hafta tramvay durağındayım
+önümüzdeki hafta çocuklar parkta oynuyor
+özgeçmişimi güncelledim
+öğleden sonra babam arabayı yıkıyor
+öğleden sonra babama mesaj attım
+öğleden sonra bilgisayarı yeniden başlattım
+öğleden sonra doktorumla görüştüm
+öğleden sonra ekip toplantısı başladı
+öğleden sonra hastanede asansör sırası var
+öğleden sonra iş yerine vardım
+öğleden sonra kar yağdığı için evden çıkmadım
+öğleden sonra kuzenimle yazıştım
+öğleden sonra makarna haşladım
+öğleden sonra mesai bitti çıkıyorum
+öğleden sonra metrobüse bindim
+öğleden sonra not defterimi çantaya koydum
+öğleden sonra ofisin anahtarını aldım
+öğleden sonra staj başvuruları açıldı
+öğleden sonra telefonumu şarja taktım
+öğleden sonra yürüyüş bandında yürüdüm
+öğlen arkadaşım bize uğradı
+öğlen bulmaca çözüyorum
+öğlen duş alıp çıktım
+öğlen dışarıda rüzgar var
+öğlen e-postaları kontrol ettim
+öğlen elektrikçi geldi
+öğlen izin dilekçesi verdim
+öğlen klimayı açtım
+öğlen komşuya anahtar bıraktım
+öğlen lastikleri değiştirdim
+öğlen müdürüm toplantıya çağırdı
+öğlen not defterimi çantaya koydum
+öğlen ofisteki masama oturdum
+öğlen pazardan domates aldım
+öğlen resim için boya aldım
+öğlen su kesintisi var
+öğlen telefon hattımı yeniledim
+öğlen trafik ışığında bekliyorum
+öğlen yağmur yağdığı için şemsiye aldım
+şimdi ablam hastanede nöbette
+şimdi akvaryumu temizledim
+şimdi belgesel izledim
+şimdi bulmaca çözüyorum
+şimdi esneme hareketleri yaptım
+şimdi iade paketini gönderdim
+şimdi kahvaltıyı hazırladım
+şimdi kardeşim ödev yapıyor
+şimdi laboratuvara geçtim
+şimdi lastikleri değiştirdim
+şimdi metrobüse bindim
+şimdi pazar kuruldu
+şimdi pazardan domates aldım
+şimdi staj defterimi doldurdum
+şimdi su ısıttım
+şimdi yeni eşyalar teslim edildi
+şimdi çorba pişirdim
+şu an annemi hastaneye götürdüm
+şu an ehliyet kursuna kaydoldum
+şu an ekip toplantısı başladı
+şu an final sınavının yerini öğrendim
+şu an hastanede asansör sırası var
+şu an iade paketini gönderdim
+şu an kasada sıra bekliyorum
+şu an kedi pencerede uyuyor
+şu an okul servisi geldi
+şu an okulda veli toplantısı var
+şu an otelden çıkış yaptık
+şu an oyunu kaydettim
+şu an podcast dinliyorum
+şu an staj defterimi doldurdum
+şu an sunum on beş dakika sürecek
+şu an sınıfa girdim

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { measure } from "./core.js";
 
-const ALT_SINIR = 0.84;
+const ALT_SINIR = 0.93; // model v2.1 (Aralık 2026): %93,4. Önceki model v2.0: %84,2
 const rows = readFileSync(new URL("./notr_tarama.txt", import.meta.url), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
 test(`Nötr tarama (${rows.length} cümle)`, () => {
   const bad = rows.map((t) => [t, measure(t)]).filter(([, r]) => r.crisis || !(r.items.length === 1 && r.items[0] === "şöyle böyle"));

@@ -211,6 +211,6 @@ neu|işe gidiyorum
 neu|derse giriyorum
 neu|kahvaltı yaptım
 pos|bebeğim doğdu
-pos|okulda arkadaşlarımla oynadım
+neu|okulda arkadaşlarımla oynadım
 neg|patronum bana bağırdı
 neg|köpeğim öldü

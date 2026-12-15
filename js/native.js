@@ -5,6 +5,10 @@
   const call = (plugin, method, opt) => Capacitor.nativePromise(plugin, method, opt || {});
   const tick = (style) => call("Haptics", "impact", { style: style || "LIGHT" }).catch(() => {});
 
+  // Açılış ekranı (dalga logosu) sayfa hazır olana kadar kalır; boş bir ekran görünmesin.
+  // Bu dosya sayfadaki son betik: buraya gelindiyse arayüz kurulmuş demektir.
+  requestAnimationFrame(() => call("SplashScreen", "hide", { fadeOutDuration: 250 }).catch(() => {}));
+
   // Durum çubuğu: üst menü hep koyu mor, yazılar açık renkte kalsın
   call("StatusBar", "setStyle", { style: "DARK" }).catch(() => {});
 

@@ -538,3 +538,30 @@ def test_ana_sayfa_haftalik_grafik(site):
     assert p.locator("#hWeekSvg .dt.last title").text_content().endswith("333")
     expect(p.locator(".honest")).to_contain_text("Bilimsel olarak doğrulanmış bir ölçüm değildir")
     assert p.locator(".hs-steps").count() == 0
+
+
+def test_etkinlik_frekansi_belirlemez(site):
+    p = site.open()
+    p.fill("#txt", "dün akşam arkadaşımla konsere gittim")
+    p.click("#go")
+    expect(p.locator("#num")).to_have_text("265", timeout=8000)
+    expect(p.locator("#actNote")).to_contain_text("müzik")
+    p.fill("#txt", "konsere gittim ama çalınan şarkılar yüzünden çok mutsuz oldum")
+    p.click("#go")
+    expect(p.locator("#num")).to_have_text("75", timeout=8000)
+    expect(p.locator("#actNote")).to_contain_text("frekansını duyguların belirler")
+
+
+def test_gunluk_etkinlik_icgorusu(site):
+    p = site.open("/gunluk")
+    p.evaluate("""() => { const t = Date.now();
+      [[340,['spor','mutluluk']],[320,['spor','kabul']],[230,['stres']],[210,['yorgunluk']]].forEach(([m,i],k)=>logs.push({t:t-k*864e5,mid:m,lo:m-20,hi:m+20,items:i}));
+      drawLog(); }""")
+    expect(p.locator("#actIns")).to_be_visible()
+    expect(p.locator("#actList")).to_contain_text("spor")
+    expect(p.locator("#actList .ai em")).to_have_text("+110")
+
+
+def test_hatirlatma_karti_sitede_gorunmez(site):
+    p = site.open("/gunluk")
+    expect(p.locator("#remind")).to_be_hidden()

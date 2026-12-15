@@ -755,3 +755,11 @@ nav .ddm a{border-radius:10px;padding:10px 12px}
 .remindC{display:flex;align-items:center;gap:12px}
 .remindC input[type=time]{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.sw input{width:22px;height:22px;accent-color:var(--pink)}
+.actn{margin-top:6px;font-size:14px;color:inherit;opacity:.78}
+.actins{margin:18px 0;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.actins h3{margin:0 0 4px;font-size:18px}.actins .hint{margin:0 0 12px}
+.ai{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.ai b{}.ai span{color:var(--mute);font-size:14px}.ai strong{color:var(--ink)}
+.ai em{font-style:normal;font-weight:800}.ai em.up{color:#2f9e6e}.ai em.down{color:#c2266e}
+@media(max-width:520px){.ai{grid-template-columns:1fr auto}.ai span{grid-column:1/-1;grid-row:2}}
+.remind[hidden],.actins[hidden]{display:none}

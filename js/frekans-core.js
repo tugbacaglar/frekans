@@ -8,8 +8,15 @@ const DEF=[
 ];
 const LV=[[20,"Utanç"],[30,"Suçluluk"],[50,"İlgisizlik"],[75,"Keder"],[100,"Korku"],[125,"İstek"],[150,"Öfke"],[175,"Gurur"],[200,"Cesaret"],[250,"Tarafsızlık"],[310,"İsteklilik"],[350,"Kabul"],[400,"Akıl"],[500,"Sevgi"],[540,"Neşe"],[600,"Huzur"],[700,"Aydınlanma"]];
 const AVG=204;
+// Etkinlikler (konser, spor, arkadaşlarla vakit…) bir duygu değildir: biri konserden mutlu, biri hüzünlü dönebilir.
+// Bu yüzden frekansı yalnızca duygular belirler; etkinlik listede bağlam olarak kalır, hesaba girmez.
+// Metinde yalnızca etkinlik varsa kişi "şöyle böyle" (dengede) sayılır; duygu uydurmayız.
+const ACTS=new Set(DEF.find(g=>g.c==="Aktiviteler").items.map(x=>x[0]));
+const isAct=n=>ACTS.has(n);
 function score(list){
  if(!list.length)return null;
+ const emo=list.filter(p=>!isAct(p.n));
+ if(!emo.length)list=[{n:"şöyle böyle",w:1,a:240,b:290}];else list=emo;
  const tw=list.reduce((s,p)=>s+p.w,0);
  const lo=Math.round(list.reduce((s,p)=>s+p.a*p.w,0)/tw),hi=Math.round(list.reduce((s,p)=>s+p.b*p.w,0)/tw);
  return{lo,hi,mid:Math.round((lo+hi)/2)};
@@ -394,5 +401,5 @@ function measureText(analyze, text) {
   return { crisis: false, items: picked.map((x) => x.n), mid: sc ? sc.mid : null, level: sc ? lvOf(sc.mid) : null };
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { DEF, LV, AVG, score, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, isCrisis, fold, measureText, detectTraps, VA, vaOf, VA_ZONE, lexNames };
+  module.exports = { DEF, LV, AVG, score, isAct, lvOf, makeModel, makeAnalyzer, trNormalize, CRISIS, isCrisis, fold, measureText, detectTraps, VA, vaOf, VA_ZONE, lexNames };
 }

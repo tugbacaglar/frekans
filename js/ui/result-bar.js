@@ -2,7 +2,7 @@
 let heroVis=true,footVis=false;
 function rbUpdate(r){const bar=$("rbar");
  if(!r){bar.classList.remove("show");setTimeout(()=>{if(!cur)bar.hidden=true},450);return}
- bar.hidden=false;$("rbN").textContent=r.mid;$("rbL").textContent=lvOf(r.mid);$("rbS").textContent=[...picked.keys()].join(" · ");$("saveBar").textContent="Kaydet";
+ bar.hidden=false;$("rbN").textContent=r.mid;$("rbL").textContent=lvOf(r.mid);{const k=[...picked.keys()],e=k.filter(n=>!isAct(n)),a=k.filter(isAct);$("rbS").textContent=(e.length?e:["şöyle böyle"]).join(" · ")+(a.length?" · bugün: "+a.join(", "):"")}$("saveBar").textContent="Kaydet";
  requestAnimationFrame(()=>bar.classList.toggle("show",!heroVis&&!footVis));}
 // Çubuk, büyük sonuç ve "Ölçümümü kaydet" düğmesi ekranda tam görünmüyorsa çıkar
 {const io=new IntersectionObserver(es=>{const e=es[0];heroVis=e.isIntersecting&&e.intersectionRatio>=.99&&!$("olc").classList.contains("vh");$("rbar").classList.toggle("show",!heroVis&&!footVis&&!!cur)},{threshold:[0,.99,1],rootMargin:"-64px 0px 0px 0px"});

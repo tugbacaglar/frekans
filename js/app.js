@@ -73,7 +73,7 @@ function calc(){
  $("olc").classList.toggle("nores",!r);
  // elle değiştirilen sonuçta düşünce tuzakları eski metne ait kalmasın
  if($("traps")&&(!r||+$("traps").dataset.mid!==r.mid))$("traps").hidden=true;
- if(!r){meanUI(null);guideUI();$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
+ if(!r){if($("actNote"))$("actNote").hidden=true;meanUI(null);guideUI();$("num").textContent="–";$("num").dataset.v="";$("num").classList.remove("glow");$("lvl").textContent="Henüz ölçüm yok";$("rng").textContent="Aşağıya nasıl hissettiğini yaz";$("cmp").hidden=true;[band,pin,you].forEach(e=>e.style.opacity=0);$("gap").textContent="–";$("gapt").textContent="Ölçüm yaptığında ortalamaya olan farkın burada görünecek.";ladder(null);recs(null);if(typeof auraUI==="function"){auraUI();letterCheck()}if(typeof sndUI==="function"){sndUI();drawHerkes()}return}
  countTo($("num"),r.mid,800);$("num").classList.add("glow");
  $("lvl").textContent="Seviye: "+lvOf(r.mid);
  {const dd=r.mid-AVG;$("rng").textContent=`Ortalamanın ${Math.abs(dd)} puan ${dd>=0?"üstünde":"altında"} · tahmini\u00a0aralık\u00a0${r.lo}\u2060–\u2060${r.hi}`;$("rng").title=`${it.length} duygunun yoğunluğa göre ağırlıklı ortalaması`}
@@ -84,6 +84,8 @@ function calc(){
  band.style.opacity=pin.style.opacity=you.style.opacity=1;
  band.style.left=pct(r.lo)+"%";band.style.width=Math.max(1.5,pct(r.hi)-pct(r.lo))+"%";
  pin.style.left=you.style.left=pct(r.mid)+"%";
+ {const acts=it.filter(p=>isAct(p.n)).map(p=>p.n),emo=it.some(p=>!isAct(p.n));const an=$("actNote");an.hidden=!acts.length;
+  if(acts.length)an.textContent=(emo?"Bugün: ":"Bugün: ")+acts.join(", ")+(emo?" · frekansını duyguların belirler, etkinlik not olarak tutulur.":" · nasıl hissettiğini de yazarsan frekansın ona göre çıkar.")}
  ladder(r.mid);recs(r);meanUI(r);guideUI();auraUI();letterCheck();if(typeof sndUI==="function"){sndUI();drawHerkes()}
 }
 function ladder(v){
@@ -188,7 +190,15 @@ function homeWeek(){const sv=$("hWeekSvg");if(!sv)return;
   else h+=`<circle class="dt${i===li?" last":""}" cx="${x(i)}" cy="${y(v)}" r="${i===li?6:4.5}"><title>${DN[dl.getDay()]}: ${v}</title></circle>`});
  if(li>=0)h+=`<text class="vl" x="${x(li)}" y="${y(vals[li])-14}" text-anchor="${li===6?"end":"middle"}">${vals[li]}</text>`;
  sv.innerHTML=h}
-function drawLog(){lastLogUI();homeWeek();
+/* Günlük: hangi etkinlik bu kişiye gerçekten iyi geliyor? Etkinlik geçen kayıtlarla geçmeyenlerin ortalaması.
+   Her iki tarafta en az 2 kayıt olmadan gösterilmez; az veriyle yanıltıcı olur. */
+function actInsight(){const box=$("actIns");if(!box)return;
+ const L=logs.filter(x=>typeof x.mid==="number"),names=[...new Set(L.flatMap(x=>(x.items||[]).filter(isAct)))];
+ const avg=a=>Math.round(a.reduce((s,x)=>s+x.mid,0)/a.length);
+ const rows=names.map(n=>{const w=L.filter(x=>(x.items||[]).includes(n)),o=L.filter(x=>!(x.items||[]).includes(n));return w.length>=2&&o.length>=2?{n,k:w.length,a:avg(w),b:avg(o)}:null}).filter(Boolean).sort((p,q)=>(q.a-q.b)-(p.a-p.b));
+ box.hidden=!rows.length;if(!rows.length)return;
+ $("actList").innerHTML=rows.map(r=>{const d=r.a-r.b;return`<div class="ai"><b>${esc(r.n)}</b><span>${r.k} kayıtta ortalaman <strong>${r.a}</strong>, diğer kayıtlarında ${r.b}</span><em class="${d>=0?"up":"down"}">${d>=0?"+":"−"}${Math.abs(d)}</em></div>`}).join("")}
+function drawLog(){lastLogUI();homeWeek();actInsight();
  const L=[...logs].sort((a,b)=>a.t-b.t);
  $("log").innerHTML=[...L].reverse().slice(0,30).map(x=>`<div><span class="dt">${esc(fmt(x.t))}</span><b>${+x.mid}</b><span class="it">${esc(lvOf(+x.mid))} · ${esc((x.items||[]).join(", "))}</span><button data-del="${+x.t}" aria-label="Kaydı sil">×</button></div>`).join("");
  if(L.length){

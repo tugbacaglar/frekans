@@ -26,6 +26,9 @@
   $("auraDl").textContent = "Kartı kaydet ya da paylaş";
   $("auraShare").hidden = true;
 
+  // Uygulamada kayıtlar tarayıcıda değil, telefonun kendisinde durur
+  document.querySelectorAll("p.lead").forEach((p) => { if (p.textContent.includes("bu tarayıcıda saklanır")) p.textContent = p.textContent.replace("bu tarayıcıda saklanır", "bu telefonda saklanır"); });
+
   // Sonuç geldiğinde hafif bir titreşim
   const obs = new MutationObserver(() => { if (document.body.classList.contains("rbon")) tick(); });
   obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
@@ -38,7 +41,7 @@
   let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
   on.checked = !!st.on; if (st.t) time.value = st.t;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: on.checked, t: time.value })); } catch {} };
-  const say = () => { txt.textContent = on.checked ? `Her gün ${time.value}'de "Bugün nasıl hissediyorsun?" diye soracağım.` : 'Her gün seçtiğin saatte "Bugün nasıl hissediyorsun?" diye sorayım.'; };
+  const say = () => { txt.textContent = on.checked ? `Her gün saat ${time.value} olunca "Bugün nasıl hissediyorsun?" diye soracağım.` : 'Her gün seçtiğin saatte "Bugün nasıl hissediyorsun?" diye sorayım.'; };
   async function apply() {
     await call("LocalNotifications", "cancel", { notifications: [{ id: ID }] }).catch(() => {});
     if (!on.checked) { save(); say(); return; }

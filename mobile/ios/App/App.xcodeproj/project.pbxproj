@@ -23,6 +23,7 @@
 		F12E5A000000000000000014 /* FrekansWidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000004 /* FrekansWidgetShared.swift */; };
 		F12E5A000000000000000015 /* FrekansWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000005 /* FrekansWidget.swift */; };
 		F12E5A000000000000000024 /* FrekansWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000008 /* FrekansWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F12E5B49C8732F87F03B7D1F /* StoreShots.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E5B320A4033E5AC197270 /* StoreShots.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,7 @@
 		F12E5A000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F12E5A000000000000000007 /* FrekansWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FrekansWidget.entitlements; sourceTree = "<group>"; };
 		F12E5A000000000000000008 /* FrekansWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FrekansWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F12E5B320A4033E5AC197270 /* StoreShots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreShots.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,6 +127,7 @@
 				F12E5A000000000000000001 /* WidgetBridgePlugin.swift */,
 				F12E5A000000000000000002 /* WidgetPreviewRenderer.swift */,
 				F12E5A000000000000000003 /* App.entitlements */,
+				F12E5B320A4033E5AC197270 /* StoreShots.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -264,6 +267,7 @@
 				F12E5A000000000000000011 /* WidgetBridgePlugin.swift in Sources */,
 				F12E5A000000000000000012 /* WidgetPreviewRenderer.swift in Sources */,
 				F12E5A000000000000000013 /* FrekansWidgetShared.swift in Sources */,
+				F12E5B49C8732F87F03B7D1F /* StoreShots.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

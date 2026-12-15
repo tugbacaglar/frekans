@@ -53,3 +53,54 @@ workflows:
       - xcodebuild.log
       - uygulama-kaydi.txt
       - widget-kaydi.txt
+
+  app-store-ekranlari:
+    name: App Store ekran görüntüleri (ücretsiz, hesap gerekmez)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      node: 24
+      xcode: latest
+    triggering:
+      events: []
+    scripts:
+      - name: Web dosyalarını uygulamaya kopyala
+        working_directory: mobile
+        script: |
+          npm ci
+          npm run sync
+      - name: Uygulamayı derle (simülatör)
+        working_directory: mobile/ios/App
+        script: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/build" CODE_SIGNING_ALLOWED=NO build | tail -20
+      - name: Pro Max simülatöründe ekranları gez ve görüntü al
+        script: |
+          mkdir -p "$CM_BUILD_DIR/magaza"
+          xcrun simctl list devices available | grep -E "Pro Max" || true
+          DEV=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[6-9] Pro Max \(" | grep -oE "[0-9A-F-]{36}")
+          [ -z "$DEV" ] && DEV=$(xcrun simctl list devices available | grep -m1 -E "Pro Max \(" | grep -oE "[0-9A-F-]{36}")
+          echo "Simülatör: $DEV"
+          xcrun simctl boot "$DEV"
+          xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
+          APP=$(find "$CM_BUILD_DIR/build/Build/Products" -name "App.app" -maxdepth 3 | head -1)
+          xcrun simctl install "$DEV" "$APP"
+          # Isınma: ilk açılış yavaş olduğu için bir kez açıp kapat
+          xcrun simctl launch "$DEV" com.tugbacaglar.frekans; sleep 15; xcrun simctl terminate "$DEV" com.tugbacaglar.frekans || true
+          # Uygulama 10. saniyeden itibaren her 8 saniyede bir ekran değiştirir (StoreShots.swift); görüntüler 5 sn sonra alınır
+          xcrun simctl launch "$DEV" com.tugbacaglar.frekans -storeShots
+          sleep 15; xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/magaza/1-ana-sayfa.png"
+          sleep 8;  xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/magaza/2-sonuc.png"
+          sleep 8;  xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/magaza/3-aura.png"
+          sleep 8;  xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/magaza/4-gunluk.png"
+          sleep 8;  xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/magaza/5-oneriler.png"
+          # Widget görselleri (aynı kodla çizilir)
+          xcrun simctl terminate "$DEV" com.tugbacaglar.frekans || true
+          xcrun simctl launch "$DEV" com.tugbacaglar.frekans -widgetDemo; sleep 22
+          DATA=$(xcrun simctl get_app_container "$DEV" com.tugbacaglar.frekans data)
+          cp "$DATA"/Documents/widget-*.png "$CM_BUILD_DIR/magaza/" || echo "Widget görselleri bulunamadı"
+    artifacts:
+      - magaza/*.png

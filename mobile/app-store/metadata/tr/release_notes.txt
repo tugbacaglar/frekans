@@ -1,0 +1,1 @@
+İlk sürüm: duygu analizi, 15 mitolojik aura kartı, ana ekran widget'ı, günlük ve hatırlatma bildirimi.

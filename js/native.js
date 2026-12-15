@@ -69,6 +69,23 @@
   // Yalnızca test derlemesi: Swift tarafı "-widgetDemo" ile açılınca bunu çağırır (WidgetPreviewRenderer)
   window.frekansWidgetDemo = () => { $("txt").value = "bugün sınav yüzünden biraz stresliydim ama akşam arkadaşlarımla konuşunca rahatladım, kendimi umutlu hissediyorum"; $("go").click(); };
 
+  // Yalnızca test derlemesi: App Store ekran görüntüleri için ekranları sırayla gösterir (Swift: StoreShots, "-storeShots")
+  window.frekansStoreShot = (step) => {
+    const top = () => { document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, 0); };
+    if (step === 0) { go("olc"); top(); }
+    if (step === 1) { $("txt").value = "bugün sınav yüzünden biraz stresliydim ama akşam arkadaşlarımla konuşunca rahatladım, kendimi umutlu hissediyorum"; $("go").click(); setTimeout(top, 600); }
+    if (step === 2) { go("aura"); top(); }
+    if (step === 3) {
+      if (logs.length < 5) { // örnek iki haftalık günlük (yalnızca bu test kurulumunda; gerçek kullanıcıda çalışmaz)
+        const d = [[230, ["stres", "yorgunluk"]], [310, ["umut", "spor"]], [180, ["kaygı"]], [350, ["kabul", "arkadaşlarla vakit"]], [270, ["şöyle böyle"]], [420, ["sevgi", "müzik"]], [200, ["yorgunluk"]], [330, ["rahatlama", "doğa yürüyüşü"]], [150, ["stres", "sosyal medya"]], [380, ["mutluluk", "arkadaşlarla vakit"]], [290, ["merak"]], [340, ["umut", "spor"]], [260, ["şöyle böyle"]], [276, ["umut", "rahatlama"]]];
+        d.forEach(([mid, items], k) => logs.push({ t: Date.now() - (13 - k) * 864e5, mid, lo: mid - 25, hi: mid + 25, items }));
+        drawLog();
+      }
+      go("gunluk"); top();
+    }
+    if (step === 4) { go("yukselt"); top(); setTimeout(() => { const c = document.querySelectorAll("#recs .kc"); if (c[0]) c[0].click(); if (c[1]) c[1].click(); }, 500); }
+  };
+
   // --- Günlük hatırlatma bildirimi ---
   const KEY = "frekans_hatirlatma", ID = 7001;
   const box = $("remind"), on = $("remindOn"), time = $("remindTime"), txt = $("remindTxt");

@@ -15,6 +15,7 @@ class FrekansBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         #if DEBUG
         WidgetPreviewRenderer.runIfRequested(webView: webView)
+        StoreShots.runIfRequested(webView: webView)
         #endif
     }
 }

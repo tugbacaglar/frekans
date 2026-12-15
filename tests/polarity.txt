@@ -205,3 +205,12 @@ neu|kahvaltıda yumurta yedim
 neu|yağmur yağıyor
 crisis|yaşamak istemiyorum artık
 crisis|her şeyi bitirmek istiyorum, ölmek istiyorum
+neu|okula gidiyorum ofise
+neu|okula gidiyorum
+neu|işe gidiyorum
+neu|derse giriyorum
+neu|kahvaltı yaptım
+pos|bebeğim doğdu
+pos|okulda arkadaşlarımla oynadım
+neg|patronum bana bağırdı
+neg|köpeğim öldü

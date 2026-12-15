@@ -114,7 +114,7 @@ const CLASS_STEMS = {
   mutluluk: /^(mutlu|sevin|neşe|keyif|iyiy|iyi|güzel|harika|mükemmel|gül)/,
   üzüntü: /^(üzgün|üzül|kederli|hüzün)/,
   korku: /^(kork|endişe|kaygı)/,
-  öfke: /^(kız[gd]|sinir|öfke)/,
+  öfke: /^(kız[gd]|sinir|öfke|bağır|azarla|hakaret)/,
 };
 const CRISIS = /intihar|kendimi öldür|ölmek istiyorum|ölmek isterdim|yaşamak istemiyorum|yaşamanın (bir )?anlamı yok|kendime zarar|hayatıma son|her şeye son vermek|canıma kıy|bileklerimi kes|kendimi as|uyuyup uyanmasam|ölsem (de|keşke|daha iyi)|keşke ölsem|keşke hiç doğmasaydım|ortadan kaybolmak istiyorum/;
 const isCrisis = (t) => CRISIS_F.test(fold(trLow(t)));
@@ -242,7 +242,10 @@ function makeAnalyzer(predict) {
       // TREMO'da "nötr" sınıfı yok; model "markete gittim" gibi olay anlatımlarına da yüksek mutluluk verir.
       // Metinde hiç duygu ipucu yoksa (sözlük, kök ya da "hissediyorum/kendimi" gibi) modelden çok yüksek güven iste.
       if (!emoFound && !hasCue && /\bhava\b|yagmur yag|kar yag|gunes acti|bulutlu/.test(clean)) return; // hava durumu bir duygu değildir ("hava bulutlu")
-      if (!emoFound && !hasCue && p < ("nötr" in probs ? 0.5 : 0.9)) return; // v2 "nötr" diyebildiği için daha az temkin yeter
+      // Metinde hiçbir duygu ipucu yoksa: model olumsuz olayları ("patronum beni kovdu") iyi tanır, ama
+      // "okula gidiyorum" gibi sıradan cümlelere konu kelimeleri (okul, tatil…) yüzünden %50-65 mutluluk verebilir.
+      // Bu yüzden ipucusuz metinde mutluluk için çok daha yüksek güven isteriz.
+      if (!emoFound && !hasCue && p < ("nötr" in probs ? (cls === "mutluluk" ? 0.7 : 0.5) : 0.9)) return;
       if (strict && !found.size && !toks.some((t) => Object.values(CLASS_STEMS_F).some((re) => re.test(t)))) return; // duygu sözcüğü olmayan parçada modele tek başına güvenme
       const w = Math.max(1, Math.min(5, (p >= 0.9 ? 4 : p >= 0.65 ? 3 : 2) + globalUp - globalDown));
       found.set(CLASS_ITEM[cls], { n: CLASS_ITEM[cls], w, fam: cls, why: `model: %${Math.round(p * 100)} ${cls}`, model: true });
@@ -252,7 +255,7 @@ function makeAnalyzer(predict) {
     // kişi sonucu görüp yoğunluğu ayarlayabilir ya da "Sonuç yanlış mı?" ile bildirebilir.
     if (!found.size && !strict && "nötr" in probs && probs["nötr"] < 0.4 && toks.length >= 2) {
       const [cls, p] = Object.entries(probs).filter(([c]) => c !== "nötr" && CLASS_ITEM[c] && !negated.has(c)).sort((a, b) => b[1] - a[1])[0] || [];
-      if (cls && p >= 0.35 && toks.length >= 3) found.set(CLASS_ITEM[cls], { n: CLASS_ITEM[cls], w: 2, fam: cls, why: `model: %${Math.round(p * 100)} ${cls} (tahmin)`, model: true });
+      if (cls && p >= (!hasCue && cls === "mutluluk" ? 0.7 : 0.35) && toks.length >= 3) found.set(CLASS_ITEM[cls], { n: CLASS_ITEM[cls], w: 2, fam: cls, why: `model: %${Math.round(p * 100)} ${cls} (tahmin)`, model: true });
     }
     // olumlu bir ifade olumsuzlanmış ve başka bir şey yoksa ("hiç gülmedim", "mutlu olamıyorum") hafif bir üzüntü say
     if (!found.size && negated.has("mutluluk")) found.set("üzüntü", { n: "üzüntü", w: 2, fam: "üzüntü", why: "olumsuzlanan olumlu ifade" });

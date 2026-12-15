@@ -17,7 +17,37 @@
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
+		F12E5A000000000000000011 /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000001 /* WidgetBridgePlugin.swift */; };
+		F12E5A000000000000000012 /* WidgetPreviewRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000002 /* WidgetPreviewRenderer.swift */; };
+		F12E5A000000000000000013 /* FrekansWidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000004 /* FrekansWidgetShared.swift */; };
+		F12E5A000000000000000014 /* FrekansWidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000004 /* FrekansWidgetShared.swift */; };
+		F12E5A000000000000000015 /* FrekansWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000005 /* FrekansWidget.swift */; };
+		F12E5A000000000000000024 /* FrekansWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F12E5A000000000000000008 /* FrekansWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F12E5A000000000000000025 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F12E5A000000000000000022;
+			remoteInfo = FrekansWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F12E5A000000000000000023 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F12E5A000000000000000024 /* FrekansWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -31,6 +61,14 @@
 		9575E844302683A6004C1ED7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		F12E5A000000000000000001 /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
+		F12E5A000000000000000002 /* WidgetPreviewRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPreviewRenderer.swift; sourceTree = "<group>"; };
+		F12E5A000000000000000003 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		F12E5A000000000000000004 /* FrekansWidgetShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrekansWidgetShared.swift; sourceTree = "<group>"; };
+		F12E5A000000000000000005 /* FrekansWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrekansWidget.swift; sourceTree = "<group>"; };
+		F12E5A000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F12E5A000000000000000007 /* FrekansWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FrekansWidget.entitlements; sourceTree = "<group>"; };
+		F12E5A000000000000000008 /* FrekansWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FrekansWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -42,6 +80,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F12E5A000000000000000017 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -49,6 +94,8 @@
 			isa = PBXGroup;
 			children = (
 				504EC3061FED79650016851F /* App */,
+				F12E5A000000000000000009 /* Shared */,
+				F12E5A000000000000000010 /* FrekansWidget */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -57,6 +104,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				F12E5A000000000000000008 /* FrekansWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -74,8 +122,29 @@
 				504EC3131FED79650016851F /* Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				F12E5A000000000000000001 /* WidgetBridgePlugin.swift */,
+				F12E5A000000000000000002 /* WidgetPreviewRenderer.swift */,
+				F12E5A000000000000000003 /* App.entitlements */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		F12E5A000000000000000009 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F12E5A000000000000000004 /* FrekansWidgetShared.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F12E5A000000000000000010 /* FrekansWidget */ = {
+			isa = PBXGroup;
+			children = (
+				F12E5A000000000000000005 /* FrekansWidget.swift */,
+				F12E5A000000000000000006 /* Info.plist */,
+				F12E5A000000000000000007 /* FrekansWidget.entitlements */,
+			);
+			path = FrekansWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -88,10 +157,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				F12E5A000000000000000023 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F12E5A000000000000000026 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -100,6 +171,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F12E5A000000000000000022 /* FrekansWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F12E5A000000000000000021 /* Build configuration list for PBXNativeTarget "FrekansWidgetExtension" */;
+			buildPhases = (
+				F12E5A000000000000000016 /* Sources */,
+				F12E5A000000000000000017 /* Frameworks */,
+				F12E5A000000000000000018 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FrekansWidgetExtension;
+			productName = FrekansWidgetExtension;
+			productReference = F12E5A000000000000000008 /* FrekansWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -114,6 +202,9 @@
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
+					};
+					F12E5A000000000000000022 = {
+						CreatedOnToolsVersion = 16.0;
 					};
 				};
 			};
@@ -134,6 +225,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				F12E5A000000000000000022 /* FrekansWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -151,6 +243,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F12E5A000000000000000018 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -162,10 +261,30 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
+				F12E5A000000000000000011 /* WidgetBridgePlugin.swift in Sources */,
+				F12E5A000000000000000012 /* WidgetPreviewRenderer.swift in Sources */,
+				F12E5A000000000000000013 /* FrekansWidgetShared.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F12E5A000000000000000016 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F12E5A000000000000000014 /* FrekansWidgetShared.swift in Sources */,
+				F12E5A000000000000000015 /* FrekansWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F12E5A000000000000000026 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F12E5A000000000000000022 /* FrekansWidgetExtension */;
+			targetProxy = F12E5A000000000000000025 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -291,6 +410,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -313,6 +433,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -324,6 +445,52 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tugbacaglar.frekans;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F12E5A000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = FrekansWidget/FrekansWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = FrekansWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tugbacaglar.frekans.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F12E5A000000000000000020 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = FrekansWidget/FrekansWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = FrekansWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tugbacaglar.frekans.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -347,6 +514,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F12E5A000000000000000021 /* Build configuration list for PBXNativeTarget "FrekansWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F12E5A000000000000000019 /* Debug */,
+				F12E5A000000000000000020 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

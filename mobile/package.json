@@ -19,6 +19,7 @@
     "@capacitor/status-bar": "^9.0.2"
   },
   "devDependencies": {
+    "@bacons/xcode": "^1.0.0-alpha.33",
     "@capacitor/cli": "^9.2.0"
   }
 }

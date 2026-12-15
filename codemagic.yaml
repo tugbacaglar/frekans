@@ -24,7 +24,7 @@ workflows:
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$CM_BUILD_DIR/build" CODE_SIGNING_ALLOWED=NO build | tee "$CM_BUILD_DIR/xcodebuild.log" | tail -40
-      - name: Simülatörde aç ve ekran görüntüsü al
+      - name: Simülatörde aç, açılış süresini ölç, widget'ı dene
         script: |
           mkdir -p "$CM_BUILD_DIR/ekran"
           DEV=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[5-9]( Pro)? \(" | grep -oE "[0-9A-F-]{36}")
@@ -32,12 +32,24 @@ workflows:
           xcrun simctl boot "$DEV"
           xcrun simctl bootstatus "$DEV" -b
           APP=$(find "$CM_BUILD_DIR/build/Build/Products" -name "App.app" -maxdepth 3 | head -1)
+          echo "Uygulamadaki eklentiler:"; ls "$APP/PlugIns" || echo "PlugIns klasörü YOK"
           xcrun simctl install "$DEV" "$APP"
+          # 1) Açılış süresi: 2, 5 ve 10. saniyede ekran
           xcrun simctl launch "$DEV" com.tugbacaglar.frekans
-          sleep 12
-          xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/ekran/1-acilis.png"
-          sleep 8
-          xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/ekran/2-son.png"
+          sleep 2;  xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/ekran/1-acilis-2sn.png"
+          sleep 3;  xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/ekran/2-acilis-5sn.png"
+          sleep 5;  xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/ekran/3-acilis-10sn.png"
+          xcrun simctl terminate "$DEV" com.tugbacaglar.frekans || true
+          # 2) Widget denemesi: örnek cümle analiz edilir, widget'ın üç boyu görsel olarak kaydedilir
+          xcrun simctl launch --console-pty "$DEV" com.tugbacaglar.frekans -widgetDemo > "$CM_BUILD_DIR/uygulama-kaydi.txt" 2>&1 &
+          sleep 22
+          xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/ekran/4-sonuc.png"
+          DATA=$(xcrun simctl get_app_container "$DEV" com.tugbacaglar.frekans data)
+          ls -la "$DATA/Documents" || true
+          cp "$DATA"/Documents/widget-*.png "$CM_BUILD_DIR/ekran/" || echo "Widget görselleri bulunamadı"
+          xcrun simctl spawn "$DEV" log show --last 2m --predicate 'eventMessage CONTAINS "frekans widgetDemo"' > "$CM_BUILD_DIR/widget-kaydi.txt" 2>&1 || true
     artifacts:
       - ekran/*.png
       - xcodebuild.log
+      - uygulama-kaydi.txt
+      - widget-kaydi.txt

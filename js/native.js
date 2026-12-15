@@ -33,6 +33,38 @@
   const obs = new MutationObserver(() => { if (document.body.classList.contains("rbon")) tick(); });
   obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
+  // --- Ana ekran widget'ı: her ölçümden sonra kartın sahnesi (kare) ve sonuç widget'a yazılır ---
+  // Yazılan metin gönderilmez; yalnızca frekans, seviye, sembol ve duygu adları.
+  function widgetArt(m) {
+    const A = arcOf(m.mid, m.items), S = 1080, c = document.createElement("canvas"); c.width = S; c.height = Math.round(S * 960 / 540);
+    const x = c.getContext("2d"); x.scale(S / 540, S / 540);
+    SCENES[A.scene](x, 0, rng(hash(m.t + "|" + m.items.map((i) => i.n).join("|")) + 1));
+    grain(x, 99);
+    const out = document.createElement("canvas"); out.width = out.height = 720;
+    // sahnenin ortadaki asıl çizimi (540x960 kartta y≈170..710)
+    out.getContext("2d").drawImage(c, 0, 170 * S / 540, S, S, 0, 0, 720, 720);
+    return { A, png: out.toDataURL("image/png").split(",")[1] };
+  }
+  async function pushWidget(entry) {
+    if (!entry || typeof entry.mid !== "number") return;
+    try {
+      await arcanaFonts;
+      const m = { mid: entry.mid, items: (entry.items || []).map((n) => ({ n, w: 1 })), t: entry.t || Date.now() };
+      const { A, png } = widgetArt(m);
+      await call("WidgetBridge", "save", { mid: entry.mid, level: lvOf(entry.mid), symbol: A.name, motto: A.motto,
+        items: (entry.items || []).filter((n) => !isAct(n)), t: entry.t || Date.now(), art: png });
+    } catch (e) { console.warn("widget güncellenemedi", e); }
+  }
+  // Yeni bir sonuç her hesaplandığında widget'ı güncelle (calc sitenin ortak hesaplama fonksiyonu)
+  if (typeof calc === "function") {
+    const _calc = calc;
+    calc = function () { const r = _calc.apply(this, arguments); if (cur) pushWidget({ mid: cur.mid, items: [...picked.keys()], t: Date.now() }); return r; };
+  }
+  // Açılışta: son kayıt varsa widget onunla dolsun (örneğin uygulama yeniden kurulduysa)
+  { const last = [...logs].sort((a, b) => b.t - a.t)[0]; if (last) pushWidget({ mid: +last.mid, items: last.items || [], t: last.t }); }
+  // Yalnızca test derlemesi: Swift tarafı "-widgetDemo" ile açılınca bunu çağırır (WidgetPreviewRenderer)
+  window.frekansWidgetDemo = () => { $("txt").value = "bugün sınav yüzünden biraz stresliydim ama akşam arkadaşlarımla konuşunca rahatladım, kendimi umutlu hissediyorum"; $("go").click(); };
+
   // --- Günlük hatırlatma bildirimi ---
   const KEY = "frekans_hatirlatma", ID = 7001;
   const box = $("remind"), on = $("remindOn"), time = $("remindTime"), txt = $("remindTxt");

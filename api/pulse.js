@@ -1,4 +1,5 @@
 import { hasRedis, pipeline, limited, clientIp } from "../lib/redis.js";
+import { appCors } from "../lib/cors.js";
 
 // Anonim topluluk ortalaması. Saklananlar: anonim cihaz kimliği, sonuç (sayı), zaman, ülke kodu.
 const DAY = 864e5;
@@ -24,6 +25,7 @@ async function summary() {
 }
 
 export default async function handler(req, res) {
+  if (appCors(req, res)) return;
   if (!hasRedis) {
     const empty = { n24: 0, avg24: 0, hours: [] };
     return res.status(200).json({ all: empty, tr: empty, disabled: true });

@@ -748,3 +748,10 @@ nav .ddm a{border-radius:10px;padding:10px 12px}
 .honest .links{margin-top:12px;display:flex;gap:18px;flex-wrap:wrap}
 .faqh{font-size:22px;margin:0 0 8px}
 @media(max-width:700px){.honest{grid-template-columns:1fr}}
+/* Uygulama: üst menü çentiğin altına girmesin; günlük hatırlatma kartı */
+.app nav{padding-top:env(safe-area-inset-top)}
+.remind{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.remind h3{margin:0 0 4px;font-size:18px}.remind .hint{margin:0}
+.remindC{display:flex;align-items:center;gap:12px}
+.remindC input[type=time]{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}.sw input{width:22px;height:22px;accent-color:var(--pink)}

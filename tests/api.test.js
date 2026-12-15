@@ -27,7 +27,7 @@ before(async () => { feedback = (await import("../api/feedback.js")).default; pu
 
 function call(handler, { method = "GET", headers = {}, body, query = {} } = {}) {
   return new Promise((resolve) => {
-    const res = { code: 200, h: {}, setHeader(k, v) { this.h[k] = v; }, status(c) { this.code = c; return this; }, json(j) { resolve({ code: this.code, json: j }); } };
+    const res = { code: 200, h: {}, setHeader(k, v) { this.h[k] = v; }, status(c) { this.code = c; return this; }, json(j) { resolve({ code: this.code, json: j, h: this.h }); }, end() { resolve({ code: this.code, h: this.h }); } };
     const raw = body ? JSON.stringify(body) : "";
     handler({ method, query, body, headers: { "x-forwarded-for": "1.2.3." + Math.floor(Math.random() * 250), ...(body ? { "content-type": "application/json", "content-length": String(raw.length) } : {}), ...headers } }, res);
   });
@@ -61,4 +61,14 @@ test("yönetim: doğru anahtarla mesajlar ve istatistikler gelir", async () => {
 test("topluluk: geçersiz değer reddedilir", async () => {
   assert.equal((await call(pulse, { method: "POST", body: { id: "cihaz-123456", mid: 5000 } })).code, 400);
   assert.equal((await call(pulse, { method: "POST", body: { id: "x", mid: 200 } })).code, 400);
+});
+
+test("uygulama (capacitor://localhost) API'ye erişebilir, başka siteler erişemez", async () => {
+  const pre = await call(pulse, { method: "OPTIONS", headers: { origin: "capacitor://localhost" } });
+  assert.equal(pre.code, 204);
+  assert.equal(pre.h["Access-Control-Allow-Origin"], "capacitor://localhost");
+  const ok = await call(pulse, { headers: { origin: "capacitor://localhost" } });
+  assert.equal(ok.h["Access-Control-Allow-Origin"], "capacitor://localhost");
+  const evil = await call(pulse, { headers: { origin: "https://kotu-site.example" } });
+  assert.equal(evil.h["Access-Control-Allow-Origin"], undefined);
 });

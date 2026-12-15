@@ -1,4 +1,5 @@
 import { hasRedis, pipeline, limited, clientIp } from "../lib/redis.js";
+import { appCors } from "../lib/cors.js";
 import { communityStats, reportStats } from "../lib/stats.js";
 import { timingSafeEqual, createHash } from "node:crypto";
 
@@ -13,6 +14,7 @@ const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const LABELS = ["mutluluk", "üzüntü", "korku", "öfke", "tiksinme", "şaşırma", "nötr", "diğer"];
 
 export default async function handler(req, res) {
+  if (appCors(req, res)) return;
   res.setHeader("Cache-Control", "no-store");
   if (!hasRedis) return res.status(503).json({ error: "veritabanı bağlı değil" });
   try {

@@ -1,0 +1,23 @@
+{
+  "appId": "com.tugbacaglar.frekans",
+  "appName": "frekans",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#2a0b2e"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#2a0b2e",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#e8457f"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": true
+    }
+  }
+}

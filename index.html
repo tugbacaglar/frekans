@@ -37,7 +37,7 @@
 <meta name="theme-color" content="#3d1033">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=55a9a4a2">
+<link rel="stylesheet" href="/css/style.css?v=822001d1">
 <script>try{const t=localStorage.getItem("frekans-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -272,6 +272,10 @@
   <p class="lead">Nöroplastisite tekrarla çalışır; tek bir ölçüm değil, zaman içindeki yön önemli. Üyelik gerekmez: kayıtların sadece bu tarayıcıda saklanır.</p>
   <div class="acts" style="margin-top:18px;align-items:center"><button class="go" id="saveBtn" disabled>Şu anki ölçümü kaydet</button><label class="share"><input type="checkbox" id="shareCk" checked> Sonucumu topluluk ortalamasına anonim olarak ekle</label></div>
   <div class="lstat" id="lstat"></div>
+  <div class="remind" id="remind" hidden>
+   <div><h3>Günlük hatırlatma</h3><p class="hint" id="remindTxt">Her gün seçtiğin saatte "Bugün nasıl hissediyorsun?" diye sorayım.</p></div>
+   <div class="remindC"><input type="time" id="remindTime" value="21:00" aria-label="Hatırlatma saati"><label class="sw"><input type="checkbox" id="remindOn"><span>Açık</span></label></div>
+  </div>
   <div class="calw"><h3>Duygu takvimin</h3><p class="hint">Son 12 ay. Her kare bir gün, rengi o günün ortalama frekansı.</p><div class="scroll"><div class="cal" id="cal"></div></div><div class="calk"><span>düşük</span><i></i><span>yüksek</span></div></div>
   <div class="chart"><svg id="chart" role="img" aria-label="Zaman içindeki frekans indeksi grafiği"></svg></div>
   <div class="emap" id="emapW">
@@ -574,6 +578,7 @@
  </div>
 </footer>
 
+<script src="/js/env.js?v=48a316d2"></script>
 <script src="/js/frekans-core.js?v=614f81a3"></script>
 <script src="/js/app.js?v=117cdc9e"></script>
 <script src="/js/ui/picker.js?v=80c9cc1e"></script>
@@ -586,14 +591,15 @@
 <script src="/js/ui/sound.js?v=52f0ca39"></script>
 <script src="/js/ui/calendar.js?v=b9cf9e52"></script>
 <script src="/js/ui/program.js?v=4554966e"></script>
-<script src="/js/ui/community.js?v=843fd26d"></script>
+<script src="/js/ui/community.js?v=1452dab6"></script>
 <script src="/js/ui/speech.js?v=305ffa75"></script>
-<script src="/js/ui/feedback.js?v=21360038"></script>
+<script src="/js/ui/feedback.js?v=18f18066"></script>
 <script src="/js/ui/router.js?v=0a5e130a"></script>
 <script src="/js/ui/result-bar.js?v=0361fa65"></script>
 <script src="/js/ui/motion.js?v=529ccb87"></script>
 <script src="/js/ui/insight.js?v=ea4c4dbf"></script>
 <script src="/js/ui/emomap.js?v=45f0b7a5"></script>
 <script src="/js/main.js?v=748ebda2"></script>
+<script src="/js/native.js?v=77b08440"></script>
 </body>
 </html>

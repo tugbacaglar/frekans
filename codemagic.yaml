@@ -1,0 +1,43 @@
+# frekans. iPhone uygulaması: bulutta derleme (Mac gerekmez).
+# "ios-simulator-test": Apple hesabı GEREKMEZ, ücretsizdir. Uygulamayı derler, bir iPhone simülatöründe açar
+# ve ekran görüntülerini "Artifacts" bölümüne koyar.
+workflows:
+  ios-simulator-test:
+    name: iOS simülatör testi (ücretsiz, hesap gerekmez)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      node: 24
+      xcode: latest
+    triggering:
+      events: []
+    scripts:
+      - name: Web dosyalarını uygulamaya kopyala
+        working_directory: mobile
+        script: |
+          npm ci
+          npm run sync
+      - name: Uygulamayı derle (simülatör)
+        working_directory: mobile/ios/App
+        script: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/build" CODE_SIGNING_ALLOWED=NO build | tee "$CM_BUILD_DIR/xcodebuild.log" | tail -40
+      - name: Simülatörde aç ve ekran görüntüsü al
+        script: |
+          mkdir -p "$CM_BUILD_DIR/ekran"
+          DEV=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[5-9]( Pro)? \(" | grep -oE "[0-9A-F-]{36}")
+          echo "Simülatör: $DEV"
+          xcrun simctl boot "$DEV"
+          xcrun simctl bootstatus "$DEV" -b
+          APP=$(find "$CM_BUILD_DIR/build/Build/Products" -name "App.app" -maxdepth 3 | head -1)
+          xcrun simctl install "$DEV" "$APP"
+          xcrun simctl launch "$DEV" com.tugbacaglar.frekans
+          sleep 12
+          xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/ekran/1-acilis.png"
+          sleep 8
+          xcrun simctl io "$DEV" screenshot "$CM_BUILD_DIR/ekran/2-son.png"
+    artifacts:
+      - ekran/*.png
+      - xcodebuild.log

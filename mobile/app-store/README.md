@@ -7,7 +7,7 @@ Bu klasörde App Store'a göndermek için gereken her şey hazır. **Ödeme yapm
 | `metadata/tr/` | Ad, alt başlık, tanıtım metni, açıklama, anahtar kelimeler, sürüm notu, bağlantılar (karakter sınırlarına uygun) |
 | `gizlilik-beyani.md` | App Store Connect "Uygulama Gizliliği" sorularının cevapları (koddan çıkarıldı) |
 | `magaza-bilgileri.md` | Kategori, yaş derecelendirmesi cevapları, inceleme ekibine not |
-| `ekranlar/` | App Store ekran görüntüleri (Codemagic "App Store ekran görüntüleri" akışından) |
+| `ekranlar/` | App Store ekran görüntüleri, 1320×2868 (6.9"). Codemagic "App Store ekran görüntüleri" akışının zip'i `python3 scripts/cerceve.py <zip içindeki magaza klasörü> ekranlar` ile çerçevelenir |
 
 ## Ödeme yaptığın gün yapılacaklar (sırayla)
 

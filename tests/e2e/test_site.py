@@ -568,8 +568,10 @@ def test_hatirlatma_karti_sitede_gorunmez(site):
 
 
 def test_telefonda_gunduz_duygu_listesi_okunur(phone):
-    p = phone.open("/")
-    p.emulate_media(color_scheme="light")
-    p.evaluate("document.querySelector('.hero').classList.add('day')")
-    renk = p.evaluate("getComputedStyle(document.querySelector('#cats2 .chip')).color")
-    assert renk != "rgb(255, 255, 255)", "gündüz gökyüzünde kutucuk yazısı beyaz kalmamalı"
+    # Frekans 400'ü geçince hero açık renkli, güneşli bir gökyüzüne döner (.day); listedeki yazılar koyu olmalı
+    phone.open("/")
+    p = phone.measure("bugün çok mutluyum, arkadaşlarımla harika vakit geçirdim ve kendimi sevilmiş hissediyorum")
+    p.wait_for_function("() => document.getElementById('olc').classList.contains('day')", timeout=5000)
+    p.wait_for_timeout(400)
+    renk = p.evaluate("getComputedStyle(document.querySelector('#cats2 .chip:not(.on)')).color")
+    assert renk != "rgb(255, 255, 255)", "açık gökyüzünde kutucuk yazısı beyaz kalmamalı"

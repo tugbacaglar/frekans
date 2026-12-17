@@ -6,3 +6,5 @@ mobile/ios/App/App/capacitor.config.json
 mobile/ios/App/App/config.xml
 mobile/ios/DerivedData/
 .DS_Store
+__pycache__/
+*.pyc

@@ -763,3 +763,12 @@ nav .ddm a{border-radius:10px;padding:10px 12px}
 .ai em{font-style:normal;font-weight:800}.ai em.up{color:#2f9e6e}.ai em.down{color:#c2266e}
 @media(max-width:520px){.ai{grid-template-columns:1fr auto}.ai span{grid-column:1/-1;grid-row:2}}
 .remind[hidden],.actins[hidden]{display:none}
+/* Telefonda duygu listesi hero'nun (iç hava durumu) içinde: gündüz gökyüzü açık renkli olduğu için yazılar koyu olmalı */
+.hero.day #cats2{color:#3d1033}
+.hero.day #cats2 .chip{background:#ffffffc7;color:#3d1033;border-color:#3d103314;box-shadow:0 4px 14px -8px #3d103340}
+.hero.day #cats2 .chip.on{background:var(--pink);color:#fff;border-color:transparent}
+.hero.day .pkg h5,.hero.day .pkm{color:#7a2a5c}
+.hero.day .pks input{background:#ffffffc7;border-color:#3d10331f;color:#3d1033}
+.hero.day .pks input::placeholder{color:#6e4c64}
+.hero.day .pks svg{color:#6e4c64}
+.hero.day .pickT::before,.hero.day .pickT::after{background:#3d10332e}

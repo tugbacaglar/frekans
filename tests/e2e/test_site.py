@@ -565,3 +565,11 @@ def test_gunluk_etkinlik_icgorusu(site):
 def test_hatirlatma_karti_sitede_gorunmez(site):
     p = site.open("/gunluk")
     expect(p.locator("#remind")).to_be_hidden()
+
+
+def test_telefonda_gunduz_duygu_listesi_okunur(phone):
+    p = phone.open("/")
+    p.emulate_media(color_scheme="light")
+    p.evaluate("document.querySelector('.hero').classList.add('day')")
+    renk = p.evaluate("getComputedStyle(document.querySelector('#cats2 .chip')).color")
+    assert renk != "rgb(255, 255, 255)", "gündüz gökyüzünde kutucuk yazısı beyaz kalmamalı"
